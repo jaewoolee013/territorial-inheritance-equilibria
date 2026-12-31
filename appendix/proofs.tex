@@ -1,0 +1,873 @@
+% proofs.tex -- detailed proofs of the six main theorems.  Load proofs-macros.tex first.
+\section{Scope, model and conventions}\label{app:model}
+
+This appendix proves the six theorems listed in Table~\ref{app:tab-conditions} from the definitions of this section, without
+computation. The order is logical: existence under a continuity condition on the rule for the heir
+(Theorem~\ref{app:C11}), existence for at most four rulers (Theorem~\ref{app:C07}), a common mechanism for non-existence with
+five rulers (Appendices~\ref{app:idea}--\ref{app:reduction}), and its applications (Theorems~\ref{app:C10}, \ref{app:C08},
+\ref{app:C17} and~\ref{app:C09}).
+
+\paragraph{What is not claimed.}
+All statements concern the model below, in which an attacker divides \emph{all} his resources among the attacked rulers, fronts are
+independent, a lost share goes to the defender, and the land of a totally defeated attacker goes to \emph{one} heir. They are not statements
+about models without these conventions. Three points are open here and are marked where they arise:
+(i)~the rule ``the richest attacked ruler inherits, ties decided by the attacker'';
+(ii)~a full-dimensional open set of counterexamples for the rules of Theorems~\ref{app:C10}, \ref{app:C08} and~\ref{app:C17} with exactly five rulers and
+$\gamma<\frac12$;
+(iii)~a characterisation of the rules under which an equilibrium always exists. The continuity condition of Theorem~\ref{app:C11} is sufficient; Remark~\ref{app:notnecessary} shows that it is not necessary.
+
+\subsection{States and attacks}
+
+$V$ is a finite set of $n$ rulers, who are also the names of the lands, and $G$ is a connected simple graph on $V$ (the map).
+The contest function $f:[0,\infty)\to[0,\infty)$ satisfies
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{app:F1} $f$ is continuous, $f(0)=0$ and $f>0$ on $(0,\infty)$.
+\end{enumerate}
+In Theorem~\ref{app:C07} we also use
+\begin{enumerate}[label=(F\arabic*),resume]
+\item\label{app:F2} $f$ is strictly increasing and $x<(x+y)\,w(x,y)$ whenever $0<x<y$, where $w(x,y)=\dfrac{f(x)}{f(x)+f(y)}$.
+\end{enumerate}
+In words: in a fight for everything the poorer side gains in expectation. (Only this inequality is used below; monotonicity is kept because it is part of the hypothesis of the formal statement.) For $f(x)=x^\gamma$ condition \ref{app:F1} holds for every
+$\gamma>0$ and \ref{app:F2} for $0<\gamma<1$, because $x<(x+y)w(x,y)$ is equivalent to $yx^{\gamma}>xy^{\gamma}$.
+
+A \emph{state} $c$ consists of an owner map $\mathrm{own}:V\to V$ and resources $r\in[0,\infty)^V$. The ruler $i$ is \emph{active} if he owns a
+land; $A(c)$ is the set of active rulers, and we require $r_i>0$ for $i\in A(c)$ and $r_i=0$ otherwise. In the initial state every ruler owns his own land.
+Two active rulers are neighbours if some land of one is adjacent to some land of the other. Since $G$ is connected, the graph of neighbours on $A(c)$ is connected.
+
+An \emph{attack} of $i\in A(c)$ consists of a nonempty set $T$ of neighbours of $i$ and stakes $x_j>0$ $(j\in T)$ with $\sum_{j\in T}x_j=r_i$.
+The fronts are independent; $i$ wins the front against $j$ with probability $w(x_j,r_j)$. Let $W\subseteq T$ be the set of fronts won.
+\begin{itemize}
+\item If $W\neq\emptyset$, the rulers in $W$ disappear, their lands go to $i$, and $i$ then holds $\sum_{j\in W}(x_j+r_j)$; every $j\in T\setminus W$ holds $r_j+x_j$.
+\item If $W=\emptyset$ (total defeat), $i$ disappears, every $j\in T$ holds $r_j+x_j$, and \emph{all} lands of $i$ go to one ruler $h\in T$, the \emph{heir}.
+\end{itemize}
+The outcome $W=T$ is called \emph{complete victory}. Total resources never change.
+
+\subsection{Rules for the heir}
+
+A \emph{rule} $\Rule$ attaches to every state $c$, attacker $i$ and attack $(T,x)$ a nonempty set of allowed \emph{labels} $\tau\in V$, and to every allowed label a
+probability vector $\lot(c,i,x,\tau;\cdot)$ on $T$; the heir is $h$ with probability $\lot(\ldots;h)$. The attacker writes the label on his attack. This covers
+\begin{itemize}
+\item deterministic rules (all labels allowed and without effect, $\lot\in\{0,1\}$),
+\item draws by nature (all labels allowed and without effect),
+\item choices of the attacker (the label is the heir he wants, only certain names are allowed).
+\end{itemize}
+A draw by nature is part of the rules of the game; it must not be confused with mixed strategies, which are not considered here.
+In this appendix ``deterministic'' always has the narrow meaning of the first item; a rule under which the attacker names the heir is not called deterministic.
+
+\begin{remark}\label{app:label}
+For the existence of an equilibrium nothing changes if the attacker writes the label only \emph{after} a total defeat, where heirs of probability $0$ count as possible outcomes as before. At that moment his payoff is $0$ whatever he does, so every allowed label is optimal.
+(1)~Given an equilibrium of the game with the later choice, give each attack of a prescribed plan the label that would be written if the plan reached this attack and it ended in total defeat. After a plan with any other labels, let play continue as in the history of the other game in which the label of the lost attack was written afterwards.
+(2)~Conversely, given an equilibrium of the game with labels in advance, read the prescribed plan without its labels as the prescribed plan with all its labels, and any other plan as the plan with one fixed allowed label for each of its attacks. After a total defeat the attacker writes the label of this reading. If he writes another one, play continues as in the history in which only the label of this attack is different.
+Both constructions use that all moves are observed. If heirs of probability $0$ were \emph{not} counted as outcomes in the game with the later choice, (2) would still work, but (1) would need in addition that equilibria exist in the states after such heirs. The remark is not used in the proofs.
+\end{remark}
+
+\subsection{Timing, histories, equilibrium}
+
+A \emph{plan} of $i$ in the state $c$ is a finite list $(a_1,\dots,a_m)$, $m\ge0$, of attacks: $a_1$ is an attack in $c$, and $a_{k+1}$ is an attack in the state after complete
+victory in $a_1,\dots,a_k$; it is carried out only in that case. The empty plan is ``to wait''. As every attack removes at least one ruler, $m\le|A(c)|-1$.
+
+The game proceeds as follows. $P$ denotes the set of active rulers who have waited since the last war; initially $P=\emptyset$. If $P=A(c)$ the game ends. Otherwise nature draws a ruler
+$i\in A(c)\setminus P$ with equal probabilities, and $i$ chooses a plan. If he waits, $P$ becomes $P\cup\{i\}$; otherwise the attacks are carried out, the state changes and $P$ becomes $\emptyset$.
+The payoff of a ruler is his resources at the end. A play has finite length.
+
+A \emph{history} is the list of all draws, plans (with stakes and labels) and outcomes (including the heir) so far. A \emph{pure strategy} assigns a plan to every history after which the ruler has been drawn.
+\emph{Equilibrium} always means a pure-strategy subgame perfect equilibrium of this game with perfect information: after \emph{every} legal history, also after histories of probability zero, no ruler gains by changing his strategy.
+Histories on which the heir has probability $0$ under the rule are legal histories as well; this only makes the requirement stronger and matters in Appendix~\ref{app:existence}, where continuation payoffs must exist for all $h\in T$.
+
+\section{Equilibrium payoffs as a recursion}\label{app:recursion}
+
+For a state $c$ and $P\subseteq A(c)$ we define sets of payoff vectors by induction on $(|A(c)|,|A(c)\setminus P|)$ in lexicographic order.
+Put $\Eq(c,P)=\{r\}$ if $P=A(c)$. Otherwise let $i\in A(c)\setminus P$. For the empty plan put $\Val_i(\emptyset;c,P)=\Eq(c,P\cup\{i\})$. For a plan $\ell=(a_1,\ell')$ let
+$\Val_i(\ell;c,P)$ be the set of all vectors
+\begin{equation}\label{app:planvalue}
+\sum_{\omega\ \text{not complete}}p_\omega\,e_\omega+p_{\rm full}\,e_{\rm full},
+\end{equation}
+where $\omega$ runs through the outcomes of $a_1$ other than complete victory (for $W=\emptyset$ one outcome for each $h\in T$, also if its probability is $0$), $p_\omega$ is the probability of $\omega$,
+$e_\omega\in\Eq(c_\omega,\emptyset)$ is arbitrary, and $e_{\rm full}$ is an arbitrary element of $\Eq(c_{\rm full},\emptyset)$ if $\ell'$ is empty and of $\Val_i(\ell';c_{\rm full},\emptyset)$ otherwise.
+Finally let
+\begin{align}
+\Opt_i(c,P)&=\bigl\{v\in\textstyle\bigcup_\ell\Val_i(\ell;c,P):\ \text{for every plan }\ell'\text{ some }v'\in\Val_i(\ell';c,P)\text{ has }v'_i\le v_i\bigr\},\label{app:opt}\\
+\Eq(c,P)&=\Bigl\{\tfrac1{|A(c)\setminus P|}\textstyle\sum_{i\in A(c)\setminus P}v^{i}:\ v^i\in\Opt_i(c,P)\Bigr\}.\label{app:eq}
+\end{align}
+
+\begin{lemma}\label{app:rec}
+$\Eq(c,P)$ is the set of payoff vectors of the equilibria of the subgame that starts after any history leading to $(c,P)$. In particular the game that starts in $c$ has an equilibrium if and only if $\Eq(c,\emptyset)\ne\emptyset$.
+\end{lemma}
+\begin{proof}
+A history \emph{leads to} $(c,P)$ if nature is about to draw a ruler there. The conditions at the other legal histories follow. After $i$ has been drawn, a profitable deviation could also be used from the start, only in the case that $i$ is drawn; this has positive probability, so it would be profitable there too. While a plan is carried out only nature moves, until the next draw.
+
+Induction along the recursion. An equilibrium of the subgame induces equilibria in all later subgames. By the induction hypothesis its continuation payoffs are elements of the sets $\Eq$ above; optimality of the plan chosen by $i$ gives \eqref{app:opt}
+(the payoff of $i$ after any other plan is $v'_i\le v_i$), and averaging over nature's draw gives \eqref{app:eq}.
+Conversely let $v^i\in\Opt_i(c,P)$ be given for all $i\in A(c)\setminus P$, with plans $\ell^i$. If $i$ is drawn he uses $\ell^i$, and after each outcome play follows an equilibrium with the payoffs selected in the representation of $v^i$; after another plan $\ell'$ play follows
+equilibria whose payoffs represent the vector $v'$ in \eqref{app:opt}. Different plans and different outcomes give different histories, so these choices never conflict. The game has finite length, so it suffices to exclude deviations at a single history,
+and these are excluded by \eqref{app:opt} and by the induction hypothesis.
+\end{proof}
+
+Two consequences are used all the time. In any equilibrium a ruler who is drawn gets \emph{at least} the least payoff that any one of his plans can give him with equilibrium continuations; and if $\Opt_i(c,P)=\emptyset$ for one $i\in A(c)\setminus P$, then no equilibrium exists in any game
+in which a history leading to $(c,P)$ is legal.
+
+\section{Existence when the rule has no jumps}\label{app:existence}
+
+\begin{definition}\label{app:closed}
+A rule is \emph{closed} if the following holds for every state $c$, every $i\in A(c)$ and all states $c^\nu\to c$ with the same owner map (all with positive resources of active rulers).
+\begin{enumerate}[label=(L\arabic*)]
+\item\label{app:L1} Let $x^\nu$ be attacks of $i$ in $c^\nu$ on the same set $T$ with the same allowed label $\tau$, and $x^\nu_j\to x_j$ for $j\in T$. Let $S=\{j\in T:x_j>0\}$ and let $x|_S$ be the attack on $S$ with the stakes $x_j$.
+Then $\tau$ is allowed for $x|_S$ in $c$, and $\lot(c^\nu,i,x^\nu,\tau;h)$ tends to $\lot(c,i,x|_S,\tau;h)$ for $h\in S$ and to $0$ for $h\in T\setminus S$.
+\item\label{app:L2} If $\tau$ is allowed for an attack $x$ in $c$, then it is allowed in $c^\nu$ for the attack on the same set with the stakes $x_j\,r^\nu_i/r_i$.
+\end{enumerate}
+\end{definition}
+In \ref{app:L1} the set $S$ is nonempty because $\sum_{j\in T}x_j=r_i>0$, so $x|_S$ is an attack in $c$.
+
+\begin{theorem}\label{app:C11}
+Let $f$ satisfy \ref{app:F1} and let the rule be closed. Then for every $n$, every map and all positive resources an equilibrium exists\maintext{thm:C11}.
+In particular this holds, for every $f$ with \ref{app:F1} and hence for $f(x)=x^\gamma$ with any $\gamma>0$, for the rules
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:prop} nature draws the heir with probabilities proportional to the stakes, $\lot(h)=x_h/r_i$;
+\item\label{app:max} a ruler attacked with the largest stake inherits, and if there are several the attacker chooses one of them.
+\end{enumerate}
+\end{theorem}
+
+The map need not be connected and \ref{app:F2} is not needed. The proof shows more: for fixed $P$ and fixed owner map the correspondence $r\mapsto\Eq(c,P)$ has nonempty values and a closed graph.
+
+\begin{proof}
+Fix the owner map. We prove by induction along the recursion of Appendix~\ref{app:recursion}:
+\begin{equation}\label{app:claim}
+\Eq(c,P)\neq\emptyset,\quad\text{and if } c^\nu\to c,\ e^\nu\in\Eq(c^\nu,P),\ e^\nu\to e,\ \text{then } e\in\Eq(c,P).
+\end{equation}
+All vectors in these sets lie in the bounded set $\{e\ge0:\sum e_v=\sum r_v\}$, so \eqref{app:claim} also gives compactness. For $P=A(c)$ the claim is trivial. Let $i\in A(c)\setminus P$ and assume \eqref{app:claim} for all states with fewer active rulers and for $(c,P\cup\{i\})$.
+
+\emph{Step 1: limits of plan values.} Let $c^\nu\to c$, let $\ell^\nu$ be plans of $i$ in $c^\nu$ and $v^\nu\in\Val_i(\ell^\nu;c^\nu,P)$ with $v^\nu\to v$. \emph{Then $v\in\Val_i(\ell;c,P)$ for some plan $\ell$ in $c$.}
+Pass to a subsequence. If all $\ell^\nu$ are empty, this is \eqref{app:claim} for $(c,P\cup\{i\})$. Otherwise we may assume that the first attacks have the same set $T$ and label $\tau$ and that their stakes converge, $x^\nu\to x$. Let $S$ and $x|_S$ be as in \ref{app:L1}.
+For $j\in S$ the probability $w(x^\nu_j,r^\nu_j)$ of winning the front against $j$ tends to $w(x_j,r_j)$; for $j\in T\setminus S$ it tends to $0$, since $f(0)=0<f(r_j)$ and $f$ is continuous. Hence the probability of an outcome $W\not\subseteq S$ tends to $0$, and by \ref{app:L1}
+the probabilities of the outcomes $W\subseteq S$ (with the heir $h$, if $W=\emptyset$) tend to those of the attack $x|_S$, where heirs $h\in T\setminus S$ get the limit $0$. Call an outcome \emph{vanishing} if $W\not\subseteq S$, or if $W=\emptyset$ and the heir is in $T\setminus S$. Its probability tends to $0$ and its vector $e_\omega$ is bounded, so it contributes nothing to the limit of \eqref{app:planvalue}. Nothing has to be shown about the states after such outcomes; if a ruler of $T\setminus S$ has inherited, the state is not the result of any outcome of $x|_S$.
+The states after all other outcomes converge to the states after the same outcomes of $x|_S$; a ruler $j\in T\setminus S$ holds
+$r^\nu_j+x_j^\nu\to r_j$, as if he had not been attacked. Along a further subsequence the vectors $e_\omega$ in \eqref{app:planvalue} converge for all outcomes $\omega$ other than complete victory, and by \eqref{app:claim} for fewer rulers the limits belong to the corresponding sets $\Eq(\cdot,\emptyset)$. The vector $e_{\rm full}$ is treated separately, because it belongs to a set $\Eq(\cdot,\emptyset)$ only if the plan stops.
+
+If $S\ne T$, complete victory is a vanishing outcome, whatever the plans prescribe after it, and the complete victory of $x|_S$ is the limit of the outcome $W=S$ of $x^\nu$, which is \emph{not} complete; so its limit value lies in $\Eq(\cdot,\emptyset)$. Therefore $v\in\Val_i(\ell;c,P)$ for the plan $\ell=(x|_S)$ that stops after one attack.
+If $S=T$, pass to a subsequence along which either all plans stop after the first attack or all go on. In the first case the vectors after complete victory lie in $\Eq(\cdot,\emptyset)$, and so does their limit; put $\ell'=\emptyset$. In the second case they are values of the remaining plans in the states after complete victory, which have fewer rulers and converge, and by the same argument their limit is an element of $\Val_i(\ell';\cdot,\emptyset)$ for some nonempty plan $\ell'$. So $v\in\Val_i((x,\ell');c,P)$ in both cases. As plans have at most $|A(c)|-1$ attacks, this ends after finitely many steps.
+
+\emph{Step 2: a best plan exists.} Apply Step 1 to constant sequences $c^\nu=c$, $\ell^\nu=\ell$: no stake vanishes, so the limit plan is $\ell$ itself, and $\Val_i(\ell;c,P)$ is compact. It is nonempty by the induction hypothesis. Let $\mu(\ell)$ be the minimum of $v_i$ over $\Val_i(\ell;c,P)$, and $M=\sup_\ell\mu(\ell)\le\sum r_v$.
+Choose plans $\ell^\nu$ with $\mu(\ell^\nu)\to M$ and $v^\nu\in\Val_i(\ell^\nu;c,P)$ with $v^\nu_i=\mu(\ell^\nu)$. By compactness and Step 1 a limit point $v$ of $v^\nu$ belongs to $\Val_i(\ell;c,P)$ for some $\ell$, and $v_i=M\ge\mu(\ell')$ for all $\ell'$. So $v\in\Opt_i(c,P)$.
+
+\emph{Step 3: the sets of best values have a closed graph.} Let $c^\nu\to c$, $v^\nu\in\Opt_i(c^\nu,P)$ and $v^\nu\to v$. By Step 1, $v\in\Val_i(\ell;c,P)$ for some $\ell$. Let $\ell'$ be any plan in $c$. If $\ell'$ is not empty, multiply the stakes of its first attack by $r_i^\nu/r_i$; the states after complete victory converge again, and in the
+same way we rescale the later attacks. By \ref{app:L2} this gives plans $\ell'^\nu$ in $c^\nu$ with the same sets and labels, whose stakes converge to those of $\ell'$, all of them positive. Since $v^\nu\in\Opt_i(c^\nu,P)$ there are $u^\nu\in\Val_i(\ell'^\nu;c^\nu,P)$ with $u^\nu_i\le v^\nu_i$. A limit point $u$ of $u^\nu$ belongs to $\Val_i(\ell';c,P)$ by Step 1, because no stake vanishes,
+and $u_i\le v_i$. So $v\in\Opt_i(c,P)$. For the empty plan $\ell'$ the same argument uses \eqref{app:claim} for $(c,P\cup\{i\})$.
+
+By \eqref{app:eq}, $\Eq(c,P)$ is the set of averages of elements of the nonempty sets $\Opt_i(c,P)$, which are contained in a fixed compact set and have closed graphs. This gives \eqref{app:claim}. The first statement of the theorem follows from Lemma~\ref{app:rec}.
+
+\emph{The two rules.} (a)~$\lot(h)=x_h/r_i$ is continuous, vanishes in the limit for $h\in T\setminus S$, and all labels are allowed. (b)~The label $\tau$ is allowed if $\tau\in T$ and $x_\tau=\max_Tx$, and $\lot$ is concentrated at $\tau$. If $\tau$ is allowed along a sequence, then $x_\tau=\max_Tx\ge r_i/|T|>0$ in the limit, so $\tau\in S$ and $\tau$ is allowed for $x|_S$.
+Rescaling all stakes by one factor does not change the set of largest stakes.
+\end{proof}
+
+\begin{proposition}\label{app:jumps}
+Let $\Rule$ be a rule, $c$ a state and $i\in A(c)$ a ruler with two different neighbours $j,k$. Suppose there is a label $\tau$ that is allowed for all attacks of $i$ in $c$, and with this label the heir is certain, $\lot(c,i,x,\tau;h)\in\{0,1\}$. Then $\Rule$ is not closed.
+\end{proposition}
+\begin{proof}
+For $0<z<r_i$ let $\varphi(z)\in\{0,1\}$ be the probability that $j$ inherits if $i$ attacks $\{j,k\}$ with the stakes $z$ and $r_i-z$ and the label $\tau$. If the rule were closed, \ref{app:L1} with $c^\nu=c$ would show that $\varphi$ is continuous on $(0,r_i)$, that $\varphi(z)\to0$ as $z\to0$, and that the probability $1-\varphi(z)$ of $k$ tends to $0$ as $z\to r_i$.
+A continuous function on an interval with values in $\{0,1\}$ is constant, a contradiction.
+\end{proof}
+
+In particular no rule that is deterministic in the sense of Appendix~\ref{app:model}, with all labels allowed and without effect, is closed if some ruler can have two neighbours, that is, on every connected map with $n\ge3$. This is a statement about closedness only; it does not say that an equilibrium is missing. In rule~\ref{app:max} the hypothesis of Proposition~\ref{app:jumps} fails: no single label is allowed for all divisions. The attacker's choice at ties is what closes the rule.
+
+\begin{remark}\label{app:notnecessary}
+Closedness is sufficient, not necessary. Total resources are constant during a play. Let the heir be drawn with probabilities proportional to $x_h$ if the total is at most $1$ and proportional to $x_h^2$ if it is larger than $1$. For every initial state only one of the two formulas is ever used and each of them is closed, so equilibria always exist; but the rule is not closed:
+for stakes in the ratio $1:4$ the probability of the first ruler jumps from $\frac15$ to $\frac1{17}$ when the total passes $1$.
+\end{remark}
+
+\section{At most four rulers}\label{app:four}
+
+\begin{lemma}[Duel]\label{app:duel}
+Let $f$ satisfy \ref{app:F1} and \ref{app:F2}, let $A(c)=\{1,2\}$ with resources $x,y>0$ and let the two be neighbours. Then for every rule
+$\Eq(c,\emptyset)=\{((x+y)w(x,y),\,(x+y)w(y,x))\}$. The sets $\Eq(c,P)$ with $|P|=1$ are nonempty and do not depend on the rule.
+\end{lemma}
+\begin{proof}
+An attack of either ruler puts everything on one front and ends the game with the payoffs $D=((x+y)w(x,y),(x+y)w(y,x))$; if both wait the payoffs are $(x,y)$. Let $x\le y$. Then $D_1\ge x$ and $D_2\le y$, with equality exactly if $x=y$, by \ref{app:F2} (and $w(x,x)=\frac12$).
+If ruler~1 is the last to be asked, his best value is $D_1$: he attacks, or $x=y$ and all payoffs coincide; so $\Eq(c,\{2\})=\{D\}$. If ruler~2 is the last, his best value is $\max(D_2,y)=y$ and $\Eq(c,\{1\})=\{(x,y)\}$ (which is $\{D\}$ if $x=y$).
+At $P=\emptyset$: if ruler~2 is drawn first, attacking and waiting both give the vector $D$. If ruler~1 is drawn first, attacking gives him $D_1$ and waiting $x\le D_1$, with equality only if $x=y$, when all vectors coincide. Hence $\Eq(c,\emptyset)=\{D\}$.
+\end{proof}
+
+\begin{theorem}\label{app:C07}
+Let $G$ be connected, let $f$ satisfy \ref{app:F1} and \ref{app:F2}, and let the initial state have at most four active rulers and positive resources. Then for \emph{every} rule for the heir (deterministic, by a draw of nature, or by a choice of the attacker) an equilibrium exists\maintext{thm:C07}. In particular this holds for $f(x)=x^\gamma$, $0<\gamma<1$, and $n\le4$.
+\end{theorem}
+\begin{proof}
+Let $\Rule$ be the given rule and $\Rule^0$ the draw proportional to the stakes; $\Eq$ and $\Eq^0$ denote the corresponding sets.
+
+\emph{(1) At most three rulers: $\Eq(c,P)=\Eq^0(c,P)$ for all $P$.} For one ruler this is trivial, for two it is Lemma~\ref{app:duel} (there $T$ is a single ruler, who inherits under every rule). Let there be three. The rule matters only after a total defeat. If one ruler was attacked, he is the heir. If both others were attacked, they are the only remaining rulers, whoever inherits; since $G$ is connected they are neighbours, and
+$\Eq(\cdot,\emptyset)$ is the single vector of Lemma~\ref{app:duel}, which depends on the resources only. So the contribution of total defeat in \eqref{app:planvalue} is the same vector for every heir, and the probabilities of the heirs, which add up to one, are irrelevant. Every attack has an allowed label. Hence the sets $\Val_i$ that occur in \eqref{app:opt} are the same for both rules, and by induction on $|A(c)\setminus P|$ so are $\Opt_i$ and $\Eq$.
+By Theorem~\ref{app:C11}, applied to $\Rule^0$, all these sets are nonempty, and they have closed graphs.
+
+\emph{(2) Four rulers: $\Eq(c,P)\ne\emptyset$ for all $P$,} by induction on $|A(c)\setminus P|$. Let $i\in A(c)\setminus P$ and choose $D\in\Eq(c,P\cup\{i\})$, which exists by the induction hypothesis. After any attack at most three rulers are left. After a total defeat, at any stage of a plan, the payoff of $i$ is $0$ under every rule and for every heir. After any other outcome there is no heir, and the sets $\Eq(\cdot,\emptyset)=\Eq^0(\cdot,\emptyset)$ are given by (1).
+Consequently, for every nonempty plan of $i$ the set of possible payoffs \emph{of $i$} is the same under $\Rule$ and under $\Rule^0$, and does not depend on the labels.
+
+Consider the decision problem of $i$ under $\Rule^0$ in which waiting gives the single vector $D$. Steps 1 and 2 of the proof of Theorem~\ref{app:C11} apply without change: they use the closed graphs of the sets $\Eq^0(\cdot,\emptyset)$ for fewer rulers, the closedness of $\Rule^0$, and that the set of values of the empty plan is compact. So there are a plan $\ell^*$ and a selection of continuation payoffs that gives $i$ at least the least payoff $\mu(\ell')$ of every plan $\ell'$,
+where $\mu(\emptyset)=D_i$. If $\ell^*$ is empty, then $D\in\Opt_i(c,P)$ under $\Rule$, because the numbers $\mu(\ell')$ are the same for both rules. If $\ell^*$ is not empty, use under $\Rule$ the same attacks with any allowed labels, the same continuation payoffs after all outcomes that are not total defeats, and after a total defeat with heir $h$ any element of $\Eq(\cdot,\emptyset)$, which is nonempty by (1). The payoff of $i$ is unchanged, so
+the resulting vector belongs to $\Opt_i(c,P)$. Thus $\Opt_i(c,P)\ne\emptyset$ for all $i\in A(c)\setminus P$ and $\Eq(c,P)\neq\emptyset$.
+
+The theorem follows from Lemma~\ref{app:rec}.
+\end{proof}
+
+\begin{remark}
+The rule may change the payoffs of the \emph{other} rulers already for four rulers. With five rulers these changed payoffs become continuation payoffs of an attacker, and step (2) breaks down. This is where the counterexamples below come from.
+\end{remark}
+
+\section{Idea of the counterexamples, and notation}\label{app:idea}
+
+This section is a guide; nothing in it is used in the proofs.
+
+\paragraph{A choice without a best plan.}
+Consider five rulers on the map with the edges $uo$, $os$, $sk$, $sm$. Suppose that everybody except $o$ has waited, so that $o$ is the last to be drawn. He has a small army $\delta$ and attacks $u$ and $s$ at the same time, with the stakes $x$ and $\delta-x$.
+If he beats only $u$, he becomes a leaf with resources $J=U+x$ in a star with centre $s$ and the other leaves $k$ and $m$. His later payoff in this star will be shown to \emph{jump upwards} when $J$ passes a certain value $J^*$, while everything else that enters his payoff is continuous.
+So he wants to stake slightly more than $x_0=J^*-U$, as little more as possible. If $U$ is chosen such that, apart from the jump, he would like to stake less than $x_0$, then the best stake does not exist: at $x_0$ he is still on the wrong side of the jump. No behaviour later in the game can repair this, because the jump is there in every equilibrium of the star.
+
+\paragraph{Why the payoff jumps: rules based on the attacked set, and low scores.}
+In the star the centre $s$ is strong and the three leaves are weak. He attacks the two larger leaves $k$ and $m$ with about half of his army each. Whether he adds a very small stake against the smallest leaf $o$ depends on whether beating $o$ is worth it: if $o$ is weak, it is better to leave him alone, because a small ruler who is left alone is a refuge.\footnote{If $s$ loses one of the two large fronts, he is in a three-ruler path between the winner and $o$. A centre between a strong and a very weak end can divide his army in a favourable way; compare $m(\frac12)<\frac12$ below.}
+The two alternatives are equally good exactly at $J=J^*$. Beyond $J^*$ the stake on $o$ is tiny, and it hardly changes any probability. But now $o$ belongs to the set of attacked rulers, and if $s$ loses all fronts, $o$ may inherit the land of $s$. This is worth a definite amount to him.
+
+\paragraph{Why the payoff jumps: scores without a choice at ties.}
+Here $s$ attacks only two leaves, $o$ and $m$, of almost equal size. If he loses both fronts, the leaf with the higher score inherits. The order of the scores changes when the resources $U+x$ of $o$ pass those of $m$.
+
+\paragraph{Why at least five rulers.}
+With three rulers the heir does not matter. With four rulers he matters for the others and for the value of waiting, but no attacker can influence by the division of his army a later state in which the heir matters for himself (step (2) in the proof of Theorem~\ref{app:C07}).
+With five rulers an attacker may survive in a four-ruler state whose resources depend continuously on his stakes, and there the total defeat of somebody else, and the heir, do matter for him.
+
+\paragraph{Notation used from now on.}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+$w(x,y)$, $\ph(x)=w(x,1-x)$&chance to win a front; value of a duel (total $1$)\\
+$\Ph(x)=1/(x^\gamma+(1-x)^\gamma)$, $\kappa=\Ph(\frac12)$, $\rho_0=1/\sqrt2$&basic function and constants\\
+$b_0=\kappa-\Ph(\rho_0)^2$&position of the switch: $J^{*\gamma}\approx b_0\,\eps^\gamma$\\
+$\lambda(B,a)$, $m(u)=u^\gamma\tilde m(u)$&one front followed by a duel; its least value\\
+$\Sigma(h;B_1,B_2)$, $\Sigma_4(J,\eps_1,\eps_2)$&three-ruler path; four-ruler star with leaves $i,k,m$\\
+$G$, $G_K$, $L$; $M$&payoffs in a path with one big and one small end; small centre\\
+$P_1,P_2,C=J+t$&masses on the three fronts of the centre of the star\\
+$F_0$, $F_1$, $D=F_1-F_0$, $\Lambda$&loss if leaf $i$ is not beaten, is beaten; difference; loss of a plan\\
+$J^*$, $A_\pm$, $C_0$&switch; payoff of the leaf before and after the jump; payoff of the centre\\
+$\smallo(1)$&tends to $0$ in the limit named in the context, uniformly in all other variables\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Estimates for \texorpdfstring{$f(x)=x^\gamma$}{f(x)=x\^{}gamma}}\label{app:tullock}
+
+From here on $0<\gamma<1$, $f(x)=x^\gamma$, and the total of all resources is $1$. So $w(x,y)=x^\gamma/(x^\gamma+y^\gamma)$, which is homogeneous of degree $0$. Put
+\[
+\Ph(x)=\frac1{x^\gamma+(1-x)^\gamma}\ (0\le x\le1),\quad\ \kappa=2^{\gamma-1}=\Ph(\tfrac12)\in(\tfrac12,1),\quad\ \rho_0=\tfrac1{\sqrt2},\quad\ b_0=\kappa-\Ph(\rho_0)^2 ,
+\]
+and let $\ph(x)=w(x,1-x)=x^\gamma\Ph(x)$ be the value of a duel for a ruler with resources $x$ (Lemma~\ref{app:duel}).
+We have $\Ph(x)=\Ph(1-x)$, $\kappa\le\Ph\le1$, $\Ph(x)=\kappa$ only for $x=\frac12$ and $\Ph(x)=1$ only for $x\in\{0,1\}$; $\Ph$ is increasing on $[\frac12,1]$ and $\Ph''(\frac12)>0$, because $x^\gamma+(1-x)^\gamma$ is strictly concave with a non-degenerate maximum at $\frac12$. Moreover
+\begin{equation}\label{app:phbound}
+\frac{x^\gamma}{1+x^\gamma}\le\ph(x)\le x^\gamma .
+\end{equation}
+
+A ruler with resources $B$ who fights a front against a stake $a-B$, and after winning it holds $a$ and fights a duel against $1-a$, finally wins everything with probability
+\begin{equation}\label{app:lam}
+\lambda(B,a):=w(B,a-B)\,\ph(a)=B^\gamma\,\Ph(B/a)\,\Ph(a)\qquad(B\le a\le1).
+\end{equation}
+For $u\in(0,1]$ put $\tilde m(u)=\min_{u\le a\le1}\Ph(u/a)\Ph(a)$ and $m(u)=u^\gamma\tilde m(u)=\min_a\lambda(u,a)$. Clearly $\kappa^2\le\tilde m(u)\le\Ph(u)$ (take $a=1$), so $m(u)\le\ph(u)$.
+
+\begin{lemma}\label{app:ineq}
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:onefront} If $a,b\in[\frac12,1]$ and $ab=\frac12$, then $\Ph(a)\Ph(b)\ge\Ph(\rho_0)^2$, with equality only for $a=b=\rho_0$; this minimum is non-degenerate. Hence $\tilde m(\frac12)=\Ph(\rho_0)^2$, $\tilde m$ is analytic near $\frac12$, and $\tilde m'(\frac12)>0$.
+\item\label{app:twofronts} If $a,b,a',b'\in[0,1]$ and $ab+a'b'=1$, then $\Ph(a)\Ph(b)+\Ph(a')\Ph(b')\ge2\Ph(\rho_0)^2$, with equality only if all four numbers are $\rho_0$. Hence $\tilde m(u)+\tilde m(1-u)\ge2\tilde m(\frac12)$ for $0<u<1$, with equality only for $u=\frac12$.
+\item\label{app:b0} $\rho_0\,\kappa(1-\kappa)<b_0<\kappa(1-\kappa)$. In particular $0<b_0<\frac14$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $g=1/\Ph$, that is $g(x)=x^\gamma+(1-x)^\gamma$, and $\varrho=x/(1-x)$.
+
+(a) We have $\dfrac{d}{ds}\log g(e^s)=\dfrac{xg'(x)}{g(x)}=\gamma\,\dfrac{\varrho^\gamma-\varrho}{1+\varrho^\gamma}=\gamma\Bigl(1-\dfrac{1+\varrho}{1+\varrho^\gamma}\Bigr)$ with $x=e^s$, and
+\[
+\frac{d}{d\varrho}\,\frac{1+\varrho}{1+\varrho^\gamma}=\frac{1-\gamma\varrho^{\gamma-1}+(1-\gamma)\varrho^\gamma}{(1+\varrho^\gamma)^2}>0\qquad(\varrho\ge1).
+\]
+So $s\mapsto\log g(e^s)$ is strictly concave for $x=e^s\in[\frac12,1)$, with negative second derivative. If $ab=\frac12$, then $\log a$ and $\log b$ have the mean $\log\rho_0$, so $g(a)g(b)\le g(\rho_0)^2$, and the maximum of $a\mapsto g(\frac1{2a})g(a)$ at $\rho_0$ is non-degenerate.
+For $u$ near $\frac12$ the minimiser of $\Ph(u/a)\Ph(a)$ is therefore given by the implicit function theorem and is analytic in $u$; by the envelope theorem $\tilde m'(\frac12)=\Ph'(\rho_0)\Ph(\rho_0)/\rho_0>0$, since $\Ph$ increases on $[\frac12,1]$.
+
+(b) We show that $z\mapsto L(z)=\log g(\sqrt z)$ is strictly concave on $[0,1]$ and decreasing on $[\frac14,1]$. With $x=\sqrt z$ its derivative is $g'(x)/(2x\,g(x))$, which is positive for $x<\frac12$ and negative for $x>\frac12$. For $x<\frac12$ it is the quotient of the positive decreasing function $g'$ and the positive increasing function $2xg$, hence decreasing.
+For $x>\frac12$ we have $\varrho>1$, and using $x(1-x)=\varrho/(1+\varrho)^2$
+\[
+-\frac{g'(x)}{2xg(x)}=\frac\gamma2\,H(\varrho),\qquad H(\varrho)=\frac{(1+\varrho)^2(1-\varrho^{\gamma-1})}{\varrho(1+\varrho^\gamma)} ,
+\]
+\[
+\varrho\,\frac{H'(\varrho)}{H(\varrho)}=\frac{1-\gamma}{\varrho^{1-\gamma}-1}+\frac{\varrho-1}{\varrho+1}-\frac{\gamma\varrho^\gamma}{1+\varrho^\gamma}\ \ge\ \frac1{\varrho-1}+\frac{\varrho-1}{\varrho+1}-\frac{\varrho}{\varrho+1}=\frac{1}{\varrho-1}-\frac1{\varrho+1}>0 ;
+\]
+here $\varrho^{1-\gamma}\le1+(1-\gamma)(\varrho-1)$ and $\varrho^\gamma\le\varrho$ were used. So the derivative of $L$ is decreasing on all of $(0,1)$. Now let $ab+a'b'=1$ and let $\bar z$ be the mean of $a^2,b^2,a'^2,b'^2$. Then $\bar z\ge\frac14(2ab+2a'b')=\frac12$, hence
+\[
+\log\bigl(g(a)g(b)g(a')g(b')\bigr)\le4L(\bar z)\le4L(\tfrac12)=4\log g(\rho_0),
+\]
+and by the inequality of the means $\Ph(a)\Ph(b)+\Ph(a')\Ph(b')\ge2\bigl(g(a)g(b)g(a')g(b')\bigr)^{-1/2}\ge2\Ph(\rho_0)^2$. Equality forces $a^2=b^2=a'^2=b'^2=\frac12$. The second statement follows with $u=ab$, $1-u=a'b'$.
+
+(c) As $\Ph(\rho_0)>\kappa$, we have $b_0<\kappa-\kappa^2\le\frac14$. For the lower bound let $s=\sqrt2-1$; then $1-\rho_0=s\rho_0$ and $\rho_0^{2\gamma}=2^{-\gamma}=\frac1{2\kappa}$, so $\Ph(\rho_0)^2=2\kappa/(1+s^\gamma)^2$, and the claim $\Ph(\rho_0)^2<\kappa(1-\rho_0(1-\kappa))$ is equivalent to
+\[
+Q(\gamma):=(1+s^\gamma)^2\bigl((1-\rho_0)+\rho_0\,2^{\gamma-1}\bigr)>2 .
+\]
+$Q$ is a linear combination with positive coefficients of functions $q^\gamma$ with $q\in\{1,s,s^2,2,2s,2s^2\}$, hence convex, and $Q(1)=(1+s)^2=2$. Since $1+s=\sqrt2$ and $2\rho_0=\sqrt2$,
+\[
+Q'(1)=2(1+s)\,s\log s+(1+s)^2\rho_0\log2=\sqrt2\,\bigl(2s\log s+\log2\bigr)<0 ,
+\]
+because $s^{-4}=(1+\sqrt2)^4=17+12\sqrt2>2^5$ gives $\log\frac1s>\frac54\log2$, and $2s\cdot\frac54=\frac52(\sqrt2-1)>1$. A convex function with $Q(1)=2$ and $Q'(1)<0$ is larger than $2$ for $\gamma<1$.
+\end{proof}
+
+\begin{lemma}[Upper bound for every play]\label{app:upper}
+Let $N$ rulers be active and let ruler $j$ hold $B$ of the total $1$. Whatever strategies are used from now on, by $j$ and by the others, the expected final resources of $j$ are at most $((N-1)!)^{1-\gamma}B^\gamma$. In particular they are at most $2B^\gamma$ for $N\le3$ and $6B^\gamma$ for $N\le4$.
+\end{lemma}
+\begin{proof}
+Final resources $z\le1$ satisfy $z\le z^\gamma$, so it suffices to bound the expectation of $z^\gamma$, by induction along the play. Let $M_N=((N-1)!)^{1-\gamma}$. If $j$ is attacked with the stake $y$, he survives with $B+y$ with probability $w(B,y)$, and $w(B,y)(B+y)^\gamma=B^\gamma\Ph(\frac B{B+y})\le B^\gamma$; land inherited without resources does not matter.
+If $j$ attacks $q\le N-1$ rulers with the stakes $x_t$, then with $z\mapsto z^\gamma$ subadditive and the same inequality on each front
+\[
+\mathbb E\Bigl[\Bigl(\sum_{t\text{ won}}(x_t+r_t)\Bigr)^{\gamma}\Bigr]\le\sum_tw(x_t,r_t)(x_t+r_t)^\gamma\le\sum_tx_t^\gamma\le q^{1-\gamma}B^\gamma .
+\]
+After every attack at most $N-1$ rulers are left, and $(N-1)^{1-\gamma}M_{N-1}=M_N$.
+\end{proof}
+
+\section{Three rulers}\label{app:three}
+
+In all maps used below the graph of neighbours is a tree at every time. So three rulers form a path: a \emph{centre} with resources $h$ and two \emph{ends} with $B_1,B_2$, where $h+B_1+B_2=1$. We write $\Sigma(h;B_1,B_2)$ for this state (with the owner map suppressed) and call $1$ minus the payoff of a ruler his \emph{loss}. The rule for the heir plays no role here, by step (1) in the proof of Theorem~\ref{app:C07}. We compute the plans.
+\begin{itemize}
+\item \emph{Split at $a$}: the centre attacks both ends with the stakes $a-B_1$ and $1-a-B_2$. If he wins one front, or none, the two remaining rulers hold $a$ and $1-a$ and are neighbours. So the ends get exactly
+\begin{equation}\label{app:split}
+\lambda(B_1,a)\quad\text{and}\quad\lambda(B_2,1-a),
+\end{equation}
+and the loss of the centre is the sum of the two.
+\item \emph{One front first}: if the centre attacks end $1$ alone, or end $1$ attacks the centre, one front is fought between $h$ and $B_1$ and then a duel against end $2$, no matter who starts it and whether a plan is continued or stopped (Lemma~\ref{app:duel}). End $2$ gets $\ph(B_2)$, end $1$ gets $w(B_1,h)\ph(1-B_2)$ and the centre $w(h,B_1)\ph(1-B_2)$. We call this vector $S_1$, and $S_2$ is defined in the same way.
+\end{itemize}
+
+\begin{lemma}\label{app:threebig}
+Consider $\Sigma(1-u-B;\,B,u)$ with $0<u<1-B$.
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:threebiga} In every equilibrium of the game that starts there (with $P=\emptyset$) the centre loses at least $\frac12\bigl(m(u)+\ph(u)\bigr)-B^\gamma$.
+\item\label{app:threebigb} There is a neighbourhood of $(u,B)=(\frac12,0)$ in which the equilibrium payoffs are unique, namely the average of the vector of the split with the mass $a^*=a^*(u,B)$ on the end with $u$, which gives this end $\lambda(u,a^*)$ and the end with $B$ the payoff $\lambda(B,1-a^*)$, and the vector $S_u$ in which the front between the centre and the end with $u$ is fought first. (In \eqref{app:split} the letter $a$ is the mass on the end named first, here the one with $B$; so this is the split at $1-a^*$.) The number $a^*(u,B)$ is the unique minimiser of $\lambda(u,a)+\lambda(B,1-a)$; it is an analytic function of $(u,B^\gamma,B)$
+and tends to $\rho_0$ as $(u,B)\to(\frac12,0)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $K$ be the end with $u$ and $d$ the end with $B$.
+
+(a) If $K$ is drawn at any time while the state is unchanged, he can attack the centre, which gives him $w(u,1-u-B)\ph(1-B)\ge\ph(u)(1-B^\gamma)$ by \eqref{app:phbound}. So from then on the centre loses at least $\ph(u)-B^\gamma$.
+If the centre is drawn and attacks, he loses at least $m(u)$: for a split this follows from \eqref{app:split}; if he attacks $K$ alone he loses at least $w(u,1-u-B)\ge\ph(u)\ge m(u)$; if he attacks $d$ alone, $K$ gets $\ph(u)$. If $d$ attacks, $K$ gets $\ph(u)$ as well. If a ruler waits, another one is drawn, and sooner or later one of these cases occurs or $K$ is drawn.
+Now average over the first draw. If $K$ is first, the loss is at least $\ph(u)-B^\gamma$; if the centre is first, at least $m(u)-B^\gamma$; if $d$ is first he attacks, or he waits and the centre or $K$ is drawn next with equal probability, so the loss is at least $\frac12(m(u)+\ph(u))-B^\gamma$, because $m\le\ph$. The mean of the three bounds is the claim.
+
+(b) Let $\smallo(1)$ refer to $(u,B)\to(\frac12,0)$. By \ref{app:onefront} of Lemma~\ref{app:ineq}, $m(\frac12)=2^{-\gamma}\Ph(\rho_0)^2<2^{-\gamma}\kappa=\frac12$.
+
+\emph{The centre attacks whenever he is drawn, and his best plan is the split with the mass $a^*$ on $K$.} The loss of a split with the mass $a$ on $K$ is $\lambda(u,a)+\lambda(B,1-a)$, where the second term is at most $B^\gamma$; its infimum tends to $m(\frac12)$, and values near the infimum occur only for $a$ near $\rho_0$, by Lemma~\ref{app:ineq}\ref{app:onefront}.
+Near $\rho_0$ the function is analytic in $(a,u,B^\gamma,B)$ and its second derivative in $a$ is bounded below by a positive constant, which gives $a^*$. One front first costs $\frac12+\smallo(1)$. If he waits, then in every continuation he is attacked by one of the others, or peace is concluded, or he is not drawn again before the state changes; his payoff is $\frac12+\smallo(1)$ in each case. As $1-m(\frac12)>\frac12$, he attacks.
+
+\emph{$K$ attacks if he is drawn before the centre.} Attacking gives $\frac12+\smallo(1)$. If he waits, the centre is drawn next with probability at least $\frac12$ and then $K$ gets $m(\frac12)+\smallo(1)$; if $d$ is drawn instead and attacks, $K$ gets $\ph(u)=\frac12+\smallo(1)$, and if $d$ waits the centre is next. So waiting gives at most $\frac12(\frac12+m(\frac12))+\smallo(1)<\frac12$.
+
+\emph{$d$ waits if he is drawn first.} An attack gives $w(B,1-u-B)\ph(1-u)=(\kappa+\smallo(1))B^\gamma$. If he waits, the centre or $K$ is next, each with probability $\frac12$, and attacks; $d$ gets $\lambda(B,1-a^*)=(\Ph(\rho_0)+\smallo(1))B^\gamma$ or $\ph(B)=(1+\smallo(1))B^\gamma$. Since $\frac12(\Ph(\rho_0)+1)>\kappa$, he waits.
+
+So after the first draw, or the second if $d$ was first, the centre or $K$ attacks, each with total probability $\frac12$.
+\end{proof}
+
+For $C>0$ small and $u$ near $\frac12$ we denote the payoffs in Lemma~\ref{app:threebig}\ref{app:threebigb} for $\Sigma(1-u-C;C,u)$ as follows:
+\begin{equation}\label{app:GKL}
+\begin{aligned}
+G(u;C)&=\tfrac12\lambda(C,1-a^*)+\tfrac12\ph(C) &&\text{(the end with $C$)},\\
+G_K(u;C)&=\tfrac12\lambda(u,a^*)+\tfrac12w(u,1-u-C)\ph(1-C) &&\text{(the end with $u$)},\\
+L(u;C)&=G(u;C)+G_K(u;C)&&\text{(loss of the centre)}.
+\end{aligned}
+\end{equation}
+As $(u,C)\to(\frac12,0)$,
+\begin{equation}\label{app:GKLlim}
+G(u;C)=\Bigl(\frac{1+\Ph(\rho_0)}2+\smallo(1)\Bigr)C^\gamma,\qquad G_K(\tfrac12;0)=L(\tfrac12;0)=\tfrac12\bigl(m(\tfrac12)+\tfrac12\bigr).
+\end{equation}
+
+\begin{lemma}[A small centre]\label{app:threemid}
+There is a neighbourhood of $(\frac12,\frac12,0)$ such that for $(u,v,C)$ in it, $u+v+C=1$, the equilibrium payoffs in $\Sigma(C;u,v)$ with $P=\emptyset$ are unique: in play that starts there, the ends wait as long as the centre has not been drawn, and the centre attacks both ends as soon as he is drawn. The payoff of the centre is $M(u,v;C)=C^\gamma\widehat M(u,v,C^\gamma,C)$ with an analytic function $\widehat M$ and $\widehat M(\frac12,\frac12,0,0)=1$.
+\end{lemma}
+\begin{proof}
+Let the centre attack with the stakes $z$ and $C-z$ and let $D=w(u+z,v+C-z)$. He gets $w(z,u)D+w(C-z,v)(1-D)$: he wins the first front alone and then a duel, or the second alone and then a duel, or both, and $D+(1-D)=1$. With $z=sC$ this is $C^\gamma\bigl(\kappa(s^\gamma+(1-s)^\gamma)+\smallo(1)\bigr)$, uniformly for $s\in[0,1]$, and analytic in $(s,u,v,C^\gamma,C)$ after division by $C^\gamma$ as long as $s$ stays in a compact part of $(0,1)$.
+Since $s^\gamma+(1-s)^\gamma$ has its maximum $1/\kappa$ only at $\frac12$, non-degenerate, there is a unique best $s=\frac12+\smallo(1)$ with value $(1+\smallo(1))C^\gamma$. If he attacks one end alone, or if an end attacks him, he gets $(\kappa+\smallo(1))C^\gamma$, and in peace $C=\smallo(C^\gamma)$. So he attacks both ends whenever he is drawn.
+
+Let $D_0=w(u,v)$. If an end, say the one with $u$, attacks the centre, he gets $w(u,C)w(u+C,v)\le(1-(2\kappa+\smallo(1))C^\gamma)(D_0+\bigO(C))$. If he waits, then either the centre is drawn next and he gets $w(u,z)D=(1-(1+\smallo(1))C^\gamma)(D_0+\bigO(C))$, because $z=(\frac12+\smallo(1))C$; or the other end is drawn, and if that end attacks the centre, the winner of that front holds $v+C$ and our end gets
+$w(u,v+C)=D_0-\bigO(C)$; if the other end waits, the centre is next. As $2\kappa>1$ and $C=\smallo(C^\gamma)$, waiting is strictly better. So the first ruler who does not wait is the centre.
+
+The behaviour of the ends is claimed only as long as the centre has not waited. After a history in which the centre and one end have waited, the last end may gain by an attack: for $\gamma=\frac12$, $C=t^4$ and $u=\frac12-t$ the end with $u$ gains $w(u,C)w(u+C,v)-u=\frac t2+\bigO(t^2)>0$. This does not affect the payoffs at $P=\emptyset$, because the centre does not wait, whatever would follow.
+\end{proof}
+
+\begin{lemma}[Two small ends]\label{app:threedust}
+Consider $\Sigma(h;B_1,B_2)$ and let $\beta=B_1^\gamma+B_2^\gamma\to0$.
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:dusta} Every nonempty plan of the centre, followed by any equilibrium, loses at least $(\kappa-\smallo(1))\beta$, and the split at $a=\frac12$ loses $(\kappa+\smallo(1))\beta$. In every equilibrium with $P=\emptyset$ the centre loses at least $(\frac{1+\kappa}2-\smallo(1))\beta$.
+\item\label{app:dustb} Let $B_1/B_2$ stay in a compact subset of $(0,\infty)$. Then for small $\beta$ the first ruler to be drawn attacks at once, the centre with the split at a unique $a^*=\frac12+\smallo(1)$, so that the equilibrium payoffs are unique, the average of \eqref{app:split} at $a^*$, $S_1$ and $S_2$. The end $j$ gets $\bigl(\frac{2+\kappa}3+\smallo(1)\bigr)B_j^\gamma$ and the centre loses $\bigl(\frac{2+\kappa}3+\smallo(1)\bigr)\beta$. All payoffs are analytic functions of $(B_1,B_2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $B\to0$ we have $\Ph(B/a)\Ph(a)\ge\kappa-\smallo(1)$ uniformly in $a\in[B,1]$: if $a\le\sqrt B$ then $\Ph(a)\to1$, and if $a\ge\sqrt B$ then $\Ph(B/a)\to1$. So by \eqref{app:split} a split loses at least $(\kappa-\smallo(1))\beta$, and $(\kappa+\smallo(1))\beta$ at $a=\frac12$. One front first loses $1-w(h,B_1)\ph(1-B_2)\ge(1-\smallo(1))\beta$ by \eqref{app:phbound}, and the same with $1,2$ exchanged. If a plan stops after a complete victory over one end, a duel follows and nothing changes.
+An end $j$ who is drawn can attack and gets at least $(1-\smallo(1))B_j^\gamma$; if the other end attacks, he gets $\ph(B_j)=(1+\smallo(1))B_j^\gamma$.
+
+(b) Now $B_j=\smallo(\beta)$ and $\beta$ is comparable to both $B_j^\gamma$. \emph{The centre, drawn first,} loses $(\kappa+\smallo(1))\beta$ with his best split. If he waits, the two ends are left; the last of them, if not the first, attacks, since $B_j^\gamma(1-\smallo(1))>B_j$, and the centre loses $(1+\smallo(1))\beta$. So he attacks. The loss of a split is $\beta(\Ph(a)+\smallo(1))$ for $a$ in a compact part of $(0,1)$ and exceeds $(\kappa+c)\beta$ with some $c>0$ for $a$ near $0$ or $1$; since $\Ph''(\frac12)>0$ the minimiser is unique, near $\frac12$, non-degenerate, and analytic in $(B_1,B_2)$.
+\emph{End $1$, drawn first,} gets $(1+\smallo(1))B_1^\gamma$ by attacking. If he waits, the centre or end $2$ is next with probability $\frac12$ each. The centre then attacks: otherwise end $2$, as the last one, attacks and the centre loses $(1+\smallo(1))\beta$; so end $1$ gets $(\kappa+\smallo(1))B_1^\gamma$. End $2$ attacks as well: otherwise the centre is the last, and he prefers peace, which costs him $B_1+B_2=\smallo(\beta)$, so that end $2$ would get only $B_2$. Then end $1$ gets $(1+\smallo(1))B_1^\gamma$. So waiting gives $(\frac{1+\kappa}2+\smallo(1))B_1^\gamma$, and he attacks at once.
+Hence all three attack at once, and the payoffs follow.
+
+(a), last statement. Along any sequence we may assume that $B_1^\gamma/B_2^\gamma$ converges in $[0,\infty]$. If the limit is in $(0,\infty)$, use (b) and $\frac{2+\kappa}3>\frac{1+\kappa}2$. If it is $0$, then $\beta=(1+\smallo(1))B_2^\gamma$, and we only need the payoff of end $2$ and the plans of the centre. If end $2$ is drawn first, the loss is at least $(1-\smallo(1))\beta$. If the centre is first, it is at least $(\kappa-\smallo(1))\beta$ if he attacks, and $(1-\smallo(1))\beta$ if he waits, since then either end $1$ attacks or end $2$ is drawn. If end $1$ is first, it is at least $(1-\smallo(1))\beta$ if he attacks,
+and if he waits the average of the two previous bounds. The mean is at least $\frac13\bigl(1+\kappa+\frac{1+\kappa}2\bigr)\beta=\frac{1+\kappa}2\beta$ up to $\smallo(\beta)$. The limit $\infty$ is symmetric.
+\end{proof}
+
+\section{Four rulers in a star}\label{app:star}
+
+\subsection{Setting}
+
+The centre $s$ holds $X=1-J-\eps_1-\eps_2$, and there are three leaves: $i$ with $J$, $k$ with $\eps_1$ and $m$ with $\eps_2$. We write $\Sigma_4(J,\eps_1,\eps_2)$ for this state, $e_1=\eps_1^\gamma$, $e_2=\eps_2^\gamma$, and
+\[
+\zeta=|\eps_2/\eps_1-1| .
+\]
+For $\eta>0$ let $\mathcal N_\eta$ be the set of $(J,\eps_1,\eps_2)$ with $0<\eps_1,\eps_2<\eta$, $\zeta<\eta$ and $|J^\gamma/e_1-b_0|<\eta$. All statements in this section are for $(J,\eps_1,\eps_2)\in\mathcal N_\eta$ with $\eta$ small, and $\smallo(1)$ is uniform as $\eta\to0$. So $J^\gamma=(b_0+\smallo(1))e_1$, all leaves are small, and since $b_0<1$ leaf $i$ has the
+smallest army, $J<\min(\eps_1,\eps_2)$. Note that $J+\eps_1+\eps_2=\smallo(e_1)$.
+
+If $s$ attacks $k$ and $m$ and possibly $i$, we call
+\[
+P_1=\text{stake on }k+\eps_1,\quad P_2=\text{stake on }m+\eps_2,\quad t=\text{stake on }i\ (\ge0),\quad C=J+t
+\]
+the \emph{masses}; $P_1+P_2+C=1$. An unattacked leaf is treated as a leaf with stake $0$. The front against $k$ is lost with probability $q_1=w(\eps_1,P_1-\eps_1)=\ph(\eps_1/P_1)$, that against $m$ with probability $q_2=\ph(\eps_2/P_2)$, and leaf $i$ is beaten with probability $w(t,J)$.
+
+\subsection{Plans that are not close to two halves}
+
+\begin{lemma}\label{app:classes}
+For every $r>0$ there are $\eta>0$ and $\mu>0$ such that in $\mathcal N_\eta$ every plan of $s$ whose first attack does \emph{not} satisfy
+\begin{equation}\label{app:near}
+k,m\text{ are attacked},\quad |P_1-\tfrac12|<r,\quad |P_2-\tfrac12|<r,\quad t\le rJ ,
+\end{equation}
+followed by any equilibrium play, loses at least $(2\kappa+\mu)e_1$. The attack on $\{k,m\}$ with $P_1=P_2$ loses $(2\kappa+\smallo(1))e_1$. The least loss is $(2\kappa+\smallo(1))e_1$.
+\end{lemma}
+\begin{proof}
+It suffices to consider sequences in $\mathcal N_\eta$ with $\eta\to0$ and first attacks for which $P_1\to u$, $P_2\to v$, $C\to z$, $u+v+z=1$, $C/J\to\nu\in[1,\infty]$, $P_j/\eps_j\to\nu_j\in[1,\infty]$, and to compute lower bounds for the lower limit of the loss divided by $e_1$. (Then the first and the last statement follow from the case distinction by contradiction.)
+
+\emph{One leaf attacked.} If only $k$ is attacked, $s$ loses everything with probability $(1+\smallo(1))e_1$, and otherwise the state of Lemma~\ref{app:threedust} with the ends $i,m$ follows, in which $s$ loses at least $(\kappa-\smallo(1))(1+b_0)e_1$, whether the plan goes on or stops and equilibrium play follows. (If everybody waited there, $s$ would lose only $\bigO(\eps_1)=\smallo(e_1)$, but that is not equilibrium play.) The limit is at least $1+\kappa(1+b_0)>2\kappa$. The same holds for $m$. If only $i$ is attacked, it is at least $b_0+2\kappa$.
+
+From now on at least two leaves are attacked. Let $p_1=w(\eps_1,P_1-\eps_1)$, with $p_1=1$ if $k$ is not attacked, be the probability that $k$ is not beaten, and $\varphi_1=\Ph(\eps_1/P_1)$; then $p_1P_1^\gamma=e_1\varphi_1$, $\varphi_1\ge\max(\kappa,p_1)$, and $\varphi_1\to1$, $p_1\to0$ if $\nu_1=\infty$. Define $p_2,\varphi_2$ for $m$ in the same way.
+
+\emph{Case I: two of the numbers $u,v,z$ are $0$.}
+Let first $z=1$. If $s$ loses the front against $i$ (probability $(b_0+\smallo(1))e_1$), he keeps at most $P_1+P_2\to0$ and loses $1-\smallo(1)$ by Lemma~\ref{app:upper}; this contributes $b_0$. If $i$ is beaten, then exactly $k$, exactly $m$, both or none are not beaten; the losses are at least $\ph(P_1)$, $\ph(P_2)$ and $(\varsigma-\smallo(1))(P_1^\gamma+P_2^\gamma)$ with
+$\varsigma=\frac{2+\kappa}3$ if $P_1/P_2$ stays in a compact subset of $(0,\infty)$ and $\varsigma=\frac{1+\kappa}2$ in general (Lemma~\ref{app:threedust}). Here the attack was not a complete victory (as $k$ and $m$ are not both beaten and one of them was attacked), or only one leaf is left. So the contribution divided by $e_1$ is at least
+\[
+\varphi_1\bigl(1-(1-\varsigma)p_2\bigr)+\varphi_2\bigl(1-(1-\varsigma)p_1\bigr)-\smallo(1).
+\]
+For compact ratios and with $p_j\le\varphi_j$ this is at least $\varphi_1+\varphi_2-\frac23(1-\kappa)\varphi_1\varphi_2$, which increases in both variables and is therefore at least $2\kappa-\frac23(1-\kappa)\kappa^2$. Since $b_0>\rho_0\kappa(1-\kappa)>\frac23\kappa^2(1-\kappa)$, the total exceeds $2\kappa$. If, say, $P_1/P_2\to\infty$, then $\nu_1=\infty$, $p_1\to0$, $\varphi_1\to1$, and the expression is at least
+$1-\frac{1-\kappa}2\varphi_2+\varphi_2\ge1+\frac{\kappa(1+\kappa)}2=2\kappa+\frac{(1-\kappa)(2-\kappa)}2$.
+
+Let now $u=1$ (the case $v=1$ is the same). If the front against $k$ is lost, $s$ keeps $\smallo(1)$ and loses $1-\smallo(1)$: this contributes $1$. If $k$ is beaten and $m$ is not, the remaining small leaves are $m$, with $P_2$, and possibly $i$; the loss is at least $(\frac{1+\kappa}2-\smallo(1))P_2^\gamma$ (if $m$ was not attacked, then $i$ was, and if both $k$ and $i$ are beaten only $m$ is left). This contributes at least $\frac{1+\kappa}2\varphi_2\ge\frac{\kappa(1+\kappa)}2$. The total is at least $1+\frac{\kappa(1+\kappa)}2>2\kappa$ as before.
+
+\emph{Case II: $u=0$ and $v,z>0$} (or $v=0$ and $u,z>0$, which is the same). Suppose the front against $m$, and no other front except possibly the one against $k$, is lost; this has probability $(v^{-\gamma}+\smallo(1))e_1$. If $k$ is beaten, a duel follows and the loss tends to $\ph(v)$; if not, Lemma~\ref{app:threebig}\ref{app:threebiga} gives at least $\frac12(m(v)+\ph(v))-\smallo(1)$. After multiplication by $v^{-\gamma}$ and with
+$\Ph(v)\ge\kappa$, $\tilde m(v)\ge\kappa^2$, the contribution is at least $(1-p_1)\kappa+p_1\frac{\kappa+\kappa^2}2=\kappa\bigl(1-\frac{1-\kappa}2p_1\bigr)$. The front against $i$ contributes in the same way at least $b_0$ times this number. If only $k$ is not beaten, the loss is $\ph(P_1)$; this contributes $\varphi_1\ge\max(\kappa,p_1)$. The total is at least
+\[
+\max(\kappa,p_1)+(1+b_0)\kappa\Bigl(1-\frac{1-\kappa}2p_1\Bigr) ,
+\]
+which as a function of $p_1\in[0,1]$ is smallest at $p_1=\kappa$ (note $(1+b_0)\kappa\frac{1-\kappa}2<1$). There it equals $2\kappa+\kappa\bigl(b_0-\frac{1+b_0}2\kappa(1-\kappa)\bigr)$, which is larger than $2\kappa$, because $\frac{1+b_0}2<\frac58<\rho_0$ and Lemma~\ref{app:ineq}\ref{app:b0}.
+
+\emph{Case III: $u,v,z>0$.} All three leaves are attacked. If exactly one front is lost, a duel follows. The limit is $\Ph(u)+\Ph(v)+b_0\Ph(z)\ge(2+b_0)\kappa>2\kappa$.
+
+\emph{Case IV: $z=0$ and $u,v>0$.} Let $\omega=w(t,J)\to\omega_\infty$. If $i$ is not beaten: with $k,m$ beaten the loss is $\ph(C)$, which contributes $\nu^\gamma b_0$; with one of the two big fronts lost Lemma~\ref{app:threebig}\ref{app:threebiga} applies. If $i$ is beaten and one front is lost, a duel follows. For $\nu<\infty$ the limit is at least
+\[
+(1-\omega_\infty)\Bigl[b_0\nu^\gamma+\tfrac12\bigl(\tilde m(u)+\tilde m(v)+\Ph(u)+\Ph(v)\bigr)\Bigr]+\omega_\infty\bigl[\Ph(u)+\Ph(v)\bigr]
+\ \ge\ 2\kappa+(1-\omega_\infty)\,b_0(\nu^\gamma-1),
+\]
+where $\tilde m(u)+\tilde m(v)\ge2\Ph(\rho_0)^2=2(\kappa-b_0)$ by Lemma~\ref{app:ineq}\ref{app:twofronts}. Equality requires $u=v=\frac12$ and $\nu=1$. For $\nu=\infty$ we have $\omega_\infty=1$ and $(1-\omega)\,C^\gamma/e_1\to b_0$, so the limit is at least $2\kappa+b_0$.
+
+So all limits are larger than $2\kappa$ except in Case~IV with $u=v=\frac12$, $\nu=1$, which is \eqref{app:near} in the limit. Finally, for $P_1=P_2$, $t=0$ Lemma~\ref{app:threebig}\ref{app:threebigb} gives the exact limit: $b_0+2\cdot2^{\gamma}L(\frac12;0)=b_0+2^\gamma(m(\frac12)+\frac12)=b_0+\Ph(\rho_0)^2+\kappa=2\kappa$.
+\end{proof}
+The following table collects the lower bounds found in the proof.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+First attack (in the limit)&case&lower bound for loss$/e_1$ minus $2\kappa$\\\midrule
+only $k$ (or only $m$)&&$1-\kappa+\kappa b_0$\\
+only $i$&&$b_0$\\
+nearly everything on $i$, $P_1/P_2$ compact&I, $z=1$&$b_0-\frac23(1-\kappa)\kappa^2$\\
+nearly everything on $i$, $P_1/P_2$ not compact&I, $z=1$&$b_0+\frac12(1-\kappa)(2-\kappa)$\\
+nearly everything on $k$ (or $m$)&I, $u=1$&$\frac12(1-\kappa)(2-\kappa)$\\
+two large fronts, one of them against $i$&II&$\kappa\bigl(b_0-\frac{1+b_0}2\kappa(1-\kappa)\bigr)$\\
+three large fronts&III&$b_0\kappa$\\
+two large fronts against $k,m$; $C/J\to\nu<\infty$&IV&$(1-\omega_\infty)b_0(\nu^\gamma-1)$, and $0$ only at two halves\\
+two large fronts against $k,m$; $C/J\to\infty$&IV&$b_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first inequality of Lemma~\ref{app:ineq}\ref{app:b0} is needed for the third and the sixth line.
+
+\subsection{Plans close to two halves}
+
+If \eqref{app:near} holds with small $r$, all continuation payoffs are unique (Lemmas~\ref{app:duel}, \ref{app:threebig}\ref{app:threebigb} and \ref{app:threemid}), and we can write down the loss. Let $P_1=\frac{1-C}2+y$, $P_2=\frac{1-C}2-y$ and $\omega=w(t,J)$. If $i$ is not beaten, he holds $C$, and the loss is
+\begin{equation}\label{app:lossA}
+F_0(C,y)=(1-q_1)(1-q_2)\ph(C)+q_1(1-q_2)L(P_1;C)+q_2(1-q_1)L(P_2;C)+q_1q_2 ;
+\end{equation}
+if $i$ is beaten, it is
+\begin{equation}\label{app:lossB}
+F_1(C,y)=q_1(1-q_2)\ph(P_1)+q_2(1-q_1)\ph(P_2)+q_1q_2\bigl(1-M(P_1,P_2;C)\bigr) .
+\end{equation}
+Hence the loss of the plan is
+\begin{equation}\label{app:loss}
+\Lambda(t,y)=(1-\omega)F_0(C,y)+\omega F_1(C,y)=F_0(C,y)+\omega\,D(C,y),\qquad D=F_1-F_0,\quad C=J+t ,
+\end{equation}
+and for $t=0$, when $i$ is not attacked, this is correct with $\omega=0$. The outcome in which all three fronts are lost costs $s$ everything, whoever inherits.
+
+Since $q_j=e_j/\bigl(e_j+(P_j-\eps_j)^\gamma\bigr)$, the functions $F_0$ and $F_1$ are analytic near the origin in the variables $\eps_1$, $e_1$, $\eps_2$, $e_2$, $C^\gamma$, $C$ and $y$, and
+\begin{equation}\label{app:expansion}
+F_0=C^\gamma A+e_1B_1+e_2B_2,\qquad F_1=e_1D_1+e_2D_2
+\end{equation}
+with analytic $A,B_j,D_j$ which at $\eps_1=e_1=\eps_2=e_2=C^\gamma=C=0$ are
+\begin{equation}\label{app:leading}
+A=1,\quad B_1=\sigma(\tfrac12+y),\ B_2=\sigma(\tfrac12-y),\quad D_1=\Ph(\tfrac12+y),\ D_2=\Ph(\tfrac12-y),\quad\sigma=\tfrac12(\tilde m+\Ph).
+\end{equation}
+By Lemma~\ref{app:ineq}\ref{app:twofronts} $\tilde m(\frac12+y)+\tilde m(\frac12-y)$ has a minimum at $y=0$, so $\sigma''(\frac12)\ge\frac12\Ph''(\frac12)>0$. Moreover $\sigma'(\frac12)=\frac12\tilde m'(\frac12)>0$. Also $A=(1-q_1)(1-q_2)\ph(C)/C^\gamma$ depends on $y$ only through $q_1,q_2$. Therefore there are $a,r,K>0$, depending only on $\gamma$, such that for small $\eta$ and $|y|\le r$, $J\le C\le(1+r)J$:
+\begin{equation}\label{app:convex}
+\partial_y^2F_0\ge a\,e_1,\qquad\partial_y^2F_1\ge a\,e_1,\qquad|\partial_y^2D|\le 2K e_1,\qquad|\partial_yD|\le Ke_1 .
+\end{equation}
+Let $y_0(C)$ be the minimiser of $F_0(C,\cdot)$, $m_0(C)=F_0(C,y_0(C))$ and $d(C)=D(C,y_0(C))$. By symmetry $F_0$ and $F_1$ are even in $y$ if $\eps_1=\eps_2$; then $y_0=0$ and $\partial_yD(C,0)=0$. In general, with $K$ enlarged,
+\begin{equation}\label{app:zeta}
+|y_0(C)|\le K\zeta,\qquad|\partial_yD(C,y_0(C))|\le K\zeta e_1 .
+\end{equation}
+We use $C^\gamma$ as variable; $dC/d(C^\gamma)=C^{1-\gamma}/\gamma=\smallo(1)$. By \eqref{app:expansion}, and because $dy_0/d(C^\gamma)=-\partial_{C^\gamma}\partial_yF_0/\partial_y^2F_0=\bigO(1)$,
+\begin{equation}\label{app:slopes}
+\frac{dm_0}{d(C^\gamma)}=1+\smallo(1),\qquad\frac{d\,d(C)}{d(C^\gamma)}=-1+\smallo(1),\qquad d(C)=(b_0+\smallo(1))e_1-(1+\smallo(1))C^\gamma .
+\end{equation}
+So for given $(\eps_1,\eps_2)$ there is exactly one $J^*=J^*(\eps_1,\eps_2)$ with $J^{*\gamma}/e_1$ close to $b_0$ and $d(J^*)=0$. It is a continuous function, $J^{*\gamma}/e_1\to b_0$ as $\eps_1,\eps_2,\zeta\to0$, and $d(C)>0$ for $C<J^*$, $d(C)<0$ for $C>J^*$. At $J^*$ it makes no difference for the loss whether leaf $i$ is beaten or not.
+
+\begin{lemma}[The switch]\label{app:switch}
+Let $\eps_1,\eps_2$ be small and suppose that $\eps_1=\eps_2$, or that $\gamma\ge\frac12$ and $\zeta$ is small (depending on $\gamma$). Then there is a best attack of $s$, that is, a plan with the least loss among all nonempty plans. There are constants $K$ and $\delta_1>0$, which can be chosen locally uniformly in $(\eps_1,\eps_2)$, such that for $|J-J^*|<\delta_1$ the following holds, where uniqueness refers to targets and stakes and not to labels or to the attacks announced for the case of complete victory:
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:sw1} if $J\le J^*$, the only best first attack of $s$ is the attack on $\{k,m\}$ with $y=y_0(J)$;
+\item\label{app:sw2} if $J>J^*$, every best first attack is on $\{k,m,i\}$ with a stake $t>0$ on $i$, and $C=J+t$ satisfies $0<C^\gamma-J^\gamma\le8(J^\gamma-J^{*\gamma})$; moreover $\omega=w(t,J)\to0$ as $J\downarrow J^*$, and $|y-y_0(J^*)|\le K(J-J^*)$;
+\item\label{app:sw3} the least loss $\Lambda^*(J)$ of $s$ satisfies $|\Lambda^*(J)-m_0(J^*)|\le K|J-J^*|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{app:classes} only attacks with \eqref{app:near} and a small $r$ have to be considered, so $\omega\le(t/J)^\gamma\le r^\gamma$ is small. For these the loss is $\Lambda(t,y)$, a continuous function on the compact set given by $0\le t\le rJ$ and $|P_j-\frac12|\le r$, also at $t=0$, where $\omega\to0$ and $\Lambda(0,y)=F_0(J,y)$. So the minimum is attained. By Lemma~\ref{app:classes} it is not attained where $|P_j-\frac12|=r$, and all other attacks lose more. Hence a best attack exists. (Theorem~\ref{app:C07} alone would give a best plan that may be the empty one. That $s$ prefers to attack is shown in Lemma~\ref{app:war}.) By \eqref{app:convex} and \eqref{app:zeta}, with $z=|y-y_0(C)|$,
+\begin{align}
+\Lambda(t,y)&\ge m_0(C)+\tfrac a2e_1z^2+\omega\bigl(d(C)-K\zeta e_1z-Ke_1z^2\bigr)\notag\\
+&\ge m_0(C)+\omega\,d(C)+\tfrac a4e_1z^2-\omega K\zeta e_1z\ \ge\ m_0(C)+\omega\,d(C)-K_1\zeta^2\omega^2e_1 .\label{app:lower}
+\end{align}
+We claim that the last term satisfies
+\begin{equation}\label{app:absorb}
+K_1\zeta^2\omega^2e_1\le\tfrac18(C^\gamma-J^\gamma).
+\end{equation}
+This is trivial for $\zeta=0$. If $\gamma\ge\frac12$, then $\omega^2\le(t/J)^{2\gamma}\le t/J$, while $C^\gamma-J^\gamma\ge\gamma C^{\gamma-1}t\ge\gamma2^{\gamma-1}J^\gamma\,t/J\ge\frac12\gamma\kappa b_0e_1\,t/J$, and \eqref{app:absorb} holds for small $\zeta$. The assumption $\gamma\ge\frac12$ is used here and once more at the end of (b); for equal leaves it is needed in neither place.
+
+By \eqref{app:slopes}, $m_0(C)-m_0(J)\ge(1-\smallo(1))(C^\gamma-J^\gamma)$, and $-d(C)\le(1+\smallo(1))\bigl((C^\gamma-J^\gamma)+(J^\gamma-J^{*\gamma})^+\bigr)$, where $x^+=\max(x,0)$. As $\omega$ is small,
+\begin{equation}\label{app:key}
+\Lambda(t,y)\ge m_0(J)+\tfrac12(C^\gamma-J^\gamma)-2\omega\,(J^\gamma-J^{*\gamma})^+ .
+\end{equation}
+
+(a) For $J\le J^*$ this gives $\Lambda(t,y)>m_0(J)$ for every $t>0$, and for $t=0$ the unique minimum is $y_0(J)$.
+
+(b) Let $J>J^*$. For $t\downarrow0$ and $y=y_0(J)$ we have $\Lambda=m_0(J)+\bigO(t)+\omega(d(J)+\smallo(1))$ with $d(J)<0$ and $\omega/t\to\infty$. So the least loss is smaller than $m_0(J)$, and a best attack has $t>0$. For a best attack \eqref{app:key} gives $C^\gamma-J^\gamma\le4\omega(J^\gamma-J^{*\gamma})$, in particular the bound in \ref{app:sw2}. Since $C^\gamma-J^\gamma\ge\gamma2^{\gamma-1}J^\gamma\,t/J$ and $\omega\le(t/J)^\gamma$,
+it follows that $(t/J)^{1-\gamma}\le K(J^\gamma-J^{*\gamma})/J^\gamma$, hence $\omega\le K'\bigl(\frac{J-J^*}{J^*}\bigr)^{\gamma/(1-\gamma)}\to0$. By \eqref{app:convex} $\Lambda(t,\cdot)$ is strictly convex. If $\eps_1=\eps_2$, it is even, and the best $y$ is $0=y_0(J^*)$. If $\gamma\ge\frac12$, then $\frac\gamma{1-\gamma}\ge1$ and therefore $\omega\le K'(J-J^*)/J^*$ for $J$ near $J^*$, and
+$\partial_yF_0(C,y)=-\omega\,\partial_yD(C,y)$ gives $a e_1|y-y_0(C)|\le\omega Ke_1$; together with $|y_0(C)-y_0(J^*)|\le K|C^\gamma-J^{*\gamma}|$ this is the last claim of \ref{app:sw2}.
+
+(c) For $J\le J^*$ the least loss is $m_0(J)$; for $J>J^*$ it lies between $m_0(J)-2(J^\gamma-J^{*\gamma})$ and $m_0(J)$ by \eqref{app:key}. The function $m_0$ is continuously differentiable near $J^*>0$.
+\end{proof}
+
+\begin{lemma}[Below the switch, unequal leaves]\label{app:below}
+Let $0<\gamma<1$, and let $\eps$, $J$ be small with $J^\gamma/\eps^\gamma$ slightly less than $b_0$, more precisely $d(J)>0$ for $\eps_1=\eps_2=\eps$. There is a neighbourhood of $(J,\eps,\eps)$ in which the only best first attack of $s$ in $\Sigma_4(J,\eps_1,\eps_2)$ is on $\{k,m\}$ with $y=y_0$, where $y_0=y_0(J;\eps_1,\eps_2)$ is analytic and
+\[
+y_0>0\iff\eps_1<\eps_2,\qquad y_0=0\iff\eps_1=\eps_2 .
+\]
+The stakes $x_k$ and $x_m$ satisfy $x_k>x_m\iff\eps_1<\eps_2$ and $x_k=x_m\iff\eps_1=\eps_2$.
+\end{lemma}
+\begin{proof}
+In \eqref{app:lower} we have $d(C)\ge d(J)-(1+\smallo(1))(C^\gamma-J^\gamma)$ and therefore $\Lambda(t,y)\ge m_0(J)+\frac12(C^\gamma-J^\gamma)+\omega\bigl(d(J)-K_1\zeta^2\omega e_1\bigr)>m_0(J)$ for $t>0$ if $\zeta$ is small. So $t=0$ and $y=y_0$. By the implicit function theorem $y_0$ is analytic in $(J,\eps_1,\eps_2)$, and for equal leaves it is $0$. Moreover
+$\partial_{\eps_1}\partial_yF_0=\gamma\eps_1^{\gamma-1}\bigl(\sigma'(\frac12)+\smallo(1)\bigr)>0$, because the derivative of $e_1=\eps_1^\gamma$ is large compared with all other terms, which are $\bigO(e_1)$ or $\smallo(\eps_1^{\gamma-1})$. So $\partial_{\eps_1}y_0=-\partial_{\eps_1}\partial_yF_0/\partial_y^2F_0<0$, and $y_0$ has the sign of $\eps_2-\eps_1$. Finally $x_k-x_m=(P_1-\eps_1)-(P_2-\eps_2)=2y_0+(\eps_2-\eps_1)$.
+\end{proof}
+
+\subsection{Everybody attacks at once}
+
+\begin{lemma}\label{app:war}
+If $\eta$ is small and $(J,\eps_1,\eps_2)\in\mathcal N_\eta$, then in every equilibrium of the game that starts in $\Sigma_4(J,\eps_1,\eps_2)$ with $P=\emptyset$ the ruler who is drawn first attacks at once: a leaf attacks $s$ and, after winning, both remaining leaves, and $s$ uses a best plan of the kind described in Lemma~\ref{app:classes}. Hence every equilibrium payoff vector is of the form
+\begin{equation}\label{app:quarter}
+\tfrac14\bigl(v^s+v^i+v^k+v^m\bigr),
+\end{equation}
+where $v^i,v^k,v^m$, the payoffs if the leaf $i$, $k$, $m$ is drawn first, are uniquely determined functions of $(J,\eps_1,\eps_2)$, analytic near every given point. For each leaf $j$ with resources $B_j$: $v^j_j=(1+\smallo(1))B_j^\gamma$ and $v^l_j=(\frac{2+\kappa}3+\smallo(1))B_j^\gamma$ for a leaf $l\ne j$.
+\end{lemma}
+\begin{proof}
+If leaf $l$ attacks $s$, he wins with probability $w(B_l,X)=(1+\smallo(1))B_l^\gamma$. He is then the centre between two small ends of comparable size, and the best continuation of his plan is the split of Lemma~\ref{app:threedust}\ref{app:dustb}, which loses $(\kappa+\smallo(1))\beta$ and is better than stopping, which loses $(\frac{2+\kappa}3+\smallo(1))\beta$. So he gets $(1+\smallo(1))B_l^\gamma$. If he loses, the state of Lemma~\ref{app:threedust}\ref{app:dustb} with centre $s$ follows.
+In this case another leaf $j$ gets $(\frac{2+\kappa}3+\smallo(1))B_j^\gamma$, and since $l$ wins with probability $\smallo(1)$ and Lemma~\ref{app:upper} bounds the payoff of $j$ by $2B_j^\gamma$ in that case, $v^l_j$ is as stated. If $s$ attacks with a best plan, leaf $i$ gets at most $(1+\smallo(1))J^\gamma$, because $C\le(1+r)J$ with small $r$, and he meets a duel with $C$ except in cases of total probability $\smallo(1)$, in which Lemma~\ref{app:upper} bounds his payoff by $2C^\gamma$;
+the leaves $k$ and $m$ get at most $\bigl(2^\gamma G_K(\frac12;0)+\smallo(1)\bigr)e_1=\bigl(\frac{\Ph(\rho_0)^2+\kappa}2+\smallo(1)\bigr)e_1$, the case that $i$ is beaten having small probability.
+
+Let $R$ be the set of rulers still to be drawn. We show by induction on $|R|$: \emph{a leaf in $R$ who is drawn attacks; if $s\in R$ is drawn, he attacks if $R$ contains a leaf, and waits if $R=\{s\}$.}
+
+Let $R=\{s\}$. Peace costs $s$ only $J+\eps_1+\eps_2=\smallo(e_1)$, every attack costs at least $(2\kappa-\smallo(1))e_1$ by Lemma~\ref{app:classes}. So he waits.
+
+Let leaf $j\in R$ be drawn and let $R'=R\setminus\{j\}$. Attacking gives $(1+\smallo(1))B_j^\gamma$. If $R'\subseteq\{s\}$, waiting leads to peace and gives $B_j=\smallo(B_j^\gamma)$. Otherwise $R'$ contains a leaf, the next ruler attacks by induction, and he is a leaf with probability at least $\frac12$. So waiting gives at most $\bigl(\frac12+\frac12\cdot\frac{2+\kappa}3+\smallo(1)\bigr)J^\gamma$ if $j=i$, and at most
+$\bigl(\max(\frac{\Ph(\rho_0)^2+\kappa}2,\frac{2+\kappa}3)+\smallo(1)\bigr)B_j^\gamma$ if $j\in\{k,m\}$. All these factors are less than $1$, so $j$ attacks.
+
+Let $s\in R$ be drawn and let $R$ contain a leaf. Attacking costs $(2\kappa+\smallo(1))e_1$. If he waits, a leaf is drawn next and attacks, and $s$ loses the sum of the payoffs of the leaves, which divided by $e_1$ is $b_0+\frac{2(2+\kappa)}3+\smallo(1)$ or $1+\frac{(2+\kappa)(1+b_0)}3+\smallo(1)$. Both are larger than $2\kappa$, because $\frac{2+\kappa}3>\kappa$. So $s$ attacks.
+
+For $R=\{s,i,k,m\}$ we get the statement. The payoffs $v^i,v^k,v^m$ are built from Lemma~\ref{app:threedust}\ref{app:dustb}.
+\end{proof}
+
+\subsection{The jump}
+
+We now assume the following about the rule for the heir, for the four rulers $s;i,k,m$ in the star.
+\begin{enumerate}[label=(H)]
+\item\label{app:H} There are numbers $p_i>0$, $p_k,p_m\ge0$ with $p_i+p_k+p_m=1$ such that, whenever $s$ has attacked exactly $\{i,k,m\}$ and lost all fronts, where $i$ had fewer resources than $k$ and than $m$ and met a smaller stake than each of them, the heir is $i,k,m$ with the probabilities $p_i,p_k,p_m$, whatever the label.
+\end{enumerate}
+
+\begin{proposition}\label{app:jump}
+Let $\eps_1,\eps_2$ be as in Lemma~\ref{app:switch}, small enough depending on $\gamma$ and $p_i$, and let \ref{app:H} hold. There are numbers $A_-<A_+$, $C_0>0$ and $K,\delta_1>0$ such that all equilibrium payoff vectors $e$ of the game starting in $\Sigma_4(J,\eps_1,\eps_2)$ with $P=\emptyset$ satisfy
+\begin{align*}
+e_i&\le A_-+K|J-J^*| &&\text{if }J^*-\delta_1<J\le J^*,\\
+e_i&\le A_++K(J-J^*)&&\text{if }J^*<J<J^*+\delta_1,\qquad\text{and } e_i\to A_+\text{ as }J\downarrow J^*,\\
+|e_s-C_0|&\le K|J-J^*|&&\text{if }|J-J^*|<\delta_1 .
+\end{align*}
+$A_\pm$, $C_0$ depend continuously on $(\eps_1,\eps_2)$, and $K,\delta_1$ can be chosen locally uniformly. As $\eps_1,\eps_2,\zeta\to0$, $A_\pm/J^{*\gamma}\to\frac{5+\kappa}6$ and $C_0\to1$. The bounds for $e_s$ hold for every rule.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{app:war}, $e=\frac14(v^s+v^i+v^k+v^m)$, where $v^i,v^k,v^m$ are continuously differentiable in $J$. So we have to discuss $v^s$. For the centre, $v^s_s=1-\Lambda^*(J)$, and Lemma~\ref{app:switch}\ref{app:sw3} gives the statement on $e_s$.
+
+If $s$ attacks $\{k,m\}$ only, leaf $i$ keeps $J$ and gets, with $G$ from \eqref{app:GKL},
+\[
+\Psi_0(J,y)=(1-q_1)(1-q_2)\ph(J)+q_1(1-q_2)G(P_1;J)+q_2(1-q_1)G(P_2;J)+q_1q_2\,G(P_{h};J),
+\]
+where $P_h=P_2$ if $k$ inherits (then $k$ is the centre and $m$ the big end) and $P_h=P_1$ if $m$ inherits; if the heir is drawn or chosen, the last factor is a value between these two. If $s$ attacks $\{k,m,i\}$ with $t>0$, leaf $i$ gets $(1-\omega)\Psi_1(C,y)$ with
+\begin{align*}
+\Psi_1(C,y)={}&(1-q_1)(1-q_2)\ph(C)+q_1(1-q_2)G(P_1;C)+q_2(1-q_1)G(P_2;C)\\
+&+q_1q_2\bigl(p_iM(P_1,P_2;C)+p_kG(P_2;C)+p_mG(P_1;C)\bigr).
+\end{align*}
+Here \ref{app:H} was used: $J<\min(\eps_1,\eps_2)$, and the stake on $i$ is $t\le rJ$, much smaller than the other two stakes, which are close to $\frac12$. If $i$ inherits he is a small centre between $k$ and $m$, and Lemma~\ref{app:threemid} applies.
+
+Let $y^*=y_0(J^*)$, let $\Psi_0^{\max}$ be the larger of the two values of $\Psi_0(J^*,y^*)$ for $h=k,m$, and put
+\[
+A_-=\tfrac14\bigl(\Psi_0^{\max}+v^i_i+v^k_i+v^m_i\bigr),\qquad A_+=\tfrac14\bigl(\Psi_1(J^*,y^*)+v^i_i+v^k_i+v^m_i\bigr)\qquad\text{at }J=J^*.
+\]
+For $J\le J^*$ the attack is unique with $y=y_0(J)$. For each of the two heirs $h\in\{k,m\}$ separately, $J\mapsto\Psi_0(J,y_0(J))$ is continuously differentiable near $J^*$. The rule, a label or the history may decide between them in a way that is not continuous in $J$, but the payoff of $i$ is one of the two values or a mean of them, hence at most the larger one, and the larger one is at most $\Psi_0^{\max}+K|J-J^*|$; this gives the first bound. For $J>J^*$ Lemma~\ref{app:switch}\ref{app:sw2} gives $v^s_i=(1-\omega)\Psi_1(C,y)\le\Psi_1(C,y)\le\Psi_1(J^*,y^*)+K(J-J^*)$, and the convergence because $\omega\to0$, $C\to J^*$, $y\to y^*$.
+
+It remains to compare. The two sums differ only in the case that $k$ and $m$ are both not beaten: $\Psi_1(J^*,y^*)-\Psi_0^{\max}\ge q_1q_2\bigl(p_i(M-G_{\max})-|G(P_1;J^*)-G(P_2;J^*)|\bigr)$, where $G_{\max}$ is the larger of $G(P_1;J^*)$, $G(P_2;J^*)$. By Lemma~\ref{app:threemid} and \eqref{app:GKLlim}, $M=(1+\smallo(1))J^{*\gamma}$, while both values of $G$ are $\bigl(\frac{1+\Ph(\rho_0)}2+\smallo(1)\bigr)J^{*\gamma}$. So
+\[
+A_+-A_-\ \ge\ \tfrac14q_1q_2\Bigl(p_i\,\frac{1-\Ph(\rho_0)}2-\smallo(1)\Bigr)J^{*\gamma}>0 .
+\]
+The limits follow from Lemma~\ref{app:war} and $\Psi_0,\Psi_1=(1+\smallo(1))J^{*\gamma}$: $\frac14\bigl(1+1+2\cdot\frac{2+\kappa}3\bigr)=\frac{5+\kappa}6$.
+\end{proof}
+The jump is small, of the order $\eps_1^{2\gamma}J^{*\gamma}$, but it is there: just beyond $J^*$ the centre sends a very small stake against leaf $i$. This hardly changes any probability, but it puts $i$ on the list of possible heirs.
+
+\section{Five rulers: the last ruler has no best plan}\label{app:last}
+
+\subsection{An elementary lemma}
+
+Fix numbers $a,b>0$ with $a+b<1$, $0\le A_-<A_+$, $C_0>0$, $K\ge0$ and $V\in[0,1]$, and put $\alpha=A_+/a^\gamma$, $\alpha_-=A_-/a^\gamma$, $\beta=C_0/b^\gamma$,
+\[
+H(t)=\alpha t^\gamma+\beta(1-t)^\gamma ,\qquad H_-(t)=\alpha_-t^\gamma+\beta(1-t)^\gamma\qquad(0\le t\le1).
+\]
+For $\sigma\in(0,1)$ and small $\delta>0$ let $x_0=\sigma\delta$, $U=a-\sigma\delta$, $S=b-(1-\sigma)\delta$. For $0\le x\le\delta$ let $p=w(x,U)$, $q=w(\delta-x,S)$, and for numbers $v_1,v_2,v_3\ge0$
+\[
+B(x;v_1,v_2,v_3)=p(1-q)v_1+(1-p)q\,v_2+pq\,v_3,\qquad T=B(x_0;A_+,C_0,V).
+\]
+(In the application $B$ is the payoff of a ruler with the army $\delta$ who attacks two rulers, holding $U$ and $S$, with the stakes $x$ and $\delta-x$.)
+
+\begin{lemma}\label{app:nobest}
+Assume $\max H>b^{-\gamma}$. There is a nonempty open interval $I^+\subset(0,1)$, and for every compact $I\subset I^+$ a $\delta_0>0$, such that for $\sigma\in I$ and $0<\delta<\delta_0$:
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:nb1} $B(x;v_1,v_2,v_3)<T$ for all $0\le x\le\delta$ and all $v_1,v_2\ge0$, $0\le v_3\le V$ with
+\[
+v_1\le A_-+K\delta\ \ (x\le x_0),\qquad v_1\le A_++K(x-x_0)\ \ (x>x_0),\qquad v_2\le C_0+K|x-x_0| ;
+\]
+\item\label{app:nb2} $\delta<T$, $w(\delta,S)<T$, $w(\delta,U)\,w(U+\delta,S)<T$ and $w(\delta,U)(A_++K\delta)<T$.
+\end{enumerate}
+The same is true with an interval $I^-$ if the conditions on $v_1$ are replaced by $v_1\le A_++K(x_0-x)$ for $x<x_0$ and $v_1\le A_-+K\delta$ for $x\ge x_0$.
+$I^\pm$ and $\delta_0$ can be chosen locally uniformly in $(a,b,A_-,A_+,C_0,K,V)$.
+\end{lemma}
+\begin{proof}
+$H$ is strictly concave with a unique maximiser $\sigma_1\in(0,1)$, as $H'(0^+)=\infty$ and $H'(1^-)=-\infty$. We have $\max H>\max H_-$ (compare at the maximiser of $H_-$ if it is positive, and otherwise $\max H_-=\beta=H(0)<\max H$), $\max H>b^{-\gamma}$ by assumption, and $\max H>H(1)=\alpha$. Let $I^+$ be the set of $\sigma>\sigma_1$ with $H(\sigma)>\max\{\max H_-,b^{-\gamma},\alpha\}$; there $H'(\sigma)<0$. Let $\sigma\in I^+$.
+The following limits for $\delta\to0$ are uniform for $\sigma$ in compact sets. With $x=t\delta$,
+\[
+p\le\frac{\delta^\gamma t^\gamma}{U^\gamma},\quad q\le\frac{\delta^\gamma(1-t)^\gamma}{S^\gamma},\quad U\to a,\ S\to b,\quad pq=\bigO(\delta^{2\gamma}),\quad T=\delta^\gamma(H(\sigma)+\smallo(1)).
+\]
+
+(b) After division by $\delta^\gamma$ the four numbers have the limits $0$, $b^{-\gamma}$, $a^{-\gamma}\,w(a,b)=\dfrac1{a^\gamma+b^\gamma}<b^{-\gamma}$ and $\alpha$, all smaller than $H(\sigma)$.
+
+(a) For $x\le x_0$ we get $B\le\delta^\gamma(H_-(t)+\smallo(1))\le\delta^\gamma(\max H_-+\smallo(1))<T$. Let $x>x_0$, and let $p_0,q_0$ be the values of $p,q$ at $x_0$. Inserting the bounds for $v_1,v_2,v_3$ and using $B(x;A_+,C_0,V)=pA_++qC_0+pq(V-A_+-C_0)$,
+\[
+B(x;v_1,v_2,v_3)-T\le(p-p_0)[A_++q(V-A_+-C_0)]+(q-q_0)[C_0+p_0(V-A_+-C_0)]+K(x-x_0)(p+q).
+\]
+Both brackets are positive for small $\delta$, because $p_0,q\to0$ and $A_+,C_0>0$. Write $p=\chi(x^\gamma/U^\gamma)$ and $q=\chi((\delta-x)^\gamma/S^\gamma)$ with $\chi(z)=z/(1+z)$, where $0<\chi'\le1$ and $\chi'=1-\smallo(1)$ near $0$. Since $z\mapsto z^\gamma$ is concave,
+\[
+0<p-p_0\le\frac{\gamma x_0^{\gamma-1}(x-x_0)}{U^\gamma},\qquad q_0-q\ge(1-\smallo(1))\frac{\gamma(\delta-x_0)^{\gamma-1}(x-x_0)}{S^\gamma}.
+\]
+With $x_0=\sigma\delta$, $\delta-x_0=(1-\sigma)\delta$ and $K(p+q)=\bigO(\delta^\gamma)=\smallo(\delta^{\gamma-1})$ we obtain
+\[
+B(x;v_1,v_2,v_3)-T\le\delta^{\gamma-1}(x-x_0)\bigl(\gamma\alpha\sigma^{\gamma-1}-\gamma\beta(1-\sigma)^{\gamma-1}+\smallo(1)\bigr)=\delta^{\gamma-1}(x-x_0)\bigl(H'(\sigma)+\smallo(1)\bigr)<0 .
+\]
+For the second version take $\sigma<\sigma_1$ with the same inequalities; then $H'(\sigma)>0$, and for $x<x_0$ the same estimate with the roles of the two fronts exchanged ($q-q_0\le\gamma(\delta-x_0)^{\gamma-1}(x_0-x)/S^\gamma$ and $p_0-p\ge(1-\smallo(1))\gamma x_0^{\gamma-1}(x_0-x)/U^\gamma$) gives a negative difference.
+All conditions are strict inequalities between continuous functions of the parameters.
+\end{proof}
+
+\subsection{The fork}
+
+Let five rulers form the tree with the edges $u\,o$, $o\,s$, $s\,k$, $s\,m$ (the \emph{fork}); $o$ holds $\delta$, $u$ holds $U$, $s$ holds $S$, $k$ holds $\eps_1$ and $m$ holds $\eps_2$, with the total $1$. Suppose all rulers except $o$ have waited, $P=\{u,s,k,m\}$, and $o$ is drawn. His neighbours are $u$ and $s$. His plans are as follows.
+\begin{itemize}
+\item He waits. Then the game ends and he gets $\delta$.
+\item He attacks $s$ alone. He gets at most $w(\delta,S)$.
+\item He attacks $u$ alone. If he wins and stops, he is a leaf with $U+\delta$ in the star $\Sigma_4(U+\delta,\eps_1,\eps_2)$ with centre $s$, and $P=\emptyset$. If he wins and goes on, he attacks $s$ and gets altogether at most $w(\delta,U)w(U+\delta,S)$.
+\item He attacks $u$ with $x$ and $s$ with $\delta-x$, $0<x<\delta$. If he wins only against $u$, he is a leaf with $J=U+x$ in $\Sigma_4(J,\eps_1,\eps_2)$ with centre $s$, who holds $S+\delta-x$. If he wins only against $s$, he is the \emph{centre} of $\Sigma_4(J,\eps_1,\eps_2)$, and $u$ is the leaf with $J=U+x$. If he wins both, he is the centre between the small ends $k,m$
+and gets at most $V=1-(\text{least loss in Lemma~\ref{app:threedust}})$, and exactly $V$ if he continues with the best split. If he loses both, he gets $0$. So his payoff is $B(x;v_1,v_2,v_3)$, where $v_1$ is his payoff as a leaf, $v_2$ his payoff as the centre of $\Sigma_4(U+x,\eps_1,\eps_2)$ and $v_3\le V$.
+\end{itemize}
+
+\begin{proposition}\label{app:fivejump}
+Let \ref{app:H} hold in the star with centre $s$ for the leaves $i=o$ (after $o$ has beaten $u$), $k$ and $m$. There is a nonempty set $\mathcal D$ of vectors $(\delta,U,S,\eps_1,\eps_2)$ with positive entries and total $1$ for which $\Opt_o(c,\{u,s,k,m\})=\emptyset$. If $\gamma\ge\frac12$, $\mathcal D$ can be chosen relatively open in the set of all such vectors; for every $\gamma\in(0,1)$ it can be chosen relatively open in the set of those with $\eps_1=\eps_2$.
+\end{proposition}
+\begin{proof}
+Let $\eps_1,\eps_2$ be as in Proposition~\ref{app:jump} and apply Lemma~\ref{app:nobest} with $a=J^*(\eps_1,\eps_2)$, $b=1-J^*-\eps_1-\eps_2$ and $A_\pm,C_0,K,V$ from above. For small $\eps_1,\eps_2$ we have $\alpha\to\frac{5+\kappa}6>0$, $\beta\to1$ and $b\to1$, so
+$\max H\to\bigl(1+(\tfrac{5+\kappa}6)^{1/(1-\gamma)}\bigr)^{1-\gamma}>1$ and $\max H>b^{-\gamma}$. For $\sigma\in I^+$ and small $\delta$ put $U=a-\sigma\delta$, $S=b-(1-\sigma)\delta$. Then $U+x\le J^*$ exactly for $x\le x_0=\sigma\delta$, and $|U+x-J^*|=|x-x_0|\le\delta$. By Theorem~\ref{app:C07} equilibrium continuations exist, and by Proposition~\ref{app:jump} the payoffs $v_1,v_2,v_3$ satisfy the conditions of Lemma~\ref{app:nobest}\ref{app:nb1} for all equilibrium continuations. So every plan of $o$, with all equilibrium continuations, gives him less than $T$.
+On the other hand, if he attacks $\{u,s\}$ with $x\downarrow x_0$ and continues with the best split after a complete victory, his payoff tends to $T$ for \emph{all} equilibrium continuations, since then $v_1\to A_+$, $v_2\to C_0$ and $v_3=V$. (If the plan stopped after the complete victory, $v_3$ would stay below $V$ by Lemma~\ref{app:threedust}.) Hence for every value $v$ of every plan there is a plan all of whose values are larger, and $\Opt_o=\emptyset$ by \eqref{app:opt}.
+
+The parameters were $(\eps_1,\eps_2)$ in a small neighbourhood of a point of the diagonal (or on the diagonal if $\gamma<\frac12$), $\sigma=(J^*-U)/\delta$ in a compact interval with nonempty interior, and $0<\delta<\delta_0$. As $J^*$ is continuous and all constants are locally uniform, these conditions describe a set with nonempty interior in the coordinates $(\delta,U,\eps_1,\eps_2)$, or $(\delta,U,\eps_1)$ on the diagonal, and $S$ is determined by the total.
+\end{proof}
+
+\section{From five rulers to \texorpdfstring{$n$}{n} rulers}\label{app:reduction}
+
+\begin{proposition}\label{app:master}
+Let $0<\gamma<1$, $f(x)=x^\gamma$, $n\ge5$, and suppose there are four different rulers $s,o,k,m$ and numbers $p_o>0$, $p_k,p_m\ge0$ with sum $1$ such that the rule has the following property: whenever $s$ attacks exactly $\{o,k,m\}$ and is totally defeated, and $o$ had before the attack fewer resources than $k$ and than $m$ and met a smaller stake than each of them, the heir is $o,k,m$ with the probabilities $p_o,p_k,p_m$.
+Let $\Delta=\{r\in(0,\infty)^n:\sum r_v=1\}$. There is a tree $G$ on the $n$ rulers and a nonempty set $O\subset\Delta$ such that no equilibrium exists for the map $G$ and initial resources $r\in O$.
+\begin{enumerate}[label=(\alph*)]
+\item\label{app:m1} If $\gamma\ge\frac12$ or $n\ge6$, then $O$ can be chosen relatively open in $\Delta$.
+\item\label{app:m2} If $n=5$ and $\gamma<\frac12$, then $O$ can be chosen relatively open in $\{r\in\Delta:r_k=r_m\}$.
+\item\label{app:m3} If the rule does not depend on the unit of resources (multiplying all resources and stakes by the same factor changes neither the allowed labels nor the probabilities), then no equilibrium exists for $\lambda r$, $\lambda>0$, $r\in O$; in case \ref{app:m1} this is a nonempty open subset of $\R^n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $u$ be a fifth ruler and $z_1,\dots,z_{n-5}$ the remaining ones. Let $G$ have the edges $uo$, $os$, $sk$, $sm$ and $sz_q$ for all $q$. Let $R_s=r_s+\sum_qr_{z_q}$. We show that a history leads from the initial state to the fork of Appendix~\ref{app:last}, in which $s$ owns the lands $s,z_1,\dots,z_{n-5}$, with $P=\{u,s,k,m\}$ and $o$ drawn next. If $\Opt_o=\emptyset$ there, then no equilibrium exists, by Lemma~\ref{app:rec}.
+
+\emph{Direct reduction.} If $n>5$, first $s$ is drawn, uses the plan to attack $z_1$ alone, then $z_2$ alone, and so on, and wins every time, which has positive probability. He then holds $R_s$, and $P=\emptyset$. If $n=5$ this step is omitted: $s$ holds $R_s=r_s$ from the start, and an empty plan would count as waiting, after which he could not be drawn again in the same round. After that $u$, $k$, $m$ and $s$ are drawn, in some order, and wait. Only $o$ is left and is drawn. These moves need not be optimal; subgame perfection requires optimal behaviour after every legal history. The state is the fork with $(\delta,U,S,\eps_1,\eps_2)=(r_o,r_u,R_s,r_k,r_m)$.
+If $o$ later owns two lands or $s$ several, the neighbours are those of the fork, and the rule is applied to the ruler $s$, who attacks the rulers $o,k,m$; so \ref{app:H} holds in the star. Therefore $O=\{r\in\Delta:(r_o,r_u,R_s,r_k,r_m)\in\mathcal D\}$ has the required property. This proves \ref{app:m1} for $\gamma\ge\frac12$ and \ref{app:m2}, and gives a nonempty set $O$ in all cases.
+
+\emph{Equalising the leaves; $n\ge6$ and any $\gamma$.} Let $\mathcal D_0$ be the set of $(\delta,U,S,\eps)$ with $(\delta,U,S,\eps,\eps)\in\mathcal D$, where $\mathcal D$ is relatively open on the diagonal. Let $O$ be the set of $r\in\Delta$ with
+\[
+0<\tau:=r_m-r_k<r_s\qquad\text{and}\qquad(r_o,r_u,R_s-\tau,r_m)\in\mathcal D_0 .
+\]
+The total of the fork is right, since $r_o+r_u+(R_s-\tau)+2r_m=r_o+r_u+R_s+r_k+r_m=1$. The set $O$ is relatively open in $\Delta$, and nonempty: take a point of $\mathcal D_0$, $r_m=\eps$, $r_k=\eps-\tau$ with a very small $\tau>0$, and split $S+\tau$ among $s$ and the $z_q$ with $r_s>\tau$. For $r\in O$ let $s$ be drawn first and attack $\{k,z_1\}$ with the stakes $\tau$ and $r_s-\tau$; let him lose against $k$ and win against $z_1$, which has positive probability.
+Then $k$ holds $r_k+\tau=r_m$, and $s$ holds $r_s-\tau+r_{z_1}$. No heir is needed, and a new round begins. If $n>6$, now $s$ is drawn again and beats the remaining $z_q$ one by one; if $n=6$ none remain, and this step is omitted. In both cases $s$ holds $R_s-\tau$ and $P=\emptyset$, and $u$, $k$, $m$ and $s$ are drawn and wait as before.
+
+\emph{Units.} The function $w$ is homogeneous of degree $0$. So under the assumption of \ref{app:m3} multiplying all resources and stakes by $\lambda$ is an isomorphism of games up to the factor $\lambda$ in the payoffs. The cone over a relatively open subset of $\Delta$ is open in $\R^n$.
+\end{proof}
+
+The second part explains why six rulers are easier than five. For $\gamma<\frac12$ and unequal leaves the last term in \eqref{app:lower} is not controlled by \eqref{app:absorb}, and the best stake on $i$ may start with a jump. A sixth ruler makes it possible to reach \emph{exactly} equal leaves from an open set of initial resources. Whether the five-ruler set contains an open set for $\gamma<\frac12$ is not decided here.
+
+\section{Rules based on the attacked set or on low scores}\label{app:setrules}
+
+\begin{theorem}[Nature draws, with probabilities depending on the loser and the attacked set]\label{app:C10}
+Let $0<\gamma<1$ and $f(x)=x^\gamma$. For every ruler $i$ and every nonempty set $T\not\ni i$ of rulers let $\chi_i(T)$ be a probability vector on $T$, and let the heir of $i$ after a total defeat against $T$ be drawn from $\chi_i(T)$. Then
+an equilibrium exists on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\maintext{thm:C10}.
+For $n\ge5$ there is a tree and a nonempty set of resources with total $1$ without equilibrium, which can be chosen relatively open in $\Delta$ if $\gamma\ge\frac12$ or $n\ge6$. In particular this holds for equal probabilities, $\chi_i(T)(h)=1/|T|$.
+\end{theorem}
+\begin{proof}
+For $n\le4$ this is Theorem~\ref{app:C07}. Let $n\ge5$, let $s$ be any ruler and $T$ a set of three other rulers. Choose $o\in T$ with $\chi_s(T)(o)>0$, and let $T=\{o,k,m\}$. The assumption of Proposition~\ref{app:master} holds with $(p_o,p_k,p_m)=\chi_s(T)$, even without the conditions on resources and stakes.
+\end{proof}
+
+By Proposition~\ref{app:master}\ref{app:m3} the cone over the relatively open set is an open subset of $\R^n$, because these rules do not depend on units.
+
+\begin{theorem}[Deterministic rules depending on the loser and the attacked set]\label{app:C08}
+Let $0<\gamma<1$, $f(x)=x^\gamma$, and let $\chi$ assign to every ruler $i$ and nonempty $T\not\ni i$ a ruler $\chi(i,T)\in T$, who inherits after a total defeat of $i$ against $T$. An equilibrium exists on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\maintext{thm:C08}.
+If $n\ge6$, or $n=5$ and $\gamma\ge\frac12$, there is a tree for which the resources without equilibrium contain a nonempty open subset of $\R^n$.
+\end{theorem}
+\begin{proof}
+This is Theorem~\ref{app:C10} for probabilities in $\{0,1\}$; here $o=\chi(s,T)$ and $p_o=1$.
+\end{proof}
+
+\begin{theorem}[Low scores, ties chosen by the attacker]\label{app:C17}
+Let $0<\gamma<1$, $f(x)=x^\gamma$, and let $\varphi:\R^2\to\R$ satisfy
+\begin{equation}\label{app:low}
+\varphi(r',x')<\varphi(r,x)\quad\text{whenever } r<r'\text{ and }x<x' .
+\end{equation}
+After a total defeat of $i$ against $T$ with the stakes $x$ the land goes to a ruler $j\in T$ with the highest score $\varphi(r_j,x_j)$, and if there are several, the attacker chooses one of them. An equilibrium exists on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\maintext{thm:C17}.
+If $n\ge6$, or $n=5$ and $\gamma\ge\frac12$, there is a tree for which the set of resources without equilibrium contains a nonempty relatively open subset of $\Delta$. In particular this holds for the rules ``the poorest attacked ruler inherits'', $\varphi=-r$, and ``the smallest stake inherits'', $\varphi=-x$, with ties decided by the attacker.
+\end{theorem}
+\begin{proof}
+For $n\le4$ use Theorem~\ref{app:C07}. For $n\ge5$ let $s,o,k,m$ be any four rulers. If $s$ attacks $\{o,k,m\}$, and $o$ has fewer resources and meets a smaller stake than $k$ and than $m$, then by \eqref{app:low} $o$ alone has the highest score. There is no tie and no choice, and $o$ inherits. So Proposition~\ref{app:master} applies with $p_o=1$.
+\end{proof}
+
+The choice at ties matters only after attacks of $s$ on $\{k,m\}$, below the switch. It may change the payoff of $i$ there by a small amount. It does not change $A_-$, which was defined with the larger of the values for the two heirs, nor the inequality $A_-<A_+$. The argument does not apply to scores that increase with resources or stakes: for ``the largest stake inherits'' an equilibrium always exists (Theorem~\ref{app:C11}\ref{app:max}), and for ``the richest attacked ruler inherits, ties decided by the attacker'' the question is open.
+
+\section{Score rules without a choice at ties}\label{app:score}
+
+Let $\varphi:\R^2\to\R$ be a score. We call $\varphi$
+\begin{align}
+\text{\emph{rising} if}\quad&\varphi(r',x')<\varphi(r,x)\ \text{ whenever } r'<r\text{ and }x<x',\label{app:up}\\
+\text{\emph{falling} if}\quad&\varphi(r',x')<\varphi(r,x)\ \text{ whenever } r<r'\text{ and }x'<x.\label{app:down}
+\end{align}
+``Rising'' means: more resources and a smaller stake increase the score. The richest attacked ruler ($\varphi=r$) and the smallest stake ($\varphi=-x$) are rising, the poorest attacked ruler ($\varphi=-r$) and the largest stake ($\varphi=x$) are falling. After a total defeat of $i$ let $\best$ be the set of attacked rulers with the highest score. The heir is drawn from a probability vector $\chi_i(\best)$ on $\best$ that depends only on $i$ and on this set.
+This contains deterministic rules for ties, such as the smallest name, and fair draws. The attacker has no choice.
+
+\begin{theorem}\label{app:C09}
+Let $0<\gamma<1$, $f(x)=x^\gamma$, let $\varphi$ be rising or falling, and let ties be decided as above. An equilibrium exists on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\maintext{thm:C09}. For every $n\ge5$ there is a tree for which the set of resources without equilibrium contains a nonempty relatively open subset of $\Delta$, and a nonempty open subset of $\R^n$ if the order of the scores does not depend on the unit of resources.
+In particular this holds for the richest, the poorest, the largest stake and the smallest stake, with ties decided by names or by a fair draw.
+\end{theorem}
+
+The switch between target sets of Appendix~\ref{app:star} is not used here. The jump comes from two large fronts against two \emph{almost equal} leaves: the heir changes when the order of their resources changes.
+
+\begin{proof}
+For $n\le4$ use Theorem~\ref{app:C07}. Let $n\ge5$. Choose a ruler $s$ and two others; name them $o$ and $m$ such that
+\[
+\bar p:=\chi_s(\{o,m\})(o)<1 ,
+\]
+which is possible because the two probabilities add up to $1$. Let $u$ and $i$ be two further rulers and $z_1,\dots,z_{n-5}$ the rest. The map has the edges $uo$, $os$, $sm$, $si$ and $sz_q$. By the direct reduction in the proof of Proposition~\ref{app:master} it suffices to find a nonempty relatively open set of resources $(\delta,U,S,R,J)$ of $o,u,s,m,i$ with total $1$ in the fork such that $\Opt_o(c,\{u,s,m,i\})=\emptyset$.
+
+\emph{The star.} Consider $\Sigma_4$ with centre $s$ and the leaves $i$ with $J$, $o$ with $Q$ (in the place of $k$, $\eps_1=Q$) and $m$ with $R$ ($\eps_2=R$). Let $\eps$ be small, and let $J$ be so that $J^\gamma/\eps^\gamma$ is slightly less than $b_0$, as in Lemma~\ref{app:below}; $Q$ and $R$ are close to $\eps$. By that lemma the only best first attack of $s$ is on $\{o,m\}$ with $y=y_0(J;Q,R)$, and the stakes satisfy
+$x_o>x_m\iff Q<R$ and $x_o=x_m\iff Q=R$. So if $s$ loses both fronts, then
+\begin{equation}\label{app:heirs}
+\begin{array}{l|ccc}
+&Q<R&Q=R&Q>R\\\hline
+\text{rising}&m&o\text{ with probability }\bar p&o\\
+\text{falling}&o&o\text{ with probability }\bar p&m
+\end{array}
+\end{equation}
+inherits, because for $Q\ne R$ the leaf with more resources meets the smaller stake, and for $Q=R$ both scores are equal. If $s$ beats $o$, then $o$ gets $0$. If $s$ loses the front against $o$, alone or together with that against $m$, a state of Lemma~\ref{app:threebig}\ref{app:threebigb} with the small end $i$ follows. So, with $G_K$, $L$ from \eqref{app:GKL} the payoff of $o$, if $s$ is drawn first, is
+\begin{equation}\label{app:psiO}
+v^s_o=q_1(1-q_2)\,G_K(P_1;J)+q_1q_2\times
+\begin{cases}1-L(P_2;J)&\text{if $o$ inherits,}\\ G_K(P_1;J)&\text{if $m$ inherits;}\end{cases}
+\end{equation}
+in the first case $o$ is the centre and $m$ the big end, in the second it is the other way round. All functions here are analytic in $(J,Q,R)$ near $(J,\eps,\eps)$. By \eqref{app:GKLlim} the difference of the two cases is
+\begin{align*}
+1-L(P_2;J)-G_K(P_1;J)&=1-\bigl(m(\tfrac12)+\tfrac12\bigr)+\smallo(1)\\
+&=\tfrac12-2^{-\gamma}\Ph(\rho_0)^2+\smallo(1)=2^{-\gamma}b_0+\smallo(1)>0 .
+\end{align*}
+By Lemma~\ref{app:war} each of the four rulers attacks at once if he is drawn first, and the other three payoffs in \eqref{app:quarter} are analytic and do not depend on the rule. Let $A_+$ be the payoff of $o$ at $Q=R$ if $o$ inherits for certain and $A_-$ the one if he inherits with probability $\bar p$; then $A_+-A_-=\frac14(1-\bar p)q_1q_2(2^{-\gamma}b_0+\smallo(1))>0$. So there is a constant $K$, locally uniform, such that for $Q$ near $R$ all equilibrium payoffs $e$ satisfy
+\[
+\text{rising: }\ e_o\le A_-+K(R-Q)\ (Q\le R),\quad|e_o-A_+|\le K(Q-R)\ (Q>R);
+\]
+\[
+\text{falling: }\ |e_o-A_+|\le K(R-Q)\ (Q<R),\quad e_o\le A_-+K(Q-R)\ (Q\ge R).
+\]
+The payoff of the centre is $\frac14\bigl(1-m_0(J)+v^i_s+v^o_s+v^m_s\bigr)$; it does not depend on the rule, is analytic, and equals some $C_0$ at $Q=R$. As $\eps\to0$ and $J^\gamma/\eps^\gamma\to b_0$, $C_0\to1$ and
+$A_\pm/R^\gamma\to\frac14\bigl(1+\frac{\Ph(\rho_0)^2+\kappa}2+\frac{2(2+\kappa)}3\bigr)>0$ by Lemma~\ref{app:war} and \eqref{app:GKLlim}.
+
+\emph{The fork.} Now $o$ holds $\delta$, $u$ holds $U$, and all but $o$ have waited. If $o$ attacks $u$ with $x$ and $s$ with $\delta-x$, then after winning only against $u$ he is the leaf with $Q=U+x$ in the star just described; after winning only against $s$ he is the centre of such a star, and $u$ is the leaf with $Q=U+x$; after winning both he is the centre between the small ends $m$ and $i$. The other plans are as in Appendix~\ref{app:last}, with $\{k,m\}$ replaced by $\{i,m\}$. Apply Lemma~\ref{app:nobest} with $a=R$ and $b=1-2R-J$, so that $U=R-\sigma\delta$, $S=b-(1-\sigma)\delta$ and the total is $1$; here $U+x<R\iff x<x_0$. Since $b\to1$, $C_0\to1$ and $\alpha=A_+/R^\gamma$ has a positive limit, $\max H>b^{-\gamma}$ holds for small $\eps$. If $\varphi$ is rising, use the first version of the lemma, with $\sigma\in I^+$, and let $x\downarrow x_0$; if $\varphi$ is falling, use the second version, with $\sigma\in I^-$, and let $x\uparrow x_0$.
+In both cases the plans continue with the best split against $m$ and $i$ after a complete victory, as in the proof of Proposition~\ref{app:fivejump}. Every plan gives $o$ less than $T$, while plans with values arbitrarily close to $T$ exist, for all equilibrium continuations. So $\Opt_o=\emptyset$.
+
+\emph{Open sets.} The free parameters are $R$ near $\eps$, $J$ in a small open interval, $\sigma$ in the interior of a compact interval contained in $I^+$ or $I^-$, and $\delta\in(0,\delta_0)$; $\sigma=(R-U)/\delta$ is a continuous function of the resources. These are open conditions on $(\delta,U,R,J)$, and $S$ is determined by the total. No restriction on $\gamma$ was used. The statement for $\R^n$ follows as in Proposition~\ref{app:master}\ref{app:m3}.
+\end{proof}
+
+\begin{remark}\label{app:tieschosen}
+The strict inequality $\bar p<1$ at the tie is essential. If the attacker may choose among equals, he may choose $o$ exactly at the tie, as a reward or punishment that depends on the history, and then $o$ attains the value $T$ at $x=x_0$. For the largest stake this restores existence for every $n$ by Theorem~\ref{app:C11}. For the smallest stake and the poorest ruler it does not help, by Theorem~\ref{app:C17}, because there the other mechanism is available, in which no tie occurs.
+\end{remark}
+
+\section{Conditions and evidence at a glance}\label{app:table}
+
+Table~\ref{app:tab-conditions} lists the hypotheses and conclusions. The logical dependencies are as follows.
+\begin{itemize}
+\item Theorem~\ref{app:C11} uses only the recursion of Appendix~\ref{app:recursion}.
+\item Theorem~\ref{app:C07} uses Theorem~\ref{app:C11} for one particular rule, the draw proportional to the stakes, and Lemma~\ref{app:duel}.
+\item Theorems~\ref{app:C10}, \ref{app:C08} and~\ref{app:C17} use Theorem~\ref{app:C07} for $n\le4$ and Proposition~\ref{app:master} for $n\ge5$, which rests on Appendices~\ref{app:tullock}--\ref{app:last}.
+\item Theorem~\ref{app:C09} uses Theorem~\ref{app:C07}, Lemmas~\ref{app:below}, \ref{app:war} and~\ref{app:nobest} and the direct reduction in Proposition~\ref{app:master}, but neither Lemma~\ref{app:switch} nor Proposition~\ref{app:jump}.
+\end{itemize}
+No step is numerical.
+
+The formal statements are declarations of the accompanying Lean~4 development. The proofs in this appendix were written for a human reader and are partly organised in a different way; the formal development verifies the theorems, not this text. Two differences in the hypotheses should be kept in mind.
+In the formal versions of Theorem~\ref{app:C09} the score is in addition weakly monotone in each variable, a deterministic rule for ties is a symmetric function of two names, and \texttt{gameB\_exists\_spe\_iff} assumes that the order of the scores is unit-free. The open subset of $\R^n$ in that theorem is formal if a symmetric function of two names decides ties (\texttt{score\_open}); for lotteries the formal statement is about $\Delta$ (\texttt{gameC\_open}), and the step to $\R^n$ is Proposition~\ref{app:master}\ref{app:m3}. For Theorem~\ref{app:C08}, and for the part of Theorem~\ref{app:C09} that \texttt{score\_open} covers, the formal development also excludes Markov equilibria, pure and mixed; this is not proved here.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\caption{Hypotheses and conclusions of the six main theorems. ``Eq.'' means a history-dependent pure-strategy subgame perfect equilibrium. $\Delta$: positive resources with total $1$.}\label{app:tab-conditions}\\
+\toprule
+Theorem&Hypotheses&Conclusion&Where proved; formal statement\\\midrule
+\endfirsthead
+\toprule
+Theorem&Hypotheses&Conclusion&Where proved; formal statement\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\ref{app:C07}&Connected map; at most four active rulers; \ref{app:F1}, \ref{app:F2} (for $x^\gamma$: $0<\gamma<1$); any rule for the heir (deterministic, draw, choice by label), at least one allowed label for each attack&Eq.\ exists for all positive resources&Appendix~\ref{app:four}, using Theorem~\ref{app:C11} for the proportional draw; \texttt{exists\_spe\_le\_four}, \texttt{exists\_spe\_le\_four'}\\\addlinespace
+\ref{app:C10}&$0<\gamma<1$; nature draws the heir; probabilities depend only on the loser and the attacked set&Eq.\ for all connected maps and positive resources $\iff n\le4$. No eq.\ on a relatively open subset of $\Delta$ if $n=5,\gamma\ge\frac12$ or $n\ge6$; for $n=5,\gamma<\frac12$ on a nonempty set with two equal leaves&Appendices~\ref{app:tullock}--\ref{app:setrules}; \texttt{lotS\_exists\_spe\_iff}, \texttt{unif\_exists\_spe\_iff}, \texttt{lotS\_open}, \texttt{lotS\_open\_all}\\\addlinespace
+\ref{app:C08}&$0<\gamma<1$; one certain heir, depending only on the loser and the attacked set&Same equivalence; open subset of $\R^n$ if $n=5,\gamma\ge\frac12$ or $n\ge6$&Special case of Theorem~\ref{app:C10}; \texttt{gameS\_exists\_spe\_iff}, \texttt{gameS\_open}, \texttt{gameS\_open\_all}\\\addlinespace
+\ref{app:C17}&$0<\gamma<1$; highest score inherits; score strictly lower for more resources \emph{and} larger stake, \eqref{app:low}; ties chosen by the attacker&Same equivalence; relatively open subset of $\Delta$ if $n=5,\gamma\ge\frac12$ or $n\ge6$&Appendices~\ref{app:tullock}--\ref{app:setrules}; \texttt{gameA\_exists\_spe\_iff}, \texttt{gameA\_open}, \texttt{two\_choices}\\\addlinespace
+\ref{app:C09}&$0<\gamma<1$; highest score inherits; score rising \eqref{app:up} or falling \eqref{app:down}; ties decided by a fixed distribution (names or draw), \emph{not} by the attacker&Same equivalence; relatively open subset of $\Delta$ for \emph{every} $n\ge5$ and $0<\gamma<1$; open subset of $\R^n$ if the order of scores is unit-free&Appendix~\ref{app:score}; \texttt{gameL\_exists\_spe\_iff}, \texttt{gameB\_exists\_spe\_iff}, \texttt{score\_open}, \texttt{gameC\_exists\_spe\_iff}, \texttt{gameC\_open}, \texttt{four\_rules}, \texttt{four\_draws}\\\addlinespace
+\ref{app:C11}&Any $n$, any map, positive resources; \ref{app:F1} (for $x^\gamma$: any $\gamma>0$); rule closed in the sense of Definition~\ref{app:closed}&Eq.\ exists. Examples: draw proportional to stakes; largest stake with ties chosen by the attacker. Sufficient condition only&Appendix~\ref{app:existence}; \texttt{exists\_spe}, \texttt{prop\_exists}, \texttt{max\_exists}; Proposition~\ref{app:jumps}: \texttt{certain\_jumps}\\
+\end{longtable}}

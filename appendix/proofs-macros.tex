@@ -1,0 +1,26 @@
+% Macros and theorem environments used by proofs.tex.
+% Every definition is guarded, so that the file can be loaded after the preamble of a paper.
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\Eq}{\mathcal{E}}              % set of equilibrium payoff vectors
+\providecommand{\Val}{\mathcal{V}}             % payoff vectors of a plan
+\providecommand{\Opt}{\mathcal{O}}             % payoff vectors of a best plan
+\providecommand{\Rule}{\mathcal{L}}            % rule for the heir
+\providecommand{\lot}{\vartheta}              % probabilities of the heir
+\providecommand{\bigO}{\mathrm{O}}
+\providecommand{\smallo}{\mathrm{o}}
+\providecommand{\ph}{\pi}                      % duel value
+\providecommand{\Ph}{\Phi}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\best}{\operatorname{Best}}
+% prints a pointer to the main text only if the label exists there
+\providecommand{\maintext}[1]{\ifcsname r@#1\endcsname\ (this is Theorem~\ref{#1} of the main text)\fi}
+\makeatletter
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}[section]}{}
+\@ifundefined{lemma}{\newtheorem{lemma}[theorem]{Lemma}}{}
+\@ifundefined{proposition}{\newtheorem{proposition}[theorem]{Proposition}}{}
+\@ifundefined{corollary}{\newtheorem{corollary}[theorem]{Corollary}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\newtheorem{definition}[theorem]{Definition}}{}
+\@ifundefined{remark}{\newtheorem{remark}[theorem]{Remark}}{}
+\theoremstyle{plain}
+\makeatother

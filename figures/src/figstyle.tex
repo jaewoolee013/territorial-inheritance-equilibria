@@ -1,0 +1,41 @@
+% Shared style for all figures. Edit colours, fonts and macros here.
+% Drawn at final size: text width 160 mm, smallest text 7.5 pt.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+\DeclareMathSizes{7.5}{7.5}{6}{5}
+\DeclareMathSizes{8.5}{8.5}{6.5}{5.5}
+\DeclareMathSizes{9.5}{9.5}{7}{6}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Colours that stay apart with colour-vision deficiency and in grey print.
+\definecolor{cA}{HTML}{0072B2}
+\definecolor{cB}{HTML}{C04A00}
+\definecolor{cC}{HTML}{5A5A5A}
+\definecolor{cInk}{HTML}{1A1A1A}
+\definecolor{cSoft}{HTML}{5F5F5F}
+\newcommand{\sz}{\fontsize{8.5}{10.5}\selectfont}   % normal figure text
+\newcommand{\szs}{\fontsize{7.5}{9}\selectfont}     % small figure text
+\newcommand{\szh}{\fontsize{9.5}{11.5}\selectfont}  % panel headings
+\tikzset{
+  every node/.append style={text=cInk},
+  every picture/.append style={line cap=round,line join=round},
+  land/.style={circle,draw,line width=.7pt,minimum size=7.4mm,inner sep=0pt,font=\sz},
+  ownA/.style={fill=cA!20,draw=cA,line width=1.1pt},
+  ownB/.style={fill=cB!16,draw=cB},
+  ownC/.style={fill=cC!16,draw=cC},
+  ownD/.style={fill=white,draw=cC,line width=.9pt},
+  border/.style={draw=cSoft,line width=.8pt},
+  attack/.style={-{Stealth[length=2.1mm,width=1.7mm]},draw=cA,line width=1.2pt},
+  weak/.style={-{Stealth[length=1.7mm,width=1.4mm]},draw=cA,line width=.8pt,densely dashed},
+  flow/.style={-{Stealth[length=2mm,width=1.6mm]},draw=cInk,line width=.7pt},
+  realm/.style={rounded corners=4mm,line width=.6pt,inner sep=1.1mm},
+  head/.style={font=\szh\bfseries,anchor=west,inner sep=0pt},
+  note/.style={font=\szs,text=cSoft,align=center,inner sep=1pt},
+  lab/.style={font=\sz,align=center,inner sep=1pt},
+  amt/.style={font=\szs,align=center,inner sep=0.5pt},
+}

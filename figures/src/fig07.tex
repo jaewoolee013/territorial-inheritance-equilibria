@@ -1,0 +1,32 @@
+% fig07: the two ways in which the heir can jump in the four-ruler star
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{me/.style={ownB,line width=1.1pt},oth/.style={fill=white,draw=cC,line width=.9pt},mid/.style={minimum size=7.4mm}}
+\newcommand{\str}[2]{% x offset, text below
+  \begin{scope}[xshift=#1cm]
+  \node[land,me,mid] (O) at (0,0) {$o$};
+  \node[land,oth,mid,minimum size=9.5mm] (s) at (1.45,0) {$s$};
+  \node[land,oth,mid] (k) at (2.65,.8) {$k$};
+  \node[land,oth,mid] (m) at (2.65,-.8) {$m$};
+  \begin{scope}[on background layer]\draw[border] (O)--(s) (s)--(k) (s)--(m);\end{scope}
+  \node[lab] at (1.3,-2.05) {#2};
+  \end{scope}}
+\node[head] at (-.4,1.95) {(a) Is $o$ attacked at all?};
+\node[note,anchor=west] at (-.4,1.5) {rules R0, R1, R9 and R11};
+\str{0}{$U+z\le J'$: $s$ leaves $o$\\alone; after a total defeat\\$k$ or $m$ inherits}
+\draw[attack] (s.60) to[bend left=22] (k.180); \draw[attack] (s.-60) to[bend right=22] (m.180);
+\str{4.05}{$U+z>J'$: a small stake\\against $o$, who can\\now inherit}
+\draw[attack] (s.60) to[bend left=22] (k.180); \draw[attack] (s.-60) to[bend right=22] (m.180);
+\draw[weak] (s.150) to[bend right=30] (O.35);
+\begin{scope}[xshift=8.6cm]
+\node[head] at (-.4,1.95) {(b) Which of the two targets is stronger?};
+\node[note,anchor=west] at (-.4,1.5) {rules R2--R6 and R10; thick arrow: the larger stake};
+\str{0}{$U+z<\varepsilon_m$:\\up score: $m$ inherits\\down score: $o$ inherits}
+\draw[attack,line width=2pt] (s.150) to[bend right=30] (O.35); \draw[attack,line width=.8pt] (s.-60) to[bend right=22] (m.180);
+\str{4.05}{$U+z>\varepsilon_m$:\\up score: $o$ inherits\\down score: $m$ inherits}
+\draw[attack,line width=.8pt] (s.150) to[bend right=30] (O.35); \draw[attack,line width=2pt] (s.-60) to[bend right=22] (m.180);
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,74 @@
+% fig05: the five-ruler structure used in the non-existence proofs, and the two ways in which the heir can jump
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{me/.style={ownB,line width=1.1pt},oth/.style={fill=white,draw=cC,line width=.9pt},big/.style={minimum size=12mm},tiny/.style={minimum size=6.2mm},mid/.style={minimum size=7.4mm},
+ mine/.style={-{Stealth[length=2.1mm,width=1.7mm]},draw=cB,line width=1.2pt}}
+% ---------------------------------------------------------------- panel a
+\node[head] at (-.4,1.95) {(a) The map, and the last ruler to be asked};
+\node[land,oth,mid] (u) at (0,0) {$u$};
+\node[land,me,tiny] (o) at (1.8,0) {$o$};
+\node[land,oth,big] (s) at (3.9,0) {$s$};
+\node[land,oth,mid] (k) at (5.7,.85) {$k$};
+\node[land,oth,mid] (m) at (5.7,-.85) {$m$};
+\begin{scope}[on background layer]\draw[border] (u)--(o)--(s) (s)--(k) (s)--(m);\end{scope}
+\draw[mine] (o.140) to[bend right=35] node[above=1pt,amt]{$z$} (u.35);
+\draw[mine] (o.40) to[bend left=35] node[above=1pt,amt]{$\delta-z$} (s.155);
+\node[amt] at (0,-.62) {$U$}; \node[amt] at (1.8,-.55) {$\delta$ (small)}; \node[amt] at (3.9,-.85) {$S$ (large)};
+\node[note,anchor=north west,align=left] at (-.4,-1.42) {$u$, $s$, $k$ and $m$ have waited. Now $o$ divides the army $\delta$\\between $u$ and $s$.};
+% ---------------------------------------------------------------- panel b
+\begin{scope}[xshift=9.1cm]
+\node[head] at (-.4,1.95) {(b) $o$ has beaten $u$ and lost to $s$};
+\node[land,me,mid] (u) at (0,0) {$o$};
+\node[land,me,mid] (o) at (.95,0) {$o$};
+\node[land,oth,big] (s) at (3.3,0) {$s$};
+\node[land,oth,mid] (k) at (5.1,.85) {$k$};
+\node[land,oth,mid] (m) at (5.1,-.85) {$m$};
+\begin{scope}[on background layer]\node[realm,fit=(u)(o),draw=cB,fill=cB!5] (O) {}; \draw[border] (O)--(s) (s)--(k) (s)--(m);\end{scope}
+\node[amt] at (.47,-.75) {$U+z$}; \node[amt] at (3.3,-.85) {$S+\delta-z$};
+\node[note,anchor=north west,align=left] at (-.4,-1.42) {Four rulers are left and $s$ is in the middle. A little\\more or less $z$ changes what $s$ does next.};
+\end{scope}
+% ---------------------------------------------------------------- panel c, d : small stars
+\newcommand{\str}[2]{% x offset, caption
+  \begin{scope}[xshift=#1cm]
+  \node[land,me,mid] (O) at (0,0) {$o$};
+  \node[land,oth,mid,minimum size=9.5mm] (s) at (1.45,0) {$s$};
+  \node[land,oth,mid] (k) at (2.65,.8) {$k$};
+  \node[land,oth,mid] (m) at (2.65,-.8) {$m$};
+  \begin{scope}[on background layer]\draw[border] (O)--(s) (s)--(k) (s)--(m);\end{scope}
+  \node[lab] at (1.3,-1.85) {#2};
+  \end{scope}}
+\begin{scope}[yshift=-5.15cm]
+\node[head] at (-.4,1.85) {(c) Switch 1: is $o$ attacked at all?};
+\node[note,anchor=west] at (-.4,1.4) {used for R0, R1, R9 and R11};
+\str{0}{$U+z\le J'$:\\[1pt] $s$ leaves $o$ out,\\$k$ or $m$ inherits}
+\draw[attack] (s.60) to[bend left=22] (k.180); \draw[attack] (s.-60) to[bend right=22] (m.180);
+\str{4.05}{$U+z> J'$:\\[1pt] a small stake against $o$,\\who can now inherit}
+\draw[attack] (s.60) to[bend left=22] (k.180); \draw[attack] (s.-60) to[bend right=22] (m.180);
+\draw[weak] (s.150) to[bend right=30] (O.35);
+\end{scope}
+\begin{scope}[xshift=9.1cm,yshift=-5.15cm]
+\node[head] at (-.4,1.85) {(d) Switch 2: who has the better score?};
+\node[note,anchor=west] at (-.4,1.4) {used for R2--R6 and R10};
+\str{0}{armies of $o$ and $m$ nearly equal:\\[1pt] $s$ attacks both and spares $k$; the heir\\changes where $U+z$ passes $m$'s army}
+\draw[attack] (s.150) to[bend right=30] (O.35); \draw[attack] (s.-60) to[bend right=22] (m.180);
+\end{scope}
+% ---------------------------------------------------------------- panel e
+\begin{scope}[yshift=-10.45cm]
+\node[head] at (-.4,2.15) {(e) $o$ has no best plan (schematic, not computed)};
+\draw[flow,draw=cSoft] (0,0)--(6.3,0); \draw[flow,draw=cSoft] (0,0)--(0,1.85);
+\node[lab,anchor=north] at (6.0,-.1) {$z$}; \node[lab,rotate=90] at (-.95,.8) {payoff of $o$};
+\draw[draw=cB,line width=1.5pt] plot[smooth] coordinates {(.15,.32)(.9,.55)(1.8,.68)(2.7,.7)};
+\draw[draw=cB,line width=1.5pt] plot[smooth] coordinates {(2.7,1.45)(3.5,1.27)(4.5,.95)(5.6,.42)};
+\draw[draw=cSoft,densely dashed,line width=.6pt] (0,1.45)--(2.62,1.45);
+\node[amt,anchor=east,xshift=-1mm] at (0,1.45) {$\sup$};
+\draw[draw=cSoft,line width=.6pt] (2.7,0)--(2.7,-.08); \node[amt,anchor=north] at (2.7,-.13) {$z^*$};
+\node[circle,draw=cB,fill=white,line width=1pt,inner sep=0pt,minimum size=1.9mm] at (2.7,1.45) {};
+\node[circle,draw=cB,fill=cB,line width=1pt,inner sep=0pt,minimum size=1.9mm] at (2.7,.7) {};
+\end{scope}
+\node[note,align=left,anchor=north west,text width=7.0cm] at (7.3,-8.75)
+ {\raggedright At the switching point $z^*$ the payoff of $o$ jumps. Plans with $z$ close to $z^*$ on the good side (drawn on the right; for R3 and R4 it is on the left) come as near to the supremum (dashed) as one likes, but no plan of $o$ reaches it, whatever equilibrium is played afterwards.\\[4pt]
+ So $o$ has no best plan in this position. The position can arise in the game, and a subgame perfect equilibrium must prescribe a best plan in every position. Hence there is none.};
+\end{tikzpicture}
+\end{document}

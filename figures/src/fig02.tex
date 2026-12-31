@@ -1,0 +1,46 @@
+% fig02: total defeat - the stakes stay front by front, the land goes to one heir
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------- panel a: attack on three neighbours
+\node[head] at (-1.75,2.15) {(a) Three fronts};
+\node[land,ownA] (A) at (0,0) {$A$};
+\node[land,ownB] (B) at (0,1.35) {$B$};
+\node[land,ownC] (C) at (-1.2,-.8) {$C$};
+\node[land,ownD] (D) at (1.2,-.8) {$D$};
+\begin{scope}[on background layer]\draw[border] (A)--(B) (A)--(C) (A)--(D);\end{scope}
+\draw[attack] (A.115) to[bend left=35] node[left=1pt,amt]{$x_B$} (B.245);
+\draw[attack] (A.190) to[bend right=30] node[above left=0pt and -1pt,amt]{$x_C$} (C.55);
+\draw[attack] (A.-10) to[bend left=30] node[above right=0pt and -1pt,amt]{$x_D$} (D.125);
+\node[note] at (0,-1.6) {$x_B+x_C+x_D=r_A$};
+% ---------- panel b: stakes
+\begin{scope}[xshift=4.45cm]
+\node[head] at (-1.75,2.15) {(b) All are lost};
+\node[land,draw=cInk,densely dotted,line width=1pt,fill=white] (A) at (0,0) {\textbf{?}};
+\node[land,ownB] (B) at (0,1.35) {$B$};
+\node[land,ownC] (C) at (-1.2,-.8) {$C$};
+\node[land,ownD] (D) at (1.2,-.8) {$D$};
+\begin{scope}[on background layer]\draw[border] (A)--(B) (A)--(C) (A)--(D);\end{scope}
+\node[amt,anchor=west] at (.45,1.35) {$r_B+x_B$};
+\node[amt] at (-1.2,-1.38) {$r_C+x_C$};
+\node[amt] at (1.2,-1.38) {$r_D+x_D$};
+\node[note,anchor=west,align=left] at (.55,.3) {one heir gets\\all of $A$'s land};
+\end{scope}
+% ---------- panel c: three maps
+\begin{scope}[xshift=8.05cm]
+\node[head] at (-.35,2.15) {(c) The heir becomes the middle ruler};
+\foreach \y/\h/\l/\r/\e in {1.2/B/C/D/B, -.1/C/B/D/C, -1.4/D/B/C/D}{
+  \node[land,own\l] (l) at (.15,\y) {$\l$};
+  \node[land,own\h] (h1) at (1.45,\y) {$\h$};
+  \node[land,own\h] (h2) at (2.3,\y) {$\h$};
+  \node[land,own\r] (r) at (3.6,\y) {$\r$};
+  \begin{scope}[on background layer]
+    \draw[border] (l)--(h1)--(h2) (h2)--(r);
+    \node[realm,fit=(h1)(h2),draw=cSoft,fill=black!4] {};
+  \end{scope}
+  \node[lab,anchor=west] at (4.1,\y) {heir $\h$};
+}
+\end{scope}
+\end{tikzpicture}
+\end{document}

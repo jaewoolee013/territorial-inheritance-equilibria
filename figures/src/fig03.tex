@@ -1,0 +1,63 @@
+% fig03: who inherits when the army is split between two neighbours (exact plots of the rules)
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\newcommand{\ax}[1]{% axes; #1 = 1 prints the y label
+  \draw[draw=cSoft,line width=.6pt] (0,0)--(3.4,0) (0,0)--(0,2.35);
+  \foreach \t/\n in {0/0,1.7/\tfrac12,3.4/1} {\draw[draw=cSoft,line width=.6pt] (\t,0)--(\t,-.08); \node[amt,anchor=north] at (\t,-.14) {$\n$};}
+  \foreach \t/\n in {0/0,1.05/\tfrac12,2.1/1} {\draw[draw=cSoft,line width=.6pt] (0,\t)--(-.08,\t); \node[amt,anchor=east] at (-.13,\t) {$\n$};}
+  \draw[draw=black!16,line width=.4pt] (0,1.05)--(3.4,1.05) (0,2.1)--(3.4,2.1);
+  \node[lab] at (1.7,-.82) {share of the army sent to ruler 1};
+  \ifnum#1=1 \node[lab,rotate=90] at (-.95,1.05) {probability that\\ruler 1 inherits};\fi}
+\tikzset{val/.style={draw=cA,line width=1.6pt},
+  on/.style={circle,draw=cA,fill=cA,line width=1pt,inner sep=0pt,minimum size=1.9mm},
+  off/.style={circle,draw=cA,fill=white,line width=1pt,inner sep=0pt,minimum size=1.9mm},
+  yes/.style={font=\sz\bfseries,text=cA,anchor=west,inner sep=0pt},
+  no/.style={font=\sz\bfseries,text=cB,anchor=west,inner sep=0pt}}
+% ---------------- row 1
+\node[head] at (-1.25,3.55) {(a) Nature draws the heir};
+\begin{scope}
+  \ax{1}
+  \node[lab,anchor=west] at (0,3.02) {R8: in proportion to the stakes};
+  \node[yes] at (0,2.62) {guaranteed for every $n$};
+  \draw[val] (0,0)--(3.4,2.1);
+  \node[on] at (0,0) {}; \node[on] at (3.4,2.1) {};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+  \ax{0}
+  \node[lab,anchor=west] at (0,3.02) {R9: equal probabilities};
+  \node[no] at (0,2.62) {guaranteed only up to $n=4$};
+  \draw[val] (0,1.05)--(3.4,1.05);
+  \node[off] at (0,1.05) {}; \node[off] at (3.4,1.05) {};
+  \node[on] at (0,0) {}; \node[on] at (3.4,2.1) {};
+\end{scope}
+\node[note,align=left,anchor=north west,text width=4.3cm] at (9.95,3.1)
+ {\raggedright Under R9 the smallest positive stake already gives ruler 1 one half. At share 0 ruler 1 is not attacked and cannot inherit, so the probability jumps at both ends.\\[3pt]
+  Under R8 it goes to 0 together with the stake.};
+% ---------------- row 2
+\begin{scope}[yshift=-5.35cm]
+\node[head] at (-1.25,3.55) {(b) The largest stake inherits: who decides a tie?};
+\foreach \i in {0,1,2}{
+ \begin{scope}[xshift=\i*5.2cm]
+  \ifnum\i=0 \ax{1}\else\ax{0}\fi
+  \draw[val] (0,0)--(1.7,0) (1.7,2.1)--(3.4,2.1);
+  \node[on] at (0,0) {}; \node[on] at (3.4,2.1) {};
+ \end{scope}}
+\node[lab,anchor=west] at (0,3.02) {R4: a fixed order of names};
+\node[no] at (0,2.62) {guaranteed only up to $n=4$};
+\node[off] at (1.7,0) {}; \node[on] at (1.7,2.1) {};
+\begin{scope}[xshift=5.2cm]
+ \node[lab,anchor=west] at (0,3.02) {R10: a draw of nature};
+ \node[no] at (0,2.62) {guaranteed only up to $n=4$};
+ \node[off] at (1.7,0) {}; \node[off] at (1.7,2.1) {}; \node[on] at (1.7,1.05) {};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+ \node[lab,anchor=west] at (0,3.02) {R7: the attacker names the heir};
+ \node[yes] at (0,2.62) {guaranteed for every $n$};
+ \node[on] at (1.7,0) {}; \node[on] at (1.7,2.1) {};
+ \node[note,anchor=west,align=left] at (1.88,.62) {either value,\\as written in\\the plan};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

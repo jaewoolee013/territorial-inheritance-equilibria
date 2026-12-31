@@ -1,0 +1,31 @@
+% fig06: timing of the game with simultaneous attacks
+\documentclass[tikz,border=2pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{box/.style={draw=cSoft,line width=.7pt,rounded corners=1mm,font=\sz,align=center,inner sep=1.7mm,fill=white,text width=2.95cm},
+ act/.style={box,draw=cA,fill=cA!8,line width=.9pt}, fin/.style={box,fill=black!6}, arr/.style={flow}, tag/.style={font=\szs,fill=white,inner sep=1.2pt,align=center}}
+\node[box] (start) at (0,.45) {\textbf{New round}\\nobody has waited yet};
+\node[act] (ask) at (0,-2.05) {\textbf{A ruler is picked}\\at random among those not yet asked in this round};
+\node[box] (dec) at (0,-4.35) {\textbf{The ruler waits}\\is anybody left to ask?};
+\node[fin] (peace) at (0,-6.35) {\textbf{Peace:}\\ \textbf{the game ends}\\every ruler keeps the current army};
+\node[act] (plan) at (3.85,-2.05) {\textbf{Or announces}\\ \textbf{a plan}\\a list of attacks, with labels; each one divides the whole army over one or more neighbours};
+\node[box] (fight) at (7.7,-2.05) {\textbf{The attack}\\ \textbf{is fought}\\independent fronts; a stake $x$ beats an army $y$ with probability\\[2pt] $\dfrac{f(x)}{f(x)+f(y)}$};
+\node[box] (all) at (11.8,-2.05) {\textbf{All fronts won}\\the attacker takes over the land and armies of the losers; the plan goes on if it has further attacks};
+\node[box] (some) at (11.8,-4.8) {\textbf{Some won,}\\ \textbf{some lost}\\the attacker keeps his land and takes over those he beat; lost stakes go to the defenders};
+\node[box] (none) at (11.8,-7.55) {\textbf{All fronts lost}\\the attacker is out; lost stakes go to the defenders, the land goes to \textbf{one heir}};
+\draw[arr] (start)--(ask);
+\draw[arr] (ask)--(dec);
+\draw[arr] (ask)--(plan);
+\draw[arr] (dec)-- node[tag]{no} (peace);
+\draw[arr] (dec.west) -- ++(-.45,0) |- node[tag,pos=.25]{yes} (ask.west);
+\draw[arr] (plan)--(fight);
+\draw[arr] (fight)--(all);
+\draw[arr] (fight.east) -- ++(.36,0) |- (some.west);
+\draw[arr] (fight.east) -- ++(.36,0) |- (none.west);
+\draw[arr] ([xshift=-6mm]all.north) |- node[tag,pos=.74]{next attack} ([yshift=4.5mm]fight.north) -- (fight.north);
+\draw[arr] (none.east) -- ++(.42,0) |- node[tag,pos=.8]{the round ends} (start.east);
+\draw[draw=cInk,line width=.7pt] (some.east) -- ++(.42,0);
+\draw[draw=cInk,line width=.7pt] (all.east) -- ++(.42,0);
+\end{tikzpicture}
+\end{document}

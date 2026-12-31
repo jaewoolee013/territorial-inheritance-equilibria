@@ -1,0 +1,66 @@
+\documentclass[10pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{strong}{HTML}{2F5D8A}
+\definecolor{focal}{HTML}{B4541A}
+\definecolor{soft}{HTML}{6B6B6B}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.7pt,font=\small,
+ r/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.6mm},
+ big/.style={circle,draw=strong,fill=strong!14,inner sep=0pt,minimum size=11mm,line width=1.1pt},
+ foc/.style={circle,draw=focal,fill=focal!14,inner sep=0pt,minimum size=5.6mm,line width=1.1pt},
+ lab/.style={font=\footnotesize,text=ink},
+ att/.style={-{Stealth[length=2.2mm]},focal,line width=0.9pt}]
+% ---- (a)
+\begin{scope}
+\node[font=\small\bfseries] at (-0.35,2.15) {(a)};
+\node[r] (u) at (0,0) {$u$};
+\node[foc] (o) at (1.5,0) {$o$};
+\node[big] (s) at (3.2,0) {$s$};
+\node[r] (k) at (4.5,0.95) {$k$};
+\node[r] (m) at (4.5,-0.95) {$m$};
+\draw (u)--(o)--(s) (s)--(k) (s)--(m);
+\draw[att] ($(o)+(-0.12,0.36)$) to[bend right=38] node[above,lab,text=focal] {$z$} ($(u)+(0.12,0.36)$);
+\draw[att] ($(o)+(0.12,0.36)$) to[bend left=38] node[above,lab,text=focal] {$\delta-z$} ($(s)+(-0.40,0.50)$);
+\node[lab] at (0,-0.55) {$U$};
+\node[lab] at (1.5,-0.55) {$\delta$};
+\node[lab] at (3.2,-0.82) {$S$};
+\node[lab] at (4.98,0.95) {$\varepsilon$};
+\node[lab] at (4.98,-0.95) {$\varepsilon$};
+\end{scope}
+% ---- (b)
+\begin{scope}[xshift=7.0cm]
+\node[font=\small\bfseries] at (-0.65,2.15) {(b)};
+\node[foc] (o2) at (0,0) {$o$};
+\node[big] (s2) at (1.7,0) {$s$};
+\node[r] (k2) at (3.0,0.95) {$k$};
+\node[r] (m2) at (3.0,-0.95) {$m$};
+\draw (o2)--(s2) (s2)--(k2) (s2)--(m2);
+\node[lab] at (0,-0.58) {$U+z$};
+\node[lab] at (1.7,-0.82) {$S+\delta-z$};
+\node[lab] at (3.48,0.95) {$\varepsilon$};
+\node[lab] at (3.48,-0.95) {$\varepsilon$};
+\end{scope}
+% ---- (c)
+\begin{scope}[xshift=12.0cm,yshift=-1.25cm]
+\node[font=\small\bfseries] at (-0.45,3.40) {(c)};
+\draw[-{Stealth[length=2mm]},ink] (0,0)--(4.5,0);
+\draw[-{Stealth[length=2mm]},ink] (0,0)--(0,3.1);
+\node[lab,anchor=west] at (0.08,3.12) {payoff of $o$};
+\draw[soft,dashed,line width=0.5pt] (2.55,0)--(2.55,2.42);
+% low branch: P=0.80,Q=1.0 scaled ; high branch P=1.28
+\draw[strong,line width=1.2pt] plot[domain=0:1,samples=60,smooth] ({2.55*\x},{1.62*(0.62*sqrt(0.6538*\x)+sqrt(1-0.6538*\x))});
+\draw[strong,line width=1.2pt] plot[domain=0.6538:0.9999,samples=80,smooth] ({3.9*\x},{1.62*(1.12*sqrt(\x)+sqrt(1-\x))});
+\fill[strong] (2.55,{1.62*(0.62*sqrt(0.6538)+sqrt(1-0.6538))}) circle (1.7pt);
+\draw[strong,fill=white,line width=0.9pt] (2.55,{1.62*(1.12*sqrt(0.6538)+sqrt(1-0.6538))}) circle (1.9pt);
+\draw (2.55,0.06)--(2.55,-0.06) node[below,lab] {$z^{*}$};
+\draw (3.9,0.06)--(3.9,-0.06) node[below,lab] {$\delta$};
+\node[below,lab] at (0,-0.06) {$0$};
+\node[lab,anchor=west] at (4.42,-0.27) {$z$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

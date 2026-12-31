@@ -1,0 +1,1032 @@
+% Territorial Inheritance and Equilibrium Existence in Multi-Front Wars
+% Compile in this folder:  latexmk -pdf main.tex
+% Needs, next to this folder:
+%   ../appendix/proofs-macros.tex, ../appendix/proofs.tex   detailed proofs (labels app:...)
+%   ../figures/fig01.pdf, fig02.pdf, fig03.pdf, fig06.pdf, fig07.pdf
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Territorial Inheritance and Equilibrium Existence in Multi-Front Wars},pdfauthor={Jaewoo Lee}}
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.13}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lot}{\lambda}
+\newcommand{\Lab}{\Lambda}
+\newcommand{\refuge}{\varphi_{*}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ---- detailed proofs in the appendix: macros now, text after \appendix ----
+\input{../appendix/proofs-macros.tex}
+
+\title{Territorial Inheritance and Equilibrium Existence\\ in Multi-Front Wars}
+\author{Jaewoo Lee}
+\date{Draft of 31 December 2026}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+A ruler who attacks several neighbours at once can lose every battle. The troops he sent then belong to the rulers who beat them, but his land cannot be divided by the same accounting, and somebody has to inherit it. We study this choice in a game of conquest on a network in the tradition of \citet{DGM2021}, in which an attacker divides his whole army over several independent fronts. We ask when a subgame perfect equilibrium in pure strategies exists for every connected map and all positive resources. For every Tullock exponent below one it does if there are at most four rulers, whatever the inheritance rule. From five rulers on, the rule decides. The guarantee stops at four rulers if the heir is drawn with probabilities that depend only on the loser and on the set of rulers he attacked, and it holds for any number of rulers if the heir is drawn in proportion to the stakes. If the largest stake inherits, the guarantee stops at four when ties are broken by name or by a lottery that ignores the stakes, and it holds for any number when the attacker names the heir among the tied rulers. The failures come from an attack whose value can be approached but not reached. An argument by hand shows that a recent general existence theorem covers the existence result for rules without jumps after a re-encoding of the game; by itself it yields neither the failures nor the four-ruler guarantee. Formal versions of the main theorems have been proved in the proof assistant Lean.
+\end{abstract}
+
+\medskip
+\noindent\textbf{JEL codes:} C72, C73, D74.\\
+\textbf{Keywords:} conquest, multi-front contests, networks, inheritance rules, subgame perfect equilibrium, existence, discontinuous games, formal verification.
+
+\clearpage
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+A ruler with two neighbours sends half of his army against each and loses both battles. In most models of contests the bookkeeping after such a defeat is simple: whoever wins a battle takes what was staked on it. The two halves of the army go to the two defenders. The loser's own land is a different matter. It was not staked on either front, it was not won by anyone in particular, and it cannot be left empty if the map is to remain a map. One of the two defenders has to receive it. Which one?
+
+This looks like a detail to be settled by a footnote. The purpose of this paper is to show that it is not. In a game of conquest on a network where armies can be divided, the rule for the land of a totally defeated attacker decides whether the game has a subgame perfect equilibrium in pure strategies at all, once there are five or more rulers.
+
+The setting is the model of \citet{DGM2021}. Rulers sit on the vertices of a connected network, neighbours can fight, the winner of a fight absorbs the loser's resources and land, and the game goes on until nobody wants to attack. In their benchmark a ruler attacks one neighbour at a time with everything he has. Defeat then has a unique beneficiary, and the question above does not arise. The authors remark that poor-rewarding contest functions, those that give the weaker side better odds than its share of resources, create an incentive to split the army and attack two or more rulers at once, and they conjecture that a central result of theirs would survive in such a model \citep[p.~22 of the November 2020 manuscript]{DGM2021}. They sketch the multi-front model in one sentence and leave most of its details open. This paper takes up a question that comes before any description of equilibrium behaviour: once the details are filled in, is there an equilibrium to describe?
+
+We complete the model in what seems the most direct way. An attacker chooses a set of neighbours and divides his whole army over them; the fronts are independent; a stake that is lost goes to the ruler who beat it; an attacker who wins at least one front survives; an attacker who wins every front may go on. When he loses every front he is eliminated, and a \emph{rule for the heir} selects one of the rulers he attacked, who receives all of his land. Everything except this rule is held fixed. The solution concept is subgame perfect equilibrium in pure strategies that may depend on the whole history. We say that a rule \emph{guarantees} equilibrium for $n$ rulers if an equilibrium exists on every connected map with $n$ vertices and for every vector of positive resources.
+
+\paragraph{Results.}
+Three facts organise the paper.
+
+First, small systems are safe. With at most four rulers and a poor-rewarding contest function an equilibrium exists for every rule, continuous or not, deterministic or random (Theorem~\ref{thm:C07}).
+
+Second, with five or more rulers the rule matters, and the relevant distinctions are fine ones. Two pairs of rules make the point.
+\begin{itemize}
+\item \emph{Two lotteries.} Let nature draw the heir among the attacked rulers. If the probabilities depend only on who lost and whom he attacked, as in a uniform draw, the guarantee holds for exactly the sizes $n\le 4$ (Theorem~\ref{thm:C10}). If the probabilities are proportional to the stakes, it holds for every $n$ (Theorem~\ref{thm:C11}).
+\item \emph{Two ways to break a tie.} Let the largest stake inherit. If ties are broken by a fixed order of names or by a lottery that ignores the stakes, the guarantee again holds for exactly $n\le 4$ (Theorem~\ref{thm:C09}). If the attacker writes on his plan which of the tied rulers is to inherit, it holds for every $n$ (Theorem~\ref{thm:C11}).
+\end{itemize}
+
+Third, the boundary at four is not an accident of one rule. It is the exact boundary for every deterministic rule that looks only at the loser and the set of attacked rulers (Theorem~\ref{thm:C08}), for scores that rise with the army and fall with the stake or the other way round, such as ``the richest'' or ``the smallest stake'' (Theorem~\ref{thm:C09}), and for the rules ``the poorest inherits'' and ``the smallest stake inherits'' even when the attacker decides ties (Theorem~\ref{thm:C17}). A say for the attacker is therefore no general cure. These negative results hold for every Tullock exponent strictly between zero and one, and most of them hold on open sets of resources.
+
+\paragraph{Why the heir matters.}
+The heir does not matter to the attacker himself: when an heir is needed, the attacker is gone. With four rulers this settles the matter, because any attack leaves at most three, and among three rulers the name of an heir no longer affects any payoff. With more rulers the heir matters to the \emph{other} rulers, whose position on the map changes, and through them to anyone who moved earlier in order to be in a good position. That chain needs a ruler who shapes the four-ruler game before it starts, hence a fifth ruler.
+
+The failure works as follows. Consider a strong ruler with three weak neighbours, two of them equal and the third weaker still. We show that the weakest one is worth something to the strong ruler alive: a second, nearly safe front is a refuge for part of the army when the main battle is risky. So the strong ruler leaves him alone as long as he is weak enough, and starts to include him in the attack when he passes a threshold. Just beyond the threshold he is included with a tiny force. If that is enough to make him an heir, his payoff jumps up at the threshold, because an heir inherits a central position. Now let a fifth ruler choose how much of his army to bring to this place. For suitable resources he wants to be just above the threshold, as close to it as possible, but not at it. There is no best plan, and the subgame has no equilibrium. If the heir is instead drawn in proportion to the stakes, the tiny force gives a tiny claim, the jump disappears, and existence is restored.
+
+\paragraph{Relation to general existence theory.}
+As \citet[p.~812]{HeSun2020} explain, the four-stage example of \citet{HRR1995} shows that a move by nature can preclude pure strategy subgame perfect equilibrium in a continuous game of perfect information. In the five-stage example of \citet{LuttmerMariotti2003}, even behavioural strategies do not suffice without public randomisation. \citet{ChenHeSunXu2026} have recently identified a continuity condition on nature's moves under which a pure strategy equilibrium exists. Section~\ref{sec:chen} compares their conditions with ours one by one. After a re-encoding in which zero stakes are formally admitted, their existence theorem implies our existence result for rules without jumps, for every rule that satisfies our condition and not only for the two examples. The argument for this implication is given by hand. We do not present that result as a new existence principle; its role here is to stand next to the failures in the same game. The failures do not follow from the companion result in that paper, which constructs \emph{some} game without equilibrium around a given discontinuity: here the game is given, and one has to exclude every plan and every admissible continuation in it. Nor does the general theorem by itself yield the guarantee for four rulers, which holds for rules that are as discontinuous as one likes.
+
+\paragraph{What we do not claim.}
+We do not settle the conjecture of \citet{DGM2021}. Their conjecture concerns the content of equilibria in a multi-front model, under conventions they only sketch; our statements concern existence, under conventions we chose. We do not characterise all inheritance rules: our sufficient condition for existence is not necessary, and one natural rule, ``the richest attacked ruler inherits and the attacker decides ties'', remains open. And a game without equilibrium predicts neither peace nor war.
+
+\paragraph{Outline.}
+Section~\ref{sec:lit} discusses the literature. Section~\ref{sec:model} sets out the model and the rules. Section~\ref{sec:results} states the theorems and their exact scope. Section~\ref{sec:exist} proves existence and Section~\ref{sec:fail} explains the failures. Section~\ref{sec:chen} compares our conditions with general existence theorems. Section~\ref{sec:implications} draws implications. Section~\ref{sec:formal} says what has been verified by machine and what has not, Section~\ref{sec:limits} lists limits and open questions, and Section~\ref{sec:conclusion} concludes.
+
+%======================================================================
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Conquest on networks.}
+Our starting point is \citet{DGM2021}. Their attacker fights one neighbour at a time with all his resources; the winner takes the kingdom and the resources of the loser and inherits his borders; the solution concept is Markov perfect equilibrium. Existence is immediate there, by backward induction over finitely many actions (their Proposition~1), and the analysis turns to when wars start and end. Two features of that model are kept here: the contest function and the way winners inherit borders. What changes is the action set, which becomes a continuum, and with it the question of existence. Other approaches to conflict among many parties include \citet{KraininWiseman2016} on dynamic international systems, \citet{KRTZ2017} on a fixed network of alliances and enmities, and \citet{FrankeOzturk2015} on a static game in which each party fights its network neighbours. In \citet{PolbornPolborn2025} three agents with a contest function of the type used here may form coalitions, and a loser's power disappears; there is no map and no land to pass on.
+
+Closest in spirit on the question of who gets the land are models in which winners share conquered territory. \citet{JindaniYang2026} ask which alliances are credible when the victors divide the territory of the losers among themselves. There the division is a choice of the winning side. (\citet{KonradMorath2026} study a neighbouring question, how two great powers extend their alliances over the countries between them.) Here it is a fixed rule of the game, the recipient is one of several rulers who did not act together, and the question is whether a given rule is compatible with equilibrium. \citet{Lee2018} studies bargaining on a network in which a proposer who buys out his neighbours takes over their links. As here, links are inherited and the network shrinks; his classification of networks concerns the efficiency of stationary equilibria and not their existence.
+
+\paragraph{Contests on several fronts.}
+The division of forces over several battles is the subject of the literature on Colonel Blotto games and multi-battle contests; \citet{KovenockRoberson2018} is an example with networks of targets, in which forces have a constant unit cost and there is no budget. In \citet{AnbarciCingizIsmail2023} players allocate resources over a sequence of battles, and an allocation proportional to the prizes is a subgame perfect equilibrium. The proportionality there is a feature of equilibrium strategies; in our proportional lottery it is a feature of nature's move, taking the division of the army as given. \citet{DGZ2025} study two players who fight on many battlefields connected by spillovers, with unique equilibrium payoffs and winning probabilities in their Tullock case. \citet{deMiguelArribas2024} is a direct precedent for the general theme that the treatment of a divided outcome matters. Two contenders fight on two fronts, and when each wins one of them, either both keep their resources or the resources are redistributed; the range of resource ratios for which an equilibrium exists depends on this convention. Our question differs in the event (a total defeat by several defenders instead of a split result between two), in the object (one indivisible territory instead of resources), and in the parameter that carries the boundary (the number of rulers instead of the ratio of resources).
+
+\paragraph{Sharing rules.}
+Group contests can combine equal and effort-proportional shares of a prize \citep{Nitzan1991}. The contrast between a uniform and a proportional draw is a relative of that distinction. For our power-function results we use the Tullock contest success function \citep{Tullock1980,Skaperdas1996}.
+
+\paragraph{Discontinuities and existence.}
+Under the usual compactness and continuity assumptions, games of perfect information without chance moves admit pure strategy subgame perfect equilibria \citep{Harris1985,HellwigLeininger1987,HLRR1990}. In addition to the example discussed in the introduction, \citet{HRR1995} establish existence with public randomisation in a class of games with almost perfect information. The example of \citet{LuttmerMariotti2003} also rules out behavioural equilibria without public randomisation. Under their other assumptions, \citet{HeSun2020} obtain existence with atomless transitions and pure strategies in the perfect-information case. Atomless transitions are not available here, since battles and lotteries have finitely many outcomes. \citet{ChenHeSunXu2026} show that a condition called weak atomic continuity, which on a fixed finite set of outcomes is the same as continuity of the probabilities, suffices for existence in pure strategies, and that it cannot be weakened for a general theorem. We return to this work in Section~\ref{sec:chen}.
+
+In simultaneous-move games, \citet{SimonZame1990} choose a sharing rule jointly with a mixed strategy profile. \citet{JSSZ2002} obtain an existence result for a communication extension of affine games with indeterminate outcomes. In private-value auctions, \citet{JacksonSwinkels2005} explain how endogenous tie-breaking can be combined with an invariance argument. A different route uses better-reply security \citep[Theorem~3.1]{Reny1999}. Our rule in which the attacker names the heir among tied rulers has the flavour of an endogenous sharing rule, since the tie is broken in whichever way equilibrium requires. But the quantifiers differ. In the formulation of \citet{SimonZame1990} the sharing rule is chosen together with the equilibrium of a given game. Here a rule is fixed first, and we ask whether it supports a pure equilibrium on every map and for all resources.
+
+\paragraph{Verified economics.}
+The definitions and the main theorems of this paper have been written in Lean~4 \citep{deMouraUllrich2021} on top of its mathematical library, described for Lean~3 by \citet{mathlib2020}. Formal proof has been used in economics before, for instance for auctions \citep{CKLR2015}. For a paper on existence and non-existence the use is natural: the arguments consist of many cases, and small errors about who moves next are easy to make. What the verification covers is described in Section~\ref{sec:formal}.
+
+\paragraph{Priority.}
+We make no priority claim. We checked the conquest conjecture against the accepted manuscript of \citet{DGM2021} dated 9 November 2020 and the existence criterion against version~2 of \citet{ChenHeSunXu2026}. We also consulted the author manuscript of \citet{LuttmerMariotti2003} and the discussion in \citet[p.~812]{HeSun2020}. Our account of the four-stage example in \citet{HRR1995} relies on the latter discussion. For some background references we had access only to an earlier version, an abstract or a subsequent account.
+
+%======================================================================
+\section{The model}\label{sec:model}
+
+\subsection{Rulers, land and resources}
+
+Let $G$ be a finite connected graph with vertex set $V$, $|V|=n$. At the start every vertex $v$ is the kingdom of its own ruler, called $v$, who holds resources $r_v>0$. A \emph{state} $c$ consists of a set $A\subseteq V$ of \emph{active} rulers, a partition of $V$ into nonempty kingdoms $(D_i)_{i\in A}$, and resources $r_i>0$ for $i\in A$. A ruler who is not active has no land and no resources. Two active rulers $i\ne j$ are \emph{neighbours} if some vertex of $D_i$ is adjacent in $G$ to some vertex of $D_j$. Because $G$ is connected, every active ruler has a neighbour as long as there are at least two of them, and when exactly two are left they are neighbours whatever the partition.
+
+A battle in which a force $x\ge 0$ meets a force $y>0$ is won by $x$ with probability
+\begin{equation}\label{eq:csf}
+ p(x,y)=\frac{f(x)}{f(x)+f(y)} ,
+\end{equation}
+where $f$ is the contest function. Two assumptions on $f$ will be used.
+\begin{definition}
+ The function $f$ is \emph{regular} if $f(0)=0$, $f(x)>0$ for $x>0$, and $f$ is continuous on $[0,\infty)$. It is \emph{poor-rewarding} if it is positive and strictly increasing on $(0,\infty)$ and $x<(x+y)\,p(x,y)$ whenever $0<x<y$.
+\end{definition}
+The Tullock function $f(x)=x^{\gamma}$ is regular for every $\gamma>0$ and poor-rewarding for $0<\gamma<1$. Poor-rewarding means that the weaker side gains in expectation from a fight for everything.
+
+\subsection{Attacks and plans}
+
+An \emph{attack} by ruler $i$ in state $c$ is a pair $a=(T,x)$: a nonempty set $T$ of neighbours of $i$, the \emph{targets}, and a stake $x_j>0$ for each $j\in T$, with
+\begin{equation}\label{eq:budget}
+ \sum_{j\in T}x_j=r_i .
+\end{equation}
+The whole army is used, and it can be divided in any proportion. Each front $j\in T$ is a separate battle between $x_j$ and the whole army $r_j$ of the target. The fronts are independent: the set $W\subseteq T$ of fronts won by $i$ has probability
+\begin{equation}\label{eq:prob}
+ q(W)=\prod_{j\in W}p(x_j,r_j)\prod_{j\in T\setminus W}\bigl(1-p(x_j,r_j)\bigr).
+\end{equation}
+The consequences are as follows.
+\begin{itemize}
+\item On a front $j\in W$ the attacker keeps his stake and takes the army and the land of $j$, who is eliminated.
+\item On a front $j\in T\setminus W$ the stake $x_j$ is added to the army of $j$.
+\item If $W\neq\emptyset$ the attacker survives with his land, the land of the rulers in $W$, and the army $\sum_{j\in W}(x_j+r_j)$.
+\item If $W=\emptyset$ the attacker is eliminated. One ruler $h\in T$, the \emph{heir}, receives all the land of $i$.
+\end{itemize}
+Total resources never change, and every attack lowers the number of active rulers by at least one. The outcomes $W=T$ and $W=\emptyset$ are called \emph{total victory} and \emph{total defeat}.
+
+Figure~\ref{fig:base} compares this with an attack on a single neighbour, and Figure~\ref{fig:heir} shows what the choice of the heir does to the map.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig01.pdf}
+\caption{One target and several targets, on a line of three rulers who are called $A$, $B$ and $C$ in this drawing. (a)~In the benchmark of \citet{DGM2021} the whole army meets one neighbour, and the winner takes everything. (b)~Here the army is divided. After a total defeat both defenders keep what was sent against them, and a rule has to say who receives the land of the attacker.}\label{fig:base}
+\end{figure}
+
+A \emph{plan} of $i$ is a finite list of attacks, each one feasible in the state that results from total victory in all the earlier ones. The plan is announced when $i$ is asked, and it is carried out as long as he is totally victorious. The first front that is lost ends it. The empty plan means that $i$ \emph{waits}. Only one event, total victory, lets a plan go on, so a plan describes a single path and needs no branches. It is a commitment nevertheless: the later attacks are announced together with the first one, and everybody sees them. A game in which the attacker chooses each further attack only after a total victory is a different game. There that choice has to be optimal in its own right, and the others cannot react to a further attack that was planned but never carried out. We do not study that game. When the heir is named is a separate question; it is taken up at the end of this section.
+
+\subsection{Rules for the heir}
+
+A rule may let the attacker write a \emph{label} on an attack, and it may use a lottery.
+\begin{definition}\label{def:rule}
+ A \emph{rule} $L$ assigns to every state $c$, active ruler $i$ and feasible attack $a=(T,x)$ a nonempty set $\Lab(c,i,a)\subseteq V$ of admissible labels, and to every admissible label $t$ a probability distribution $\lot(\,\cdot\mid c,i,a,t)$ on $T$. After a total defeat of $i$ in the attack $a$ with label $t$, nature draws the heir from this distribution.
+\end{definition}
+A deterministic rule has probabilities $0$ and $1$. A rule without a say for the attacker ignores the label: every label is admissible, and none has an effect. Labels are part of the plan and are seen by everybody. This draw is a move of nature. It has to be distinguished from mixed strategies: the rulers do not randomise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig02.pdf}
+\caption{Total defeat with three targets. (a)~Ruler $A$ divides his army over $B$, $C$ and $D$. (b)~He loses on every front. Each defender keeps the stake sent against him. (c)~The heir receives all of the land of $A$ and becomes the middle ruler. The resources are the same in the three cases, the maps are not.}\label{fig:heir}
+\end{figure}
+
+Table~\ref{tab:rules} lists the rules discussed below. Some are single rules and some are families, and the families overlap.
+
+\begin{table}[t]
+\centering\small
+\caption{Rules for the land of a totally defeated attacker. ``Names'' are the labels of the vertices of the map.}\label{tab:rules}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+ & Rule & Remark\\
+\midrule
+R0 & The attacked ruler with the smallest name inherits. & Included in R1.\\
+R0$'$ & R0 after a renaming. & Included in R1.\\
+R1 & A fixed choice $\chi(i,T)\in T$ that depends on the loser $i$ and the target set $T$. & Any such $\chi$.\\
+R2, R3 & The richest, or the poorest, attacked ruler inherits. & Ties by name.\\
+R4, R5 & The largest, or the smallest, stake inherits. & Ties by name.\\
+R6 & The highest score $\phi(r_j,x_j)$ inherits. & $\phi$ \emph{opposed} (Definition~\ref{def:scores}); ties by a fixed rule. Contains R2--R5.\\
+R7 & The largest stake inherits. & The attacker names one of the largest.\\
+R8 & Lottery: $h$ inherits with probability $x_h/\sum_j x_j$. & \\
+R9 & Lottery with probabilities $\chi(i,T,h)$ that depend on the loser and the target set only. & Contains the uniform draw and, with probabilities 0 and 1, R1.\\
+R10 & The highest score inherits, as in R6. & Ties by a lottery that depends on the loser and the set of tied rulers.\\
+R11 & The highest score inherits. & $\phi$ \emph{low} (Definition~\ref{def:scores}), for instance the poorest ruler or the smallest stake; the attacker names one of the tied rulers.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{definition}\label{def:scores}
+ Let $\phi(r,x)$ be a function of the army $r$ of an attacked ruler and the stake $x$ sent against him.
+ \begin{enumerate}[label=(\alph*)]
+ \item $\phi$ is \emph{up} if it is weakly increasing in $r$ and weakly decreasing in $x$, and $\phi(r',x')<\phi(r,x)$ whenever $r'<r$ and $x<x'$. It is \emph{down} if it is weakly decreasing in $r$ and weakly increasing in $x$, and $\phi(r',x')<\phi(r,x)$ whenever $r<r'$ and $x'<x$. It is \emph{opposed} if it is up or down.
+ \item $\phi$ is \emph{unit-free} if the order of the scores does not change when all armies and stakes are multiplied by the same positive number.
+ \item $\phi$ is \emph{low} if $\phi(r',x')<\phi(r,x)$ whenever $r<r'$ and $x<x'$.
+ \end{enumerate}
+\end{definition}
+``The richest'' ($\phi=r$) and ``the smallest stake'' ($\phi=-x$) are up; ``the poorest'' ($\phi=-r$) and ``the largest stake'' ($\phi=x$) are down. ``The poorest'' and ``the smallest stake'' are low. All four are unit-free.
+
+\begin{example}\label{ex:tiny}
+ A ruler attacks three neighbours and loses everywhere. On one of the three fronts he had staked only one thousandth of his army. Under a uniform draw the ruler on that front inherits with probability $1/3$; under the proportional draw, with probability $0.001$. If the stake there is set to zero, he is not attacked, and under either rule he inherits with probability $0$. The uniform draw jumps at zero, the proportional draw does not.
+\end{example}
+
+\subsection{Timing, histories and payoffs}\label{sec:timing}
+
+The game proceeds in rounds (Figure~\ref{fig:timing}). At any point there is a state $c$ and a set $P\subseteq A$ of rulers who have waited in the current round.
+\begin{enumerate}[label=\arabic*.]
+\item If $P=A$ the game ends. Every active ruler consumes his resources; everybody else gets zero.
+\item Otherwise nature picks one ruler $i\in A\setminus P$, each with the same probability.
+\item Ruler $i$ announces a plan with labels. If the plan is empty, $i$ is added to $P$.
+\item If the plan is not empty it is carried out: nature decides the battles and, after a total defeat, the heir. A new round begins with $P=\emptyset$ in the resulting state.
+\end{enumerate}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig06.pdf}
+\caption{Order of events. A plan is announced as a whole before its first battle. The next attack of the plan takes place only after a total victory in the previous one. When a plan with at least one attack has ended, for whatever reason, a new round begins with $P=\emptyset$. An empty plan means waiting: the ruler joins $P$, and the round goes on, or the game ends if everybody has waited.}\label{fig:timing}
+\end{figure}
+
+Rulers maximise expected final resources. Since each attack removes a ruler and each wait adds one to $P$, the game has a finite horizon.
+
+A \emph{history} records, for each move so far, who was asked, the plan he announced, including labels, and the outcome of each attack. A history is \emph{legal} if every step is possible under the rules above. An heir to whom the rule gives probability zero counts as a possible outcome, so strategies are defined after such an event as well. A pure strategy of $i$ assigns a feasible plan to every legal history at which $i$ is asked. Strategies may depend on everything in the history. No measurability is imposed.
+
+\begin{definition}\label{def:spe}
+ A profile $\sigma$ is a \emph{subgame perfect equilibrium} (SPE) if for every ruler $i$, every legal history $h$ and every profile $\tau$ that differs from $\sigma$ only in the plans of $i$, the expected payoff of $i$ after $h$ under $\tau$ is at most that under $\sigma$.
+\end{definition}
+Where we speak of a \emph{Markov perfect equilibrium} (MPE), pure or mixed, strategies depend only on the pair $(c,P)$ and on who is asked. In a mixed MPE the ruler who is asked draws his plan, with its labels, from a probability distribution that depends on these data only. Waiting is a measurable event, the distribution gives probability one to feasible plans and all continuation payoffs of the profile must be integrable, and at every state that can occur no ruler may gain by another feasible strategy of his own of the same kind, changed at any number of pairs $(c,P)$. For the game of this paper we only state that there are no such equilibria under certain rules, and for this the smallest deviations are enough: in these cases no profile of Markov strategies, pure or mixed, has the property that no ruler gains by exchanging his plan once, at a single pair $(c,P)$, for one other feasible plan. (No pair $(c,P)$ occurs twice in a play.) The statements therefore hold for every notion of equilibrium in Markov strategies that admits at least these deviations, also if a deviating ruler may use the history.
+
+\begin{definition}\label{def:guarantee}
+ Fix a contest function and a rule. The rule \emph{guarantees} equilibrium for $n$ rulers if for every connected graph $G$ on $n$ vertices and every $r\in(0,\infty)^n$ the game has an SPE in pure strategies.
+\end{definition}
+
+\subsection{How the model relates to the benchmark}
+
+In the benchmark of \citet{DGM2021} every attack has a single target. Then \eqref{eq:budget} says that the whole army goes to one front, partial victory cannot occur, and the heir after a defeat is the only target. All rules in Table~\ref{tab:rules} coincide. The multi-front game therefore adds five conventions: independence of the fronts, the transfer of lost stakes to those who beat them, the survival of an attacker who wins somewhere, the end of a plan at the first front that is lost, and the rule for the heir. The paragraph in which \citet{DGM2021} sketch the extension says that resources assigned to unsuccessful attacks are lost and otherwise gained, ``as in the benchmark model''. We read this as a transfer to the defender. The heir is not mentioned there.
+
+Two remarks on timing are needed. First, labels are written before the battle. Under R7 and R11 one may prefer to let the attacker choose the heir after he has been defeated. For the existence of equilibrium in pure strategies this makes no difference, provided that heirs of probability zero count as possible outcomes in both versions. A totally defeated ruler gets zero whatever happens next, so he is indifferent at that point, and each of the two versions can be imitated in the other (Remark~\ref{app:label}). We state the results for labels written in advance; the equivalence is an argument by hand. Second, the requirement of equilibrium after zero-probability heirs is not what drives the failures below. In the crucial subgame at most four rulers remain after any attack, and there an equilibrium exists for every rule by Theorem~\ref{thm:C07}, so there is always something to play after such an event.
+
+%======================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Four quantifiers}
+
+The statements below differ in what they say about maps and resources, and the differences matter.
+\begin{enumerate}[label=(\Alph*)]
+\item A \emph{guarantee} (Definition~\ref{def:guarantee}) concerns every connected map with $n$ vertices and every vector of positive resources.
+\item A \emph{failure of the guarantee} needs only one connected map and one vector of positive resources without equilibrium. It says nothing about other maps with the same number of rulers.
+\item A failure is \emph{open in the simplex} if, for some map, there is an open set $O\subseteq\R^n$ that contains a vector of positive resources with total $1$, such that no positive vector in $O$ with total $1$ admits an equilibrium. The set in question is relatively open in the simplex.
+\item A failure is \emph{open in full dimension} if, for some map, there is a nonempty open set $O\subseteq(0,\infty)^n$ such that no vector in $O$ admits an equilibrium.
+\end{enumerate}
+In (C) and (D) the map and the open set may depend on $n$, on the exponent $\gamma$ and on the rule. In all statements the exponent and the rule are fixed first.
+
+\subsection{Small systems}
+
+\begin{theorem}[Four rulers]\label{thm:C07}
+ Let $f$ be regular and poor-rewarding, let $G$ be connected, and let the rule be any rule in the sense of Definition~\ref{def:rule}. If at most four rulers are active at the start and all of them have positive resources, then the game has an SPE in pure strategies.
+\end{theorem}
+No continuity of the rule is needed. The theorem covers every line of Table~\ref{tab:rules}, and in particular the Tullock function with $0<\gamma<1$.
+
+\subsection{Two lotteries}
+
+\begin{theorem}[Lotteries that ignore the stakes]\label{thm:C10}
+ Let $f(x)=x^\gamma$ with $0<\gamma<1$. For each ruler $i$ and nonempty $T\subseteq V$ let $\chi(i,T,\cdot)$ be a probability distribution on $T$, and let the heir of $i$ after a total defeat against $T$ be drawn from $\chi(i,T,\cdot)$ (rule R9).
+ \begin{enumerate}[label=(\roman*)]
+ \item The rule guarantees equilibrium for $n$ rulers if and only if $n\le 4$. In particular this holds for the uniform draw.
+ \item If $n\ge 5$ and $\gamma\ge\frac12$, or if $n\ge 6$ and $0<\gamma<1$, the failure is open in the simplex.
+ \end{enumerate}
+\end{theorem}
+
+The positive counterpart is a statement about rules without jumps.
+
+\begin{definition}\label{def:closed}
+ A rule is \emph{closed} if it has the following two properties.
+ \begin{enumerate}[label=(C\arabic*)]
+ \item\label{C1} \emph{Limits.} Let states $c_m$ with the same active rulers, the same kingdoms and positive resources converge to a state $c$ with positive resources, let $a_m=(T,x^m)$ be feasible attacks of $i$ in $c_m$ with $x^m\to x$, and let the label $t$ be admissible for every $a_m$. Put $T^{+}=\{j\in T:x_j>0\}$ and $a=(T^{+},(x_j)_{j\in T^{+}})$. Then $t$ is admissible for $a$ in $c$, and
+ \[
+ \lot(h\mid c_m,i,a_m,t)\longrightarrow
+ \begin{cases}\lot(h\mid c,i,a,t)&\text{if }h\in T^{+},\\ 0&\text{if }h\in T\setminus T^{+}.\end{cases}
+ \]
+ \item\label{C2} \emph{Rescaling.} If $t$ is admissible for $(T,x)$ in a state in which $i$ has resources $r_i$, then in every state with the same active rulers and the same kingdoms in which $i$ has resources $r_i'$ and all active rulers have positive resources, $t$ is admissible for $(T,\frac{r_i'}{r_i}x)$.
+ \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Rules without jumps]\label{thm:C11}
+ Let $f$ be regular and let the rule be closed. Then for every number of rulers, every map and every vector of positive resources the game has an SPE in pure strategies.
+\end{theorem}
+
+\begin{corollary}\label{cor:C11}
+ Let $f$ be regular, for instance $f(x)=x^\gamma$ with $\gamma>0$. The proportional lottery (R8), and the rule by which the largest stake inherits and the attacker names one of the largest (R7), guarantee equilibrium for every $n$.
+\end{corollary}
+
+Three comments. First, neither $\gamma<1$ nor connectedness of the map is needed here, whereas the negative results below are statements about $0<\gamma<1$ only. Secondly, R8 and R9 are both lotteries of nature. As a stake tends to zero, the chance of inheriting on that front tends to zero under R8. Under R9 it stays constant for fixed $i,T$ and may be positive. Thirdly, being closed is sufficient for existence and not necessary (Section~\ref{sec:notnec}). We do not have a characterisation of all rules.
+
+\subsection{Two ways to break a tie}
+
+\begin{theorem}[Scores with ties broken from outside]\label{thm:C09}
+ Let $f(x)=x^\gamma$ with $0<\gamma<1$, let $\phi$ be opposed, and let the heir be an attacked ruler with the highest score $\phi(r_j,x_j)$.
+ \begin{enumerate}[label=(\roman*)]
+ \item Suppose that ties are broken in favour of the smallest name and that $\phi$ is unit-free. Then the rule guarantees equilibrium for $n$ rulers if and only if $n\le4$. This covers the richest, the poorest, the largest stake and the smallest stake (R2--R5).
+ \item Suppose that ties are broken by a lottery whose probabilities depend only on the loser and on the set of tied rulers (R10). Then the same equivalence holds, whether or not $\phi$ is unit-free, and for $n\ge5$ and every $0<\gamma<1$ the failure is open in the simplex.
+ \item Suppose that the heir is certain: he is a function of the state, the loser and the attack, and labels have no effect. Suppose further that he does not change when all resources and stakes are multiplied by the same positive number, and that whenever exactly two rulers are attacked and their scores are equal, he is given by a fixed symmetric choice $\tau(x,y)=\tau(y,x)\in\{x,y\}$. Then for $n\ge5$ and every $0<\gamma<1$ the failure is open in full dimension. The map and the open set can be chosen for $\gamma$, $n$, $\phi$ and $\tau$; the same ones serve for all such rules. On the open set there is also no pure and no mixed MPE.
+ \end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig03.pdf}
+\caption{The probability that ruler~1 inherits after a total defeat, when the attacker has two targets and sends the given share of his army against ruler~1. The graphs follow from the definitions of the rules. R9 is drawn for the uniform draw, R4 for the case in which ruler~1 has the smaller name, R10 for the score ``largest stake'' with equal probabilities at a tie. The guarantees are those of Theorems~\ref{thm:C10} and~\ref{thm:C09} and Corollary~\ref{cor:C11} for $f(x)=x^\gamma$, $0<\gamma<1$. A jump in such a graph does not by itself show that an equilibrium is missing.}\label{fig:rules}
+\end{figure}
+
+Comparing Theorem~\ref{thm:C09} for the largest stake with Corollary~\ref{cor:C11} for R7 isolates the tie (Figure~\ref{fig:rules}). The two rules agree whenever one stake is larger than all others. They differ only in who decides when several are equal. If the decision comes from outside in one of these ways, by a fixed order of names or by a lottery that ignores the stakes, the guarantee ends at four rulers. If it is left to the attacker, there is no bound.
+
+\subsection{Extensions}
+
+\begin{theorem}[Rules that look at names only]\label{thm:C08}
+ Let $f(x)=x^\gamma$ with $0<\gamma<1$, and let the heir of $i$ after a total defeat against $T$ be $\chi(i,T)$, where $\chi(i,T)\in T$ for every $i$ and every nonempty $T$ (rule R1).
+ \begin{enumerate}[label=(\roman*)]
+ \item The rule guarantees equilibrium for $n$ rulers if and only if $n\le4$.
+ \item If $n\ge5$ and $\gamma\ge\frac12$, or if $n\ge6$ and $0<\gamma<1$, the failure is open in full dimension. On the open set there is also no pure and no mixed MPE.
+ \end{enumerate}
+\end{theorem}
+Part (i) is contained in Theorem~\ref{thm:C10}, since probabilities $0$ and $1$ are allowed there. Part (ii) adds the full-dimensional open set and the statement about Markov equilibria.
+
+\begin{theorem}[A say for the attacker is not enough]\label{thm:C17}
+ Let $f(x)=x^\gamma$ with $0<\gamma<1$, let $\phi$ be low, and let the heir be an attacked ruler with the highest score, where the attacker names one of them if there are several (rule R11).
+ \begin{enumerate}[label=(\roman*)]
+ \item The rule guarantees equilibrium for $n$ rulers if and only if $n\le4$. This covers the poorest attacked ruler and the smallest stake.
+ \item If $n\ge5$ and $\gamma\ge\frac12$, or if $n\ge6$ and $0<\gamma<1$, the failure is open in the simplex.
+ \end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\caption{Summary for the Tullock function $f(x)=x^\gamma$. ``Guaranteed'' and ``fails'' refer to Definition~\ref{def:guarantee}. The third and fourth columns say for which exponents a failure on an open set is proved. A dash means that nothing is claimed.}\label{tab:summary}
+\begin{tabularx}{\textwidth}{@{}L{3.7cm} L{2.5cm} Y Y@{}}
+\toprule
+Rule & Guarantee ($0<\gamma<1$) & Open failure, $n=5$ & Open failure, $n\ge6$\\
+\midrule
+R1 (names; Thm.~\ref{thm:C08}) & exactly $n\le4$ & $\frac12\le\gamma<1$, full dimension & all $\gamma$, full dimension\\
+R9 (lottery by target set; Thm.~\ref{thm:C10}) & exactly $n\le4$ & $\frac12\le\gamma<1$, simplex & all $\gamma$, simplex\\
+R2--R6 (opposed score, unit-free, fixed symmetric ties; Thm.~\ref{thm:C09}) & exactly $n\le4$ & all $\gamma$, full dimension & all $\gamma$, full dimension\\
+R10 (opposed score, ties by lottery; Thm.~\ref{thm:C09}) & exactly $n\le4$ & all $\gamma$, simplex & all $\gamma$, simplex\\
+R11 (low score, attacker decides ties; Thm.~\ref{thm:C17}) & exactly $n\le4$ & $\frac12\le\gamma<1$, simplex & all $\gamma$, simplex\\
+R7, R8 (Cor.~\ref{cor:C11}) & every $n$; also for $\gamma\ge1$ & none & none\\
+The richest, attacker decides ties & holds for $n\le4$; open for $n\ge5$ & --- & ---\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:summary} collects the statements. Two gaps are visible. For five rulers and $\gamma<\frac12$, the failure under the rules R1, R9 and R11 is established only at resource vectors in which two rulers, $k$ and $m$ in Section~\ref{sec:fail}, are equally strong. These vectors contain a set that is relatively open in the hyperplane $r_k=r_m$ of the simplex (Proposition~\ref{app:master}, by hand). Such a set has no interior in the simplex, and we make no claim about open sets in the sense of (C) or (D). And the mirror image of Theorem~\ref{thm:C17}, in which the \emph{richest} attacked ruler inherits and the attacker decides ties, is open.
+
+\begin{remark}\label{rem:cone}
+ For a rule and a contest function that do not depend on the unit of measurement, multiplying all resources by a constant multiplies all payoffs by the same constant. For such rules, for instance the uniform draw, a relatively open set in the simplex generates an open cone in $(0,\infty)^n$. We state the simplex version because this is what has been verified formally.
+\end{remark}
+
+%======================================================================
+\section{Existence}\label{sec:exist}
+
+This section proves Theorems~\ref{thm:C07} and~\ref{thm:C11}. The proofs are complete up to routine steps. More detail is in Appendices~\ref{app:existence} and~\ref{app:four} (Theorems~\ref{app:C11} and~\ref{app:C07} there), and the formal versions are listed in Appendix~\ref{app:formal}.
+
+\subsection{Equilibrium payoffs by backward induction}
+
+Fix a rule and a contest function. For a state $c$ and a set $P$ of rulers who have waited, let $E(c,P)\subseteq\R^V$ be the set of payoff vectors defined as follows. If $P=A$, then $E(c,A)=\{r\}$, the vector of resources. Otherwise let $\cP_i(c)$ be the set of feasible labelled plans of $i$, including the empty plan. For $i\in A\setminus P$ and $\ell\in\cP_i(c)$ let $V_i(\ell)$ be the set of payoff vectors that can result when $i$ announces $\ell$ and equilibrium play follows:
+\begin{itemize}
+\item $V_i(\ell)=E(c,P\cup\{i\})$ if $\ell$ is empty;
+\item otherwise $V_i(\ell)$ is the set of vectors $\sum_{\omega}q(\omega)\,w^{\omega}$, where $\omega$ runs through the possible outcomes of the plan, $q(\omega)$ is the probability of $\omega$, $c^{\omega}$ is the state it leads to, and $w^{\omega}\in E(c^{\omega},\emptyset)$ is chosen freely for each $\omega$, also if $q(\omega)=0$.
+\end{itemize}
+Call $u\in\R^V$ \emph{optimal for $i$} at $(c,P)$ if $u\in V_i(\ell)$ for some $\ell\in\cP_i(c)$, and for every $\ell'\in\cP_i(c)$ there is $u'\in V_i(\ell')$ with $u'_i\le u_i$. Then
+\begin{equation}\label{eq:rec}
+ E(c,P)=\Bigl\{\tfrac1{|A\setminus P|}\textstyle\sum_{i\in A\setminus P}u^{i}\ :\ u^{i}\text{ is optimal for }i\text{ at }(c,P)\Bigr\}.
+\end{equation}
+This is a definition by induction on the number of active rulers and, for a given number, on the number of rulers not yet asked.
+
+\begin{lemma}\label{lem:rec}
+ $E(c,P)$ is the set of payoff vectors of pure SPE of the subgame that starts at $(c,P)$.
+\end{lemma}
+\begin{proof}
+ Let $\sigma$ be an SPE of the subgame. After each move it induces an SPE of the next subgame, whose payoff vector lies in the corresponding set $E$ by induction. If ruler $i$ is asked first, his plan $\sigma_i$ yields a vector $u^i\in V_i(\sigma_i)$. If he announces $\ell'$ instead and returns to $\sigma$ afterwards, the result is some $u'\in V_i(\ell')$, and $u'_i\le u^i_i$ because the deviation cannot pay. So $u^i$ is optimal for $i$. Conversely, let $w$ be the average of optimal vectors $u^i$. Let $i$ announce the plan that supports $u^i$, followed by equilibria with the payoffs $w^\omega$ used in $u^i$. After any other plan $\ell'$ let play continue with equilibria that yield a vector $u'\in V_i(\ell')$ with $u'_i\le u^i_i$. Strategies may depend on the history, so these choices fit together. No single change of plan at the first move pays, and none pays later. Since the horizon is finite, no combination of changes pays either.
+\end{proof}
+
+The lemma shows what history dependence buys. After a deviation, the continuation may be one that is bad for the deviator, and the worst one if there is a worst. This is what makes the limit argument below work without any convexity, and it is also why the failures in Section~\ref{sec:fail} are hard to prove: there the best \emph{and} the worst continuation have to be controlled.
+
+\subsection{Limits of plans}
+
+Let $c_m\to c$ mean that the states $c_m$ and $c$ have the same active rulers and the same kingdoms, all active rulers have positive resources in all of them, and the resources converge. A correspondence $K$ from states to payoff vectors has a \emph{closed graph at} $c$ if $c_m\to c$, $w_m\in K(c_m)$ and $w_m\to w$ imply $w\in K(c)$.
+
+\begin{lemma}\label{lem:limit}
+ Let the rule be closed and $f$ regular. Suppose that for every state $c'$ with fewer active rulers than $c$ the correspondence $E(\cdot,\emptyset)$ has a closed graph at $c'$. Let $c_m\to c$, let $\ell_m$ be nonempty feasible plans of $i$ in $c_m$, and let $u_m\in V_i(\ell_m)$ converge to $u$. Then there is a nonempty feasible plan $\ell$ of $i$ in $c$ with $u\in V_i(\ell)$.
+\end{lemma}
+\begin{proof}
+ By induction on the number of active rulers. Labels and target sets are taken from finite sets and stakes are bounded. Passing to a subsequence, we may assume that the first attacks have the same target set $T$ and the same label $t$, that their stakes converge, $x^m\to x$, and that the payoff vectors chosen after each outcome of the first attack converge. By \eqref{eq:budget}, $\sum_{j\in T}x_j=r_i>0$, so $T^{+}=\{j\in T:x_j>0\}$ is not empty. Let $a=(T^{+},(x_j)_{j\in T^{+}})$. By \ref{C1} the label $t$ is admissible for $a$ in $c$.
+
+ \emph{Case 1: $T^{+}=T$.} All probabilities and all resulting states are continuous in the stakes, and the lottery converges by \ref{C1}. The vectors chosen after outcomes other than total victory converge to elements of the sets $E(\cdot,\emptyset)$ of the limit states, by the closed graph. After total victory the plans $\ell_m$ either stop along a subsequence, and the same argument applies, or they go on, and the induction hypothesis gives a limit plan from the state after total victory, which has fewer active rulers. Putting the first attack in front of it gives $\ell$.
+
+ \emph{Case 2: $T^{+}\ne T$.} On a front $j\in T\setminus T^{+}$ the stake tends to $0$ while $r_j$ stays positive, so the probability of winning it tends to $f(0)/(f(0)+f(r_j))=0$. Total victory over $T$ therefore has a probability that tends to $0$, and whatever the plans $\ell_m$ prescribe after it does not matter in the limit. Let $\ell$ consist of the single attack $a$ with label $t$. An outcome $W\subseteq T$ that contains a front in $T\setminus T^+$ has limit probability $0$. An outcome $W\subseteq T^+$, $W\neq\emptyset$, has the limit probability of the same outcome of $a$, and the resulting states converge to the state after $W$ in $a$, because the vanishing stakes add nothing to the armies of the rulers in $T\setminus T^{+}$. This includes $W=T^{+}$, which was a partial victory along the sequence and is a total victory in the limit; the round ends after it in both cases, since $\ell$ stops there. After a total defeat the probability of the heir $h$ converges to $\lot(h\mid c,i,a,t)$ for $h\in T^+$ and to $0$ for the others, by \ref{C1}. Hence $u$ is the payoff vector of $\ell$ with limits of the chosen vectors as continuations.
+\end{proof}
+
+Case 2 is where the argument breaks down for rules with jumps. If a vanishing front keeps a positive probability of inheriting, the plan $\ell$ constructed above need not have the payoff vector $u$, and there may be no feasible plan that has it. The star of Section~\ref{sec:star} gives an example. A vanishing front with a claim does not always do harm, however. Let three rulers with equal armies stand in a line, and let the one in the middle send the shares $1-x$ and $x$ of his army to the two sides, under the uniform draw. As $x\to0$ the second front keeps half of the chance of inheriting. The limit of the payoffs is nevertheless the payoff vector of the attack on the first side alone, because with two survivors the payoffs do not depend on the heir (Section~\ref{sec:four}).
+
+\begin{lemma}\label{lem:approx}
+ Let the rule be closed. If $c_m\to c$ and $\ell$ is a feasible plan of $i$ in $c$, there are feasible plans $\ell_m$ of $i$ in $c_m$ with the same number of attacks, the same target sets and the same labels, whose stakes converge to those of $\ell$.
+\end{lemma}
+\begin{proof}
+ Multiply the stakes of the first attack by the ratio of the resources of $i$ in $c_m$ and in $c$. The labels remain admissible by \ref{C2}. The states after total victory converge again, and the construction is repeated.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C11}}
+
+\begin{proposition}\label{prop:main}
+ Let the rule be closed and $f$ regular. For every state $c$ and every $P\subseteq A$, the set $E(c,P)$ is nonempty and bounded, and $E(\cdot,P)$ has a closed graph at $c$.
+\end{proposition}
+\begin{proof}
+ Final resources are nonnegative and add up to total resources, so all vectors in $E(c,P)$ are bounded by the total. The rest is shown by induction on the number of active rulers and on $|A\setminus P|$. If $P=A$ there is nothing to show.
+
+ \emph{Closed graph.} Let $c_m\to c$, $w_m\in E(c_m,P)$, $w_m\to w$, and write $w_m$ as the average of vectors $u^i_m$ that are optimal for $i$ at $(c_m,P)$. Along a subsequence $u^i_m\to u^i$ for every $i\in A\setminus P$. Either $i$ waits infinitely often, and $u^i\in E(c,P\cup\{i\})$ by the closed graph of that correspondence, or $u^i\in V_i(\ell)$ for some nonempty plan $\ell$ by Lemma~\ref{lem:limit}. To see that $u^i$ is optimal, let $\ell'$ be any feasible plan at $c$. If $\ell'$ is empty, optimality of $u^i_m$ gives $u'_m\in E(c_m,P\cup\{i\})$ with $u'_{m,i}\le u^i_{m,i}$. If $\ell'$ is not empty, take the approximating plans $\ell'_m$ from Lemma~\ref{lem:approx} and $u'_m\in V_i(\ell'_m)$ with $u'_{m,i}\le u^i_{m,i}$. In both cases a subsequence of $u'_m$ converges to some $u'\in V_i(\ell')$; for nonempty plans this is Case~1 of Lemma~\ref{lem:limit}, applied attack by attack, which leaves target sets, labels and stakes in place. Then $u'_i\le u^i_i$.
+
+ \emph{Nonempty.} Fix $c$ and $i\in A\setminus P$. By induction all sets $V_i(\ell)$ are nonempty, and by the closed graph property they are compact. Let $\mu(\ell)=\min\{u_i:u\in V_i(\ell)\}$ be the worst that can happen to $i$ after $\ell$, and let $M=\sup_\ell\mu(\ell)$, which is finite. Choose plans $\ell_m$ with $\mu(\ell_m)\to M$ and any $u_m\in V_i(\ell_m)$, and pass to a convergent subsequence $u_m\to u$. If $\ell_m$ is empty infinitely often, then $u\in V_i(\emptyset)$; otherwise $u\in V_i(\ell)$ for some $\ell$ by Lemma~\ref{lem:limit} with $c_m=c$. Moreover $u_i=\lim u_{m,i}\ge\lim\mu(\ell_m)=M\ge\mu(\ell')$ for every $\ell'$. So $u$ is optimal for $i$. Averaging over $i$ gives an element of $E(c,P)$.
+\end{proof}
+
+Theorem~\ref{thm:C11} follows from Proposition~\ref{prop:main} for the initial state with $P=\emptyset$ and Lemma~\ref{lem:rec}. Note that the maximiser found in the last step need not maximise the payoff of $i$ for a fixed continuation. It beats the worst continuation of every other plan, and that is enough.
+
+\subsection{The two rules without jumps}\label{sec:tworules}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C11}]
+ \emph{R8.} Every label is admissible and ignored. By \eqref{eq:budget} the probability of the heir $h$ is $x_h/r_i$. It converges when stakes and resources converge, and it converges to $0$ when $x_h\to0$. The limit is the corresponding probability for the attack on $T^{+}$, since the stakes on $T^{+}$ add up to $r_i$ in the limit. This is \ref{C1}, and \ref{C2} is trivial.
+
+ \emph{R7.} The admissible labels for $(T,x)$ are the $t\in T$ with $x_t=\max_{j\in T}x_j$, and $t$ inherits with probability one. Suppose $t$ is admissible along a convergent sequence. Then $x^m_t\ge r^m_i/|T|$, where $r^m_i$ is the army of $i$ in $c_m$, so the limit stake of $t$ is positive, $t\in T^{+}$, and $x_t\ge x_j$ for all $j$. So $t$ is admissible in the limit, and the probabilities converge because they are constant. Rescaling does not change which stakes are largest, which gives \ref{C2}.
+\end{proof}
+
+The argument for R7 explains the difference between R4 and R7. If two stakes approach each other from opposite sides, the limits of the labels are different, and both limits are admissible at the tie. A rule that breaks the tie from outside keeps at most one of them. The same argument fails for ``the poorest'' and ``the smallest stake'' with a say for the attacker, because the label can sit on a front that vanishes.
+
+\subsection{Being closed is neither automatic nor necessary}\label{sec:notnec}
+
+A rule under which the heir is certain is not closed if two things come together: an active ruler has two neighbours, and one fixed label may be written on every attack that he can make.
+
+\begin{proposition}\label{prop:jump}
+ Suppose that in some state with positive resources an active ruler $i$ has two different neighbours $j\neq k$, that one fixed label $t$ is admissible for \emph{every} feasible attack of $i$ in this state, and that under this label every attack of $i$ has an heir with probability one. Then the rule is not closed.
+\end{proposition}
+\begin{proof}
+ Consider the attacks of $i$ on $\{j,k\}$ with the label $t$ and the stakes $(x,r_i-x)$, $0<x<r_i$, and let $\pi(x)\in\{0,1\}$ be the probability that $j$ inherits. If the rule were closed, $\pi$ would be continuous on $(0,r_i)$, hence constant, with limit $0$ for $x\to0$, when $j$ drops out, and limit $1$ for $x\to r_i$, when $k$ drops out. This is a contradiction.
+\end{proof}
+
+Both conditions are needed for the argument. They hold for every rule that names one certain heir and gives the attacker no say, in the sense that every label is admissible and none has an effect, if the map has a vertex with two neighbours, that is, on every connected map with $n\ge3$. Rule R8 escapes because its heir is not certain. Rule R7 escapes although its heir is certain once the label is written: no single label is admissible for every division of the army. The proposition says that such a rule is not closed. It does not say that it has no equilibrium.
+
+Conversely, a rule that is not closed may still guarantee equilibrium. Let the heir be drawn in proportion to the stakes if total resources are at most $1$, and in proportion to the squares of the stakes if total resources exceed $1$. Total resources do not change during a play of the game, so every single game is governed by one of two closed rules, and an equilibrium exists. But the rule as a whole is not closed: for stakes in the ratio $1:4$ the first front has the probability $\frac15$ when the total is $1$, and $\frac1{17}$ for every total slightly above $1$. This example is an observation made by hand. It shows why we do not present Theorem~\ref{thm:C11} as a characterisation.
+
+\subsection{Four rulers}\label{sec:four}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C07}]
+ Let $L$ be an arbitrary rule and let $\bar L$ be the proportional lottery on the same map with the same contest function. Write $E$ and $\bar E$ for the sets \eqref{eq:rec} under the two rules. Plans under $L$ and under $\bar L$ correspond to each other: they consist of the same attacks, with some admissible label attached, and by definition every feasible attack has at least one admissible label.
+
+ \emph{Step 1: two rulers.} With two active rulers every attack has a single target, who is the heir with probability one after a defeat. The rulers are neighbours whatever the partition of the land, because the map is connected. So $E(c,P)=\bar E(c,P)$, and this set depends on the resources but not on who owns which vertex. Moreover, $E(c,\emptyset)$ consists of a \emph{single} vector. The two payoffs add up to the total resources, and an attack by either ruler leads to the same pair $D$ of expected payoffs. The ruler who is asked first gets at least his component of $D$, since he can attack; if he waits, the other ruler gets at least his own component, for the same reason. So both get exactly their components of $D$. (Lemma~\ref{app:duel} computes the vector for poor-rewarding $f$.)
+
+ \emph{Step 2: three rulers.} The heir is uncertain only if a ruler attacks both others and loses both battles. The resources of the two remaining rulers are then the same whoever inherits, and by Step~1 the continuation payoffs are one and the same vector for every heir. So the probabilities of the heirs do not matter. (Equal sets of continuation payoffs would not be enough: from a set with several elements a lottery could form averages that a rule without a draw does not give.) All other outcomes are the same under both rules. Hence $E(c,P)=\bar E(c,P)$ for all $P$, and this set is nonempty by Proposition~\ref{prop:main} applied to $\bar L$.
+
+ \emph{Step 3: four rulers.} After any attack at most three rulers are left, so by Steps~1 and~2 the sets of continuation payoffs in each resulting state coincide and are nonempty. The two rules differ only in the probabilities with which the different states after a total defeat occur. But a totally defeated attacker gets zero in each of them. Hence for every nonempty plan $\ell$ of $i$ under $L$ and the corresponding plan $\bar\ell$ under $\bar L$,
+ \begin{equation}\label{eq:own}
+ \{u_i:u\in V_i(\ell)\}=\{u_i:u\in \bar V_i(\bar\ell)\}.
+ \end{equation}
+ The same is \emph{not} true for the payoffs of the other rulers.
+
+ We show by induction on $|A\setminus P|$ that $E(c,P)\ne\emptyset$. If $P=A$ this is clear. Otherwise let $i\in A\setminus P$ and choose $w\in E(c,P\cup\{i\})$, which is possible by induction. Consider the decision problem in which $i$ either waits and gets $w_i$, or carries out a nonempty plan under the rule $\bar L$ with continuations in $\bar E$. The argument for nonemptiness in Proposition~\ref{prop:main} applies to this problem, with $\{w\}$ in the place of the continuation after waiting. It gives a plan and a vector $\bar u$ such that every other plan $\bar\ell'$ has a continuation in which $i$ gets at most $\bar u_i$. By \eqref{eq:own} the corresponding plan under $L$ gives $i$ the same payoff for a suitable choice of continuations, and every alternative under $L$ has a continuation that gives him at most that. So there is an optimal vector for $i$ at $(c,P)$ under $L$. Averaging over $i\in A\setminus P$ gives an element of $E(c,P)$. Lemma~\ref{lem:rec} completes the proof.
+\end{proof}
+
+The proof uses the proportional lottery only as a device: among all rules it is one for which the attacker's problem is visibly continuous, and with four rulers his problem is the same under all rules. With five rulers Step~3 breaks down. After a total defeat four rulers may be left, and with four rulers the \emph{other} rulers' payoffs do depend on the rule. A ruler who moves before the attack that is lost, and who is one of the ``others'' in it, then faces an objective that inherits the jumps of the rule.
+
+The assumption that $f$ is poor-rewarding is part of the statement that has been verified. The argument above does not use it.
+
+%======================================================================
+\section{Failure}\label{sec:fail}
+
+This section explains why the guarantee ends at four rulers under the rules of Theorems~\ref{thm:C10}, \ref{thm:C09}, \ref{thm:C08} and~\ref{thm:C17}. Throughout $f(x)=x^\gamma$ with $0<\gamma<1$, and total resources are normalised to $1$. The complete estimates are long. We give the structure of the proof, the calculation of the leading terms that makes it work, and the final step in full; the estimates themselves are written out in Appendices~\ref{app:tullock}--\ref{app:score} and are also part of the formal development. Appendix~\ref{app:bridge} says which lemma there supports which step here. Formulas marked ``to leading order'' are explanations. They have been checked numerically but they are not part of the verified statements.
+
+\subsection{The map}
+
+Consider five rulers $o,u,s,k,m$ on the \emph{fork}
+\[
+ u - o - s,\qquad s-k,\qquad s-m .
+\]
+Ruler $s$ is strong and holds almost everything. The rulers $k$ and $m$ hold small armies, $u$ a smaller one, and $o$ the smallest, $\delta$. It turns out that the interesting player is $o$. He can attack $u$, or $s$, or divide his army between them. If he beats $u$ and loses to $s$, he becomes a neighbour of $s$ with the army of $u$ and his own stake added up, and the map becomes a star with centre $s$ and leaves $o,k,m$ (Figure~\ref{fig:fork}). By choosing his stake he chooses how strong he will be in that star.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig-fork.pdf}
+\caption{The fork and the decision of $o$. (a)~The map at the moment when only $o$ has not yet been asked. (b)~The map if $o$ wins against $u$ and loses against $s$; $z$ is the stake he sent against $u$. (c)~The value of dividing his army $\delta$ into $z$ against $u$ and $\delta-z$ against $s$, drawn schematically and not to scale. The value jumps up immediately after $z^{*}$, the stake at which the army $U+z$ reaches the threshold of Section~\ref{sec:star}, and falls from there on. The open circle is a supremum that no plan attains.}\label{fig:fork}
+\end{figure}
+
+\subsection{A star with three weak leaves}\label{sec:star}
+
+Let $s$ be the centre of a star. Two leaves $k,m$ have small armies of equal size $\eps$, and a third neighbour $i$ has an army $J$ that is smaller still. In the application $i$ is the ruler $o$ after his victory over $u$, and $J=U+z$. Put
+\begin{equation}\label{eq:consts}
+ \kappa=2^{\gamma-1},\qquad \Phi(y)=\frac1{y^\gamma+(1-y)^\gamma},\qquad \refuge=\Phi\bigl(1/\sqrt2\bigr),\qquad b=\kappa-\refuge^{2} .
+\end{equation}
+Here $\frac12<\kappa<1$, $\Phi$ is smallest at $\frac12$ with $\Phi(\frac12)=\kappa$, and $b>0$ for every $\gamma\in(0,1)$; for $\gamma=\frac12$, $b\approx0.184$.
+
+\paragraph{A weak neighbour as a refuge.}
+What does $s$ do about the weakest neighbour? Suppose first that he leaves $i$ alone and sends about half of his army against each of $k$ and $m$. Each front is lost with probability about $(\eps/\tfrac12)^\gamma=2\kappa\eps^\gamma$. If both are won, he turns against $i$ with everything and fails with probability about $J^\gamma$. If one front is lost, which happens with probability about $4\kappa\eps^\gamma$, then $s$ and the winner of that battle hold about half of all resources each, and $i$ is still there. The weak ruler $i$ prefers to wait, so with probability one half $s$ is asked before his strong rival. Now $i$ is useful to him. He can send $x$ against his strong rival and $\frac12-x$ against $i$. The probability of winning the second front tends to one as $J$ tends to zero for a fixed positive stake. If this front is won and the main battle lost, $s$ survives and can fight once more. The probability of losing both battles is, with $y=\frac12+x$,
+\[
+ \frac{(1/2)^\gamma}{x^\gamma+(1/2)^\gamma}\cdot\frac{y^\gamma}{y^\gamma+(1-y)^\gamma}
+ =\frac{1}{2\kappa}\,\Phi\!\Bigl(\frac1{2y}\Bigr)\Phi(y).
+\]
+Since $\frac1{2y}\cdot y=\frac12$, the symmetric choice $y=1/\sqrt2$ suggests itself. It is optimal and leaves the probability $\refuge^2/(2\kappa)$, which is less than $\frac12$ because $\refuge^{2}<\kappa$. If the rival is asked first, he attacks with everything and the odds are even. Altogether the probability that $s$ does not end up with everything is, to leading order,
+\begin{equation}\label{eq:lossA}
+ J^\gamma+4\kappa\eps^\gamma\Bigl(\tfrac12\cdot\tfrac{\refuge^2}{2\kappa}+\tfrac12\cdot\tfrac12\Bigr)=J^\gamma+(\refuge^{2}+\kappa)\,\eps^\gamma .
+\end{equation}
+Suppose instead that $i$ could be removed without cost during the first attack. Then there is no last battle against $i$, but there is no refuge either, and the loss would be
+\begin{equation}\label{eq:lossB}
+ 4\kappa\eps^\gamma\cdot\tfrac12=2\kappa\,\eps^\gamma .
+\end{equation}
+The difference of \eqref{eq:lossA} and \eqref{eq:lossB} is $J^\gamma-b\,\eps^\gamma$.
+
+So there is a threshold $J'$, with $(J')^\gamma\approx b\,\eps^\gamma$. Below it the third neighbour is worth more to $s$ as a refuge than as prey, and $s$ leaves him alone in the first attack. Above it $s$ would rather have him out of the way. A stake $t$ sent against $i$ succeeds with probability of the order $(t/J)^\gamma$, while its cost is of the order $t$. For small $t$ the first is much larger than the second, so as soon as removing $i$ has any positive value, $s$ sends something; and as $J$ decreases to $J'$ the optimal $t$ goes to $0$. As an illustration, for $\gamma=\frac12$ and $\eps=0.001$ a direct numerical evaluation puts the threshold at $J'\approx0.031\,\eps$; the leading-order formula gives $b^{2}\eps\approx0.034\,\eps$.
+
+\paragraph{The jump.}
+Below the threshold $s$ attacks $\{k,m\}$. Just above it he attacks $\{i,k,m\}$ with a stake against $i$ that is as small as one likes. For $s$ the two attacks are nearly the same. For $i$ they are not, if there is a total defeat. That event has a probability of about $(2\kappa\eps^\gamma)^2$. Afterwards $k$ and $m$ hold about half of the resources each.
+
+If $i$ was not attacked, the heir is $k$ or $m$, and $i$ sits at the end of a row, next to the heir. If the heir moves first he uses $i$ as a refuge, as above, and $i$ ends up with everything with probability about $\refuge J^\gamma$: he repels the $1-y$ sent against him with probability about $(J/(1-y))^\gamma$, then holds about $1-y$ against $y$, and the product is $\Phi(y)J^\gamma$. If the other strong ruler moves first, there is one even battle between the two, and $i$ beats the winner with probability about $J^\gamma$. If $i$ was attacked and is the heir, he sits between the two strong rulers, who prefer to wait. When he is asked he halves his army and attacks both. He survives with probability about $2J^\gamma$ and then has even odds, which makes $J^\gamma$ again. So being the heir is worth $\frac12(1-\refuge)J^\gamma$ more. When all four rulers of the star are asked with equal probability, and $i$ inherits with probability $\chi>0$ if he was attacked, his payoff jumps up at the threshold by
+\begin{equation}\label{eq:jump}
+ \Delta\approx\tfrac14\cdot\chi\cdot(2\kappa\eps^\gamma)^2\cdot\tfrac12(1-\refuge)J^\gamma=\tfrac{\chi}{2}\,\kappa^{2}(1-\refuge)\,\eps^{2\gamma}J^\gamma .
+\end{equation}
+The jump is small, but it is positive for all sufficiently small $\eps>0$ (Proposition~\ref{app:jump}). As $J$ decreases to $J'$ the stake against $i$ tends to $0$, and for $J$ slightly above $J'$ the payoff of $i$ exceeds its limit at the threshold by at most a constant times $J-J'$. This is all that is needed below. Whether the stake against $i$ grows monotonically with $J$ is not decided here, and nothing depends on it.
+
+The formal counterpart is as follows. It holds for every equilibrium of the star, so it also controls the choice between several best plans and several continuations.
+
+\begin{proposition}[The switch]\label{prop:switch}
+ Let $0<\gamma<1$, let $\chi>0$ and $\chi_k,\chi_m\ge0$ be numbers with $\chi+\chi_k+\chi_m=1$, and consider rules under which $i$, $k$ and $m$ inherit with the probabilities $\chi$, $\chi_k$ and $\chi_m$, whatever the label, whenever $s$ has attacked exactly $\{i,k,m\}$ and $i$ had a smaller army and met a smaller stake than each of the other two. For every $\rho>0$ there are $\eps,J^{*}\in(0,\rho)$ and numbers $L>0$, $\bar m>0$ and $0\le\underline v<\bar v$ with the following property. For every $\eta>0$ there is $\zeta>0$ such that, whenever the armies $\eps_k,\eps_m$ of the leaves are close enough to $\eps$ and, in case $\gamma<\frac12$, equal to each other, there are numbers $J',\bar v',\bar m'$ as follows. They lie as close as one likes to $J^{*},\bar v,\bar m$, depending on how close $\eps_k,\eps_m$ are to $\eps$, and for all $J$ with $|J-J^{*}|<\zeta$ and all equilibrium payoffs $v_i$ and $v_s$ of $i$ and $s$ in the star at the beginning of a round:
+ \begin{enumerate}[label=(\alph*)]
+ \item if $J\le J'$, then $v_i\le\underline v+\eta$ and $v_s\le\bar m+\eta$;
+ \item if $J>J'$, then $v_i\le\bar v'+L(J-J')$ and $v_s\le\bar m'+L(J-J')$;
+ \item as $J$ decreases to $J'$, every choice of equilibrium payoffs satisfies $\liminf v_i\ge\bar v'$ and $\liminf v_s\ge\bar m'$.
+ \end{enumerate}
+ The statements about $v_s$ hold for every rule.
+\end{proposition}
+
+The main steps are these. Every plan of $s$ with a small loss is close to an attack on $k$ and $m$, possibly with $i$, with two nearly equal halves (Lemma~\ref{app:classes}). For such plans the loss can be computed up to small errors, because the subgames with two and three rulers have known payoffs that do not depend on the rule. The loss is compared for the two target sets, which gives a unique threshold (Lemma~\ref{app:switch}). For $J\le J'$, with equality included, the only best first attack is on $\{k,m\}$. For $J>J'$ every best first attack is on $\{i,k,m\}$, and the stake against $i$ is positive and tends to $0$ as $J\downarrow J'$. Near the threshold a leaf attacks as soon as he is asked, whoever has waited before him, and $s$ does so unless all the leaves have waited, in which case he waits too (Lemma~\ref{app:war}). So whoever is asked first attacks, and the payoffs in the star are averages of four cases, one for each first mover. Proposition~\ref{app:jump} puts the steps together.
+
+The proposition fixes the probabilities of all three heirs. This matters when the leaves are unequal. If the rule fixed only $\chi$ and let a label or the history decide between $k$ and $m$, the payoff of $i$ would depend slightly on that decision, and (b) and (c) need not hold with the same $\bar v'$. The condition is sufficient; we do not claim that it is necessary. All rules to which the proposition is applied below satisfy it. Nothing is assumed about the heir after an attack on $\{k,m\}$ alone. Below the threshold the choice between $k$ and $m$ may therefore change abruptly with $J$, and the payoff of $i$ need not be a continuous function of $J$ there. Part (a) holds because $\underline v$ is defined with the larger of the two values, each of which is smooth in $J$.
+
+The condition that $\eps_k=\eps_m$ or $\gamma\ge\frac12$ enters in the comparison of target sets. If the leaves differ, adding a small stake $t$ against $i$ also lets $s$ adjust the division between $k$ and $m$, which brings a gain of the order $t^{2\gamma}$. For $\gamma\ge\frac12$ and nearly equal leaves this is smaller than the cost, which is linear in $t$. The same assumption is used a second time, to control the division between $k$ and $m$ just above the threshold. For $\gamma<\frac12$ it is larger for small $t$, so the optimal $t$ may start with a jump at the threshold, and the argument as it stands does not apply.
+
+\subsection{No best plan}\label{sec:nobest}
+
+\begin{proposition}\label{prop:nobest}
+ Under the rules of Proposition~\ref{prop:switch}, with $o$ in the role of $i$, there are positive resources of $o,u,s,k,m$ with $k$ and $m$ equal and total $1$ for which $E(c,\{u,s,k,m\})=\emptyset$. The same holds for all nearby resources with total $1$ for which $k$ and $m$ are equal and, if $\gamma\ge\frac12$, also for all nearby resources with total $1$ for which they are not.
+\end{proposition}
+\begin{proof}
+ In the subgame everybody but $o$ has waited. If $o$ waits too, the game ends and he keeps $\delta$. Let $U$ and $S$ be the armies of $u$ and $s$.
+
+ If $o$ attacks both with stakes $z$ and $\delta-z$, two partial victories are possible. After a victory over $u$ only, he is the third leaf of a star with centre $s$ and army $J=U+z$. After a victory over $s$ only, he is himself the centre of a star whose leaves are $u$, with the army $U+z$, and $k,m$. Up to the exchange of names these are the same star, with the same $J=U+z$. Hence his payoff from this plan is
+ \begin{equation}\label{eq:value}
+ \Pi(z)=p(z,U)\bigl(1-p(\delta-z,S)\bigr)v_i+\bigl(1-p(z,U)\bigr)p(\delta-z,S)\,v_s+p(z,U)\,p(\delta-z,S)\,v_2,
+ \end{equation}
+ where $v_i$ and $v_s$ are equilibrium payoffs in the star with $J=U+z$ and $v_2$ is what he gets after a total victory, a number that is bounded by $1$ and is determined by $\eps_k$, $\eps_m$ if he continues well.
+
+ Write $z=\theta\delta$ with $0\le\theta\le1$. For small $\delta$ we have $p(\theta\delta,U)=\theta^\gamma\delta^\gamma U^{-\gamma}(1+O(\delta^\gamma))$ and similarly for $S$. So, uniformly in $\theta$,
+ \[
+ \delta^{-\gamma}\,\Pi(\theta\delta)= \frac{v_i}{U^{\gamma}}\,\theta^\gamma+\frac{v_s}{S^\gamma}\,(1-\theta)^\gamma+O(\delta^{\gamma}).
+ \]
+ Consider the two functions
+ \[
+ \underline F(\theta)=\underline P\,\theta^\gamma+Q\,(1-\theta)^\gamma,\qquad
+ \bar F(\theta)=\bar P\,\theta^\gamma+Q\,(1-\theta)^\gamma,
+ \]
+ with $\underline P=\underline v/(J^{*})^\gamma$, $\bar P=\bar v/(J^{*})^\gamma$ and $Q=\bar m/(1-2\eps-J^{*})^\gamma$. Both are concave, and $\bar F$ is strictly concave with a maximum at some $\theta_0\in(0,1)$. Because $\bar P>\underline P$ and $\theta_0>0$, we have $\bar F(\theta_0)>\max\underline F$. By continuity there is $\theta^{*}\in(\theta_0,1)$ with $\bar F(\theta^{*})>\max\underline F$. Now choose $\delta$ small, let the resources of $u$ be
+ \[
+ U=J'-\theta^{*}\delta,
+ \]
+ and give the rest to $s$. Then the threshold is reached exactly at $z^{*}=\theta^{*}\delta$. Let $T$ be the limit of the right-hand side of \eqref{eq:value} as $z$ decreases to $z^{*}$ with $v_i\to\bar v'$ and $v_s\to\bar m'$, and with the best value of $v_2$.
+
+ \emph{Every plan gives less than $T$.} For $z\le z^{*}$ part (a) of Proposition~\ref{prop:switch} bounds $\Pi(z)$ by $\delta^\gamma(\max\underline F+\text{small})<\delta^\gamma\bar F(\theta^{*})-\text{const}\cdot\delta^\gamma<T$. For $z>z^{*}$ part (b) applies. Here an estimate of $\Pi$ up to a fixed power of $\delta$ is not enough, because $z$ may be as close to $z^{*}$ as one likes. The difference $\Pi(z)-T$ has to be compared with $z-z^{*}$. Write $p=p(z,U)$ and $q=p(\delta-z,S)$, let $p_*$ and $q_*$ be the values at $z^{*}$, and let $V$ be the best value of $v_2$. Part (b) gives
+ \begin{equation}\label{eq:slope}
+ \begin{aligned}
+ \Pi(z)-T\le{}&(p-p_*)\bigl[\bar v'+q\,(V-\bar v'-\bar m')\bigr]+(q-q_*)\bigl[\bar m'+p_*(V-\bar v'-\bar m')\bigr]\\
+ &+L(z-z^{*})(p+q).
+ \end{aligned}
+ \end{equation}
+ Here $p-p_*\le\gamma(z^{*})^{\gamma-1}(z-z^{*})U^{-\gamma}$ and $q_*-q\ge(1-\text{small})\,\gamma(\delta-z^{*})^{\gamma-1}(z-z^{*})S^{-\gamma}$, because $z\mapsto z^\gamma$ is concave, and $p+q$ is of the order $\delta^{\gamma}$, which is small compared with $\delta^{\gamma-1}$. So the right-hand side is at most $\delta^{\gamma-1}(z-z^{*})\bigl(\bar F'(\theta^{*})+\text{small}\bigr)$. Since $\bar F$ is strictly concave and $\theta^{*}>\theta_0$, we have $\bar F'(\theta^{*})<0$, and $\Pi(z)<T$ here as well. Lemma~\ref{app:nobest} contains this step in full. If $o$ attacks only $u$ or only $s$ and then stops, the same estimates apply at $\theta=1$ and $\theta=0$. If he attacks $s$ alone and goes on after a victory, or first $u$ alone and then $s$, he must beat $s$ on the way, and his payoff is at most $\delta^\gamma\bigl((1-2\eps-J^{*})^{-\gamma}+\text{small}\bigr)$. This is less than $T$ when $\eps$ is small, because then $Q$ is close to $1$ and $\bar P$ stays bounded away from zero, so that $\bar F(\theta^{*})>(1-2\eps-J^{*})^{-\gamma}$ for a suitable $\theta^{*}$ near $\theta_0$. Waiting gives $\delta$, which is much less than $\delta^\gamma$.
+
+ \emph{Plans come arbitrarily close to $T$.} Let $o$ attack $u$ and $s$ with a stake $z$ slightly above $z^{*}$, and let the plan continue after a total victory with the best division of the army against $k$ and $m$, so that $v_2=V$. By part (c) these plans yield payoffs close to $T$ in every equilibrium of the subgames that follow. The continuation has to be part of the plan. If the plan stopped after the total victory, a new round would begin, in which $k$ or $m$ may be asked first, and $v_2$ would stay below $V$.
+
+ Now suppose that $E(c,\{u,s,k,m\})$ contained a vector. By Lemma~\ref{lem:rec} there would be an equilibrium of the subgame, in which $o$ has some payoff less than $T$. He could deviate to one of the plans just described, with a stake close enough to $z^{*}$, and get more, whatever equilibria are played after the deviation. This is a contradiction. All the strict inequalities used are stable under small changes of the five resource levels. Proposition~\ref{prop:switch} allows leaves that are close to each other if $\gamma\ge\frac12$, and only equal leaves if $\gamma<\frac12$. This gives the last statement; see also Proposition~\ref{app:fivejump}.
+\end{proof}
+
+It is essential that the bounds in Proposition~\ref{prop:switch} hold for all equilibrium payoffs. A jump in one selection would not be enough, because after a deviation the least favourable continuation may be played.
+
+\subsection{From five rulers to every larger number}\label{sec:ngeq5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C10}, given Propositions~\ref{prop:switch} and~\ref{prop:nobest}]
+ For $n\le4$ use Theorem~\ref{thm:C07}. Let $n\ge5$.
+
+ \emph{Choice of names.} Pick any ruler to be $s$ and any three others. The three numbers $\chi(s,T,\cdot)$ on this set $T$ add up to one, so at least one of them is $\frac13$ or more. Call this ruler $o$ and the other two $k$ and $m$, choose $u$ among the remaining rulers, and let $\chi=\chi(s,\{o,k,m\},o)>0$. The probabilities $\chi_k$ and $\chi_m$ of the other two are fixed as well, as Proposition~\ref{prop:switch} requires. Since the guarantee concerns every map, we are free to put these names on the vertices of the fork.
+
+ \emph{The map.} For $n=5$ take the fork. For $n>5$ attach the remaining $n-5$ rulers as further neighbours of $s$. The resources of $s$ and of the additional rulers are chosen such that together they add up to the army $S$ of Proposition~\ref{prop:nobest}.
+
+ \emph{A legal history.} If $n>5$, let $s$ be asked first, let him attack the additional rulers one after the other with his whole army, and let him win. This leads to the beginning of a new round in a state with the five rulers of the fork. If $n=5$ there is nobody to be attacked in this way, and the step is omitted; with an empty plan $s$ would have waited, and he could not be asked again in the same round. Then let $u$, $s$, $k$ and $m$ be asked in this order and wait. Each step is feasible and each outcome has positive probability. The history need not be part of any sensible play. Subgame perfection requires equilibrium after it, and by Proposition~\ref{prop:nobest} there is none.
+
+ \emph{Open sets.} For $\gamma\ge\frac12$ the set of resources in Proposition~\ref{prop:nobest} contains a neighbourhood in the simplex. For $\gamma<\frac12$ the leaves have to be equal in the crucial state. With five rulers this leaves a set that is relatively open only among the resource vectors with $r_k=r_m$, and we claim no more. With a sixth ruler $e$ next to $s$ the leaves can be made equal, starting from an open set of the simplex. Let $\eps_m-\eps_k$ be small and positive, and let $s$ attack $e$ and $k$ together, sending exactly $\eps_m-\eps_k$ against $k$. If he beats $e$ and loses to $k$, the armies of $k$ and $m$ are equal, and a new round begins. This outcome has positive probability, and the plan is available for all resources in an open set. If $n>6$, let $s$ be asked again and conquer the other additional rulers as above; if $n=6$ there are none, and this step is omitted. Then $u$, $s$, $k$ and $m$ wait. The other conditions are strict inequalities. Proposition~\ref{app:master} gives the details.
+\end{proof}
+
+The proof of Theorem~\ref{thm:C08} is the special case in which $\chi(i,T,\cdot)$ is concentrated in one point, with $o$ chosen as the ruler that the rule selects from $\{o,k,m\}$. For these rules one also excludes MPE. A pure MPE is an SPE in pure strategies, so nothing new is needed for it. A mixed MPE is not covered by Propositions~\ref{prop:switch} and~\ref{prop:nobest}, which speak of pure strategies, and one more step is required. In an MPE the continuation depends on a plan only through the state that is reached. So every plan has one expected payoff for the ruler who announces it, and a lottery over plans is optimal only if almost every plan that it draws is optimal. The estimates in the star have to be proved, state by state, for the averages over optimal plans that arise in this way. Once this is done, every plan of $o$ gives less than the supremum, so every lottery does, and $o$ has no optimal lottery. This describes the argument and does not replace it: the statement about MPE is proved in the formal development, and the appendix does not repeat the proof. It holds already if a deviating ruler may only exchange his plan once for one other plan (Section~\ref{sec:timing}). Nothing is said about mixed strategies that depend on the history. Since the payoffs scale with total resources, one obtains a set that is open in full dimension.
+
+\subsection{Scores}\label{sec:scores}
+
+For rules based on scores the target set need not change for the heir to change. The jump sits at a tie between two leaves of nearly equal size. Figure~\ref{fig:switches} shows the two mechanisms side by side.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig07.pdf}
+\caption{Two ways in which the heir can change with the stake $z$, after $o$ has beaten $u$ and holds $U+z$. The arrows show the first attack of $s$, and the texts say who inherits if all its fronts are lost. (a)~The set of targets changes at the threshold $J'$ of Proposition~\ref{prop:switch}; the dashed arrow is a stake that is as small as one likes just above $J'$. (b)~The armies of $o$ and $m$ are nearly equal and $k$ is spared. The weaker of the two targets meets the larger stake. An up score rises with the army and falls with the stake and therefore selects the stronger target; a down score does the opposite and selects the weaker one. At equality the tie-breaking rule decides.}\label{fig:switches}
+\end{figure}
+
+
+Take the star of Section~\ref{sec:star} again, but let now $o$ be one of the two larger leaves, $m$ the other, and $k$ the third neighbour, with an army well below the threshold, so that $s$ first attacks only $o$ and $m$. The best division sends the \emph{larger} stake to the \emph{weaker} of the two leaves (Lemma~\ref{app:below}). It does not merely make up for the difference between them. Let $r_o$ and $r_m$ be the armies of the two leaves, let $r_o<r_m$, and let $P_o$ and $P_m$ be the armies that $s$ would face after losing only to $o$ or only to $m$. Then $P_o-P_m=2y_0>0$ in the notation of the lemma, and the stakes differ by $x_o-x_m=2y_0+(r_m-r_o)>0$. The reason is that the front against the weaker leaf is lost less often, so that a strong victor does less harm there. For an up score the stronger leaf with the smaller stake has the higher score, for a down score it is the weaker leaf with the larger stake. This is where the two arguments of an opposed score work together.
+
+After a total defeat of $s$ the two leaves are strong and $k$ is weak. The heir has $k$ as a neighbour and therefore a refuge, the other one does not. By the calculation in Section~\ref{sec:star}, the heir ends up with everything with probability about $\frac12\bigl(1-\frac{\refuge^2}{2\kappa}\bigr)+\frac14$, the other with probability about $\frac12\cdot\frac{\refuge^2}{2\kappa}+\frac14$, and the difference is $b/(2\kappa)$. So at the point where the armies of $o$ and $m$ are equal, the limits of the payoff of $o$ in the star from the two sides differ by
+\begin{equation}\label{eq:jump2}
+ \tfrac14\,(2\kappa\eps^\gamma)^2\,\frac{b}{2\kappa}=\tfrac12\,\kappa\,b\,\eps^{2\gamma}
+\end{equation}
+to leading order. Whether the payoff jumps up or down there depends on the kind of score. At equality itself its value depends on how the tie is broken and lies between the two limits or equals one of them.
+
+Now go back to the fork, with $U$ close to the army of $m$. If $o$ beats only $u$, he becomes a leaf with army $U+z$. For an up score he wants to be slightly stronger than $m$, for a down score slightly weaker, and in both cases as close to equality as possible. At equality itself the tie is broken by a name or by a lottery. In either case there is a way to assign the roles of $o$ and $m$ such that $o$ inherits at the tie with a probability $\pi<1$: for any two rulers and any distribution on them, at least one of the two has a probability less than one. Then the payoff at the tie is a proper average, or the lower value, and lies below the supremum. The rest of the argument is that of Proposition~\ref{prop:nobest}. For a down score the supremum is approached from below, so $\theta^{*}$ is chosen slightly to the left of the maximiser of $\bar F$ instead of slightly to the right.
+
+No equality between resource levels is needed at the start, since $o$ himself creates the tie by his choice of $z$. That is why the failure is open for every $\gamma$, already with five rulers. This proves Theorem~\ref{thm:C09}, up to the estimates, which are carried out in the proof of Theorem~\ref{app:C09}.
+
+\subsection{Low scores with a say for the attacker}
+
+Theorem~\ref{thm:C17} uses the jump of Section~\ref{sec:star}. When $s$ adds the third neighbour $i$ to his attack with a tiny stake, $i$ has the smallest army of the three attacked rulers and the smallest stake. Under a low score he alone has the highest score. The attacker may choose among tied rulers, but there is no tie, and so nothing to choose. Proposition~\ref{prop:switch} applies with $\chi=1$ and $\chi_k=\chi_m=0$. The discontinuity here is not at a tie. It lies in the change of the target set, against which a right to break ties is powerless.
+
+For ``the richest attacked ruler inherits, and the attacker decides ties'' neither mechanism applies. The tiny stake goes to the weakest neighbour, who is not the richest, and ties between the two larger leaves are resolved by the attacker. On the other hand this rule is not closed, since the richest ruler may be the one whose front vanishes. We do not know whether it guarantees equilibrium.
+
+\subsection{Why the proportional lottery and named ties escape}
+
+Under R8 the third neighbour inherits with probability $t/r_s$ when the stake against him is $t$. At the threshold $t\to0$, and the jump \eqref{eq:jump} disappears. Near a tie of the two larger leaves the probabilities $x_o/r_s$ and $x_m/r_s$ pass through equality continuously, and so does the payoff in \eqref{eq:jump2}.
+
+Under R7 the third neighbour never inherits near the threshold, since the stake against him is not the largest. At the tie of the two larger leaves $s$ may name either of them. He is indifferent, since the choice matters only when he is gone. Hence there is an equilibrium of the star in which he names $o$ and another one in which he names $m$. When $o$ chooses the plan that leads exactly to the tie, the first of these can follow, and the supremum is attained. If $o$ deviates to a plan that leads to the tie although his strategy prescribes another one, the second can follow. The indifference of a ruler who will not live to see the consequences is what keeps the game together.
+
+%======================================================================
+\section{Relation to general existence theorems}\label{sec:chen}
+
+The closest general result is the work of \citet{ChenHeSunXu2026} on games of perfect information with moves of nature. This section compares their hypotheses with our model, condition by condition. It leads to two conclusions. The existence result for closed rules (Theorem~\ref{thm:C11}) follows from their Theorem~1 once the game has been written in a different form. Our negative results do not follow from their theorems, and the guarantee for four rulers does not follow from them alone. Everything in this section is an argument by hand. It lies outside the formal development and uses the theorems of the preprint by \citet{ChenHeSunXu2026} as stated. No theorem of Section~\ref{sec:results} depends on this section.
+
+\subsection{Their theorems}
+
+In their framework there are finitely many players and nature, moves are observed, and at each date one player or nature moves. The spaces of moves are Polish. The correspondence $D_t$ of feasible moves is upper and lower hemicontinuous with nonempty closed values, and compact-valued when a player moves. Nature draws from a transition probability $K_t(h)$ that is supported on $D_t(h)$ and weakly continuous in the history $h$. Payoffs are bounded and continuous in the path of play. Strategies are measurable, and equilibrium is required at every feasible history, against behavioural deviations.
+
+For a probability measure $\mu$ let $c(\mu)=\sum_s\mu\{s\}^2$ be the probability that two independent draws coincide. Transitions satisfy \emph{weak atomic continuity} if $h_m\to h$ implies that $K(h_m)$ converges weakly to $K(h)$ and $c(K(h_m))\to c(K(h))$; the underlying topology is due to \citet{EthierKurtz1994}. Theorem~1 of \citet{ChenHeSunXu2026} says that under this condition a pure strategy subgame perfect equilibrium exists, for finite and infinite horizons, and that the sets of pure equilibrium payoffs are nonempty and compact and vary upper hemicontinuously with the history. For transitions on a fixed finite set of states the condition is the same as weak continuity, hence the same as continuity of each probability. Their Theorem~2 takes a compact metric space $H$ of initial choices and a Polish state space $S$. If the transition $K:H\to\mathcal{P}(S)$ is weakly continuous but fails weak atomic continuity, there is a two-player game with no SPE, even in behavioural strategies. In that game the first player chooses $h\in H$ and nature draws the state from $K(h)$.
+
+\subsection{Condition by condition}
+
+\begin{table}[p]
+\centering\small\setstretch{0.95}
+\caption{The hypotheses of \citet{ChenHeSunXu2026} and the conquest game. ``Original'' is the game of Section~\ref{sec:model}, ``extended'' the game with zero stakes constructed in Section~\ref{sec:reencode}.}\label{tab:chen}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm} Y Y@{}}
+\toprule
+Condition & R7 and R8 (every $n$) & R9, R4, R10 ($n\le4$ only)\\
+\midrule
+Order of moves & Satisfied after rewriting. Who moves depends on a draw of nature. Give every ruler a date after each such draw, with a dummy move if he is not picked. & Same.\\
+\addlinespace
+Compact, continuous action sets & Original: fails. The stakes satisfy $x_j>0$, so the set of attacks is not closed. Extended: holds. For R7 the graph of admissible labels is closed, and a label with a largest stake stays positive. & Extended: holds for R9. For R4 and R10 all labels are admissible and ignored, and the set of attacks is the same as for R8.\\
+\addlinespace
+Continuing attacks & A plan is a finite list. After total victory over a given sequence of target sets, the map and the army of the attacker do not depend on how he divided his army. So the stake vectors lie in products of simplices. For R7 keep the closed regions where each label names a largest stake. These regions also vary continuously by rescaling. & Same.\\
+\addlinespace
+States of nature & Finitely many outcomes: the fronts won, and an heir. The set of formally possible outcomes can be held fixed, so weak atomic continuity reduces to continuity of the probabilities. & Same.\\
+\addlinespace
+Continuity of transitions, interior & Holds. & R9: holds. R4: fails at ties between largest stakes. R10: can fail when the set of top scorers changes.\\
+\addlinespace
+Continuity of transitions, vanishing stakes & Holds. R8: the probability $x_h/r_i$ tends to $0$. R7: a vanishing front cannot carry the label. & R9: fails if the heir distribution changes. R4: holds with a unique largest stake at the limit, but can fail at a tie. R10: depends on the score and tie rule.\\
+\addlinespace
+Histories of probability zero & Both notions of equilibrium require optimal play there. The extended game has additional histories of this kind, in which a front with a zero stake is won or inherits. They do not affect payoffs elsewhere. & Same.\\
+\addlinespace
+Measurability of strategies & Required in their notion, absent in ours. Harmless here: a change of the plan at a single history is a measurable deviation, and nature's draws are finite. & Same.\\
+\addlinespace
+Payoffs & Final resources are bounded and continuous in the history. & Same.\\
+\midrule
+Consequence & Their Theorem~1 applies to the extended game and yields the existence result (Proposition~\ref{prop:reencode}, by hand). & Neither theorem applies to the extended game. Their Theorem~2 assumes weak continuity, which fails here, and it is about some game built around a transition, not this one.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:chen} lists the comparison. An entry ``fails'' means that the condition fails for some state and some attack with at least two targets. It does not mean that it fails everywhere. For R4, let the stakes be $(1/2-\varepsilon,1/2,\varepsilon)$ with $0<\varepsilon<1/2$. Ruler~2 inherits, but at $\varepsilon=0$ the tie can favour ruler~1. For R9, compare the entire distribution, assigning zero to omitted fronts. It may change from $(3/4,1/4,0)$ to $(1/4,3/4,0)$ even though the disappearing front never inherits. In the game of Section~\ref{sec:model} an attack on $T$ with stakes $x^m$, one of which tends to zero, has no limit in the set of attacks on $T$. Its natural limit is an attack on a smaller set. A proof has to say in which space the convergence takes place.
+
+\subsection{A re-encoding with zero stakes}\label{sec:reencode}
+
+\begin{proposition}[Argument by hand, based on an external theorem]\label{prop:reencode}
+ Let $f$ be regular and let the rule be closed. Then the auxiliary game described below satisfies the hypotheses of Theorem~1 of \citet{ChenHeSunXu2026}, and that theorem implies that the game of Section~\ref{sec:model} has an SPE in pure strategies for every number of rulers, every map and every vector of positive resources.
+\end{proposition}
+So the implication covers Theorem~\ref{thm:C11} as a whole and not only the rules R7 and R8. Their theorem is applied to the auxiliary game, not to the game of Section~\ref{sec:model}, whose sets of attacks are not closed. The last part of the proof leads back.
+\begin{proof}
+ \emph{The auxiliary game.} Change the game as follows. An attack is a triple $(T,x,t)$ with $T$ a nonempty set of neighbours, $x_j\ge0$ for $j\in T$ and $\sum_{j\in T}x_j=r_i$, so that zero stakes are allowed. Put $T^{+}=\{j\in T:x_j>0\}$. The label $t$ is admissible if it is admissible for the attack $(T^+,x|_{T^+})$ in the original game. The probabilities \eqref{eq:prob} are used with $p(0,r_j)=0$. After a total defeat $h\in T^{+}$ inherits with the original probability and $h\in T\setminus T^+$ with probability $0$, but all outcomes $W\subseteq T$ and all heirs $h\in T$ remain formally possible. Nature's move thus records the names of the fronts even where the stake is zero. (In their Example~1, \citet{ChenHeSunXu2026} show that existence can depend on such a choice of the state variable.) Plans are lists of such attacks, as before; the next attack takes place after total victory over $T$. In their Theorem~1 the mover is determined by the date, so the moves are arranged as in Table~\ref{tab:chen}. Each time nature picks a ruler there follow one date for every ruler, at which only the ruler picked has more than one move, and one date at which nature draws the outcome of the announced plan; this last move is trivial if he waits. With $n$ rulers nature picks at most $n(n+1)/2$ times, so the horizon is finite, and after the end of the game all moves are trivial.
+
+ The set $T$ is recorded, not only $T^{+}$, and a plan goes on only after victory over all of $T$. If victory over $T^{+}$ were enough, the army available for the next attack would jump when a stake reaches zero, and the set of feasible plans would not be closed.
+
+ \emph{Hypotheses.} During a play no active army ever gets smaller than the smallest army at the start: an attacker who survives holds at least the army of a ruler he has beaten, and defenders only gain. Who owns which land, who has waited, who has been picked, target sets and labels are discrete data. Every space of moves is therefore a finite union of compact subsets of Euclidean spaces, and the set of formally possible outcomes of nature is locally constant. For a given sequence of target sets and labels, the stakes of the successive attacks range over a product of simplices whose sizes are continuous functions of the current resources. The set of admissible plans is closed in this product and varies upper hemicontinuously. To see this, take a convergent sequence of plans and pass to a subsequence along which the supports $T^{+}$ are constant; then \ref{C1} says that the labels are admissible in the limit. It varies lower hemicontinuously by \ref{C2}, since rescaling the stakes leaves supports and labels in place. It is never empty, because waiting is possible. The probabilities of the finitely many outcomes are continuous in the history by \eqref{eq:csf}, by $f(0)=0$ and by \ref{C1}, again along subsequences with constant supports. Payoffs are continuous. So their Theorem~1 applies and gives a pure strategy equilibrium of the auxiliary game, in measurable strategies, after every history.
+
+ \emph{Back to the original game.} Let $\hat E(c,P)$ be the set of payoff vectors that measurable pure equilibria of the auxiliary game generate at histories with state $(c,P)$ at the beginning of a move. We show $\hat E(c,P)\subseteq E(c,P)$ by induction, as in Section~\ref{sec:exist}. The induction is on the number of active rulers and, for a given number, on the number of rulers not yet asked. Let $\hat u$ be the payoff vector when $i$ is asked and announces the plan $\hat\ell$ that the equilibrium prescribes. If $\hat\ell$ is empty, $i$ waits and the round goes on at $(c,P\cup\{i\})$. Then $\hat u\in\hat E(c,P\cup\{i\})\subseteq E(c,P\cup\{i\})=V_i(\emptyset)$ by induction; the set $E(c,\emptyset)$ plays no role here. If $\hat\ell$ is not empty and all its stakes are positive, it is a plan of the original game, and $\hat u\in V_i(\hat\ell)$ by induction. Otherwise cut $\hat\ell$ at the first attack $(T,x,t)$ with $T^{+}\ne T$ and replace this attack by $(T^{+},x|_{T^{+}},t)$, the last attack of the new plan $\ell$. Total victory over $T$ has probability zero in $\hat\ell$, so what $\hat\ell$ prescribes afterwards is irrelevant. Discard all outcomes in which a zero-stake front is won or inherits, each of probability zero. The remaining outcomes have the same probabilities and lead to the same states under both plans. In particular, victory over exactly $T^{+}$ is a partial victory for $\hat\ell$ and a total victory, with which the plan ends, for $\ell$; a new round begins in both cases. An heir in $T^{+}$ to whom the rule gives probability zero is a possible outcome in both games, and the equilibrium of the auxiliary game supplies a continuation for him too. With the same continuations, which lie in $E(\cdot,\emptyset)$ by induction, $\hat u\in V_i(\ell)$. Now let $\ell'$ be any plan of the original game, or waiting. It is also a move of the auxiliary game. Consider the deviation in which $i$ announces $\ell'$ at this one history and follows the equilibrium strategy otherwise. It is measurable, since a single history is a measurable set. So it cannot give $i$ more than $\hat u_i$, and by induction the payoff vector it generates lies in $V_i(\ell')$, which is $E(c,P\cup\{i\})$ if $i$ waits. One such vector for each $\ell'$ is all that optimality requires. Hence $\hat u$ is optimal for $i$ in the sense of \eqref{eq:rec}. Averaging over nature's choice of the ruler shows that the payoff vector lies in $E(c,P)$. By their Theorem~1 the set $\hat E(c,\emptyset)$ is not empty for the initial state, so $E(c,\emptyset)$ is not empty, and Lemma~\ref{lem:rec} gives an equilibrium of the original game. The argument yields existence only. It does not show that the two games have the same equilibrium payoffs, nor that the original game has an equilibrium in measurable strategies.
+\end{proof}
+
+Two features of the original game look like obstacles to the use of a general theorem, the open action sets and the absence of measurability, and both disappear in this argument. In fact less than the full strength of their Theorem~1 is needed. Nature's outcomes are finite in number and can be held fixed, so an expected continuation payoff is a finite weighted sum with continuous weights, and the closed graph of such a sum is elementary. This is what our direct proof in Section~\ref{sec:exist} uses. The difficulties that weak atomic continuity is designed to resolve, atoms that merge or split in the limit, do not occur.
+
+The argument covers every closed rule, not only R7 and R8. We conclude that Theorem~\ref{thm:C11} and Corollary~\ref{cor:C11} are best read as an application of known ideas to this game, together with the observation of which rules satisfy the condition. Their proof in Section~\ref{sec:exist} does not use Proposition~\ref{prop:reencode}. The direct proof has the advantages of being short, of covering arbitrary strategies without measurability, and of having been verified formally.
+
+\subsection{What the general theorems do not give}
+
+\emph{The failures.} Theorem~1 of \citet{ChenHeSunXu2026} gives a sufficient condition for a given game, so it cannot yield non-existence. Nor does their Theorem~2. Under R9 the probability that a neighbour $h$ with $\chi(i,T,h)>0$ inherits does not tend to $0$ with the stake sent against him. So the transition is not even weakly continuous in the extended game, and the hypothesis of their Theorem~2 is not met. The same holds for R4 at a tie, for R10 at a tie, and for R10 with the richest, the poorest or the smallest stake also when a stake vanishes. Under R11, for instance when the poorest attacked ruler inherits, it is the set of admissible plans that is not closed: the label of the poorest front is lost when the stake against it reaches zero. More importantly, that theorem has a different logical form. It starts from a transition and constructs a two-player game around it, with payoffs chosen for the purpose, which has no equilibrium even in behavioural strategies. Here the players, the payoffs and all later moves are given by the conquest game, the question is whether the discontinuity does any harm in it, and our theorems exclude equilibria in pure strategies. With four rulers the discontinuity does no harm, so a discontinuity of nature's move is not by itself enough to destroy equilibrium. In the examples of Section~\ref{sec:fail}, with five or more rulers, it does.
+
+We have checked this only for the extended game constructed here. We do not show that every other way of writing the game fails to meet the hypotheses of a general theorem.
+
+\emph{The guarantee for four rulers.} Theorem~\ref{thm:C07} holds for rules with arbitrary jumps. The first theorem of \citet{ChenHeSunXu2026} cannot be applied to such a rule. After the re-encoding it could take the place of Proposition~\ref{prop:main} for the proportional lottery inside the proof, but it does not supply the comparison between rules on which the proof rests: among at most three rulers payoffs do not depend on the heir, and therefore, with four rulers, no plan gives the attacker himself a payoff that depends on the rule. That a totally defeated ruler gets nothing, whoever inherits, is true for every number of rulers and is not enough. With five, an attacker can survive his own attack and then find himself among four rulers, where it matters to him who inherits from somebody else.
+
+\begin{remark}\label{rem:nominal}
+ The role of the condition $x_j>0$ can be seen from a variant. Suppose that an attacker may also \emph{nominate} neighbours against whom he sends no troops, that nominated rulers count as members of $T$ and can inherit according to $\chi(i,T,\cdot)$, and that, as in the auxiliary game above, a plan goes on only after victory over all of $T$. The chance of beating a nominated ruler is zero. With probability one, no further attack in that plan is carried out. Formal histories of probability zero remain feasible. The plan may still list further attacks after it. They have no effect, but they must be allowed, because otherwise the set of plans would not be closed: if the shares $1-\frac1k$ and $\frac1k$ of the army are sent against two targets, and an attack on a third ruler is announced for the case of total victory, the limit for $k\to\infty$ is a nomination followed by that attack. The probabilities of R9 then depend on $T$ only and are constant on each closed simplex. The variant itself satisfies the hypotheses of Theorem~1 of \citet{ChenHeSunXu2026}, and since the horizon is finite and a change of plan at a single history is measurable, it has an SPE in pure strategies in the sense of Definition~\ref{def:spe} for every $n$, every regular $f$ and all positive resources. This includes the deterministic rules R1. Like Proposition~\ref{prop:reencode}, this is an argument by hand that relies on their theorem.
+
+ The variant is a different game. Its equilibria may use nominations, which are not feasible in the game of Section~\ref{sec:model}, so nothing can be carried back as in Proposition~\ref{prop:reencode}, and Theorems~\ref{thm:C10} and~\ref{thm:C08} are not affected. We make no statement about such a variant for rules that jump at ties. So the failure under the uniform draw belongs to a model in which an heir must have been fought. Whether empty threats should create claims is a question about the environment that is modelled. The point here is that existence depends on the answer.
+\end{remark}
+
+\emph{Endogenous sharing.} The labels in R7 suggest an analogy with the endogenous sharing rules of \citet{SimonZame1990}: the tie is resolved in the way that the equilibrium needs. But the equilibria here are in pure strategies, the set of possible heirs is finite and not convex, and the rule applies after every history of the game. Theorem~\ref{thm:C17} shows that the same device fails for other scores, where the discontinuity is not located at ties.
+
+%======================================================================
+\section{Implications}\label{sec:implications}
+
+\paragraph{A modelling choice that cannot be postponed.}
+Conquest with a single front needs no rule for the heir. As soon as fronts can be opened simultaneously, a rule is needed, and it is tempting to pick one that is easy to write down: the first ruler on the list, a uniform draw, the strongest victor. Our results say that these choices are not innocuous. From five rulers on, each of them admits maps and resources for which the game has no equilibrium in pure strategies, and any statement about ``the pure equilibria'' of such a model on all maps would be partly empty. A modeller who wants a guarantee can use a lottery in proportion to the stakes, or let the largest stake inherit and give the attacker the right to name the heir in case of a tie.
+
+\paragraph{Small contributions should carry small claims.}
+The common feature of the two rules that work is that a front that receives almost nothing gives almost no claim to the land. The common feature of the rules that fail is that some claim changes abruptly, either when a front is opened with a negligible force or when two fronts change their order. In terms of the design of such rules, what matters is not whether a rule is fair, random or deterministic, but whether a negligible change in the fighting can have a non-negligible effect on the succession.
+
+\paragraph{Who decides ties.}
+For the rule ``the largest stake inherits'', a predetermined order and a coin toss have the same effect, and the attacker's own choice has a different one. This recalls a lesson from the theory of discontinuous games, that ties should be broken as part of the equilibrium. The attacker is a convenient agent for this purpose since he is indifferent. But the lesson has limits. If the smallest stake inherits, the same right does not help.
+
+\paragraph{Why five.}
+The boundary between four and five has a simple origin. The name of the heir matters for payoffs only if at least three rulers survive the total defeat, since two rulers are neighbours whatever the map. So the battle in question has at least four participants and bystanders. The defeated ruler does not care who inherits, and everybody else can influence the battle only by an earlier attack that changes the distribution of resources. Every attack removes at least one ruler. That makes five. In the fork the earlier attack is that of $o$ on $u$. The count explains why the boundary is the same for very different rules.
+
+\paragraph{No predictions from non-existence.}
+The failures occur at particular states, on particular maps. They do not say that such states are frequent, that wars are more or less likely, or that behaviour would be unstable. If resources come in small indivisible units, the game is finite and has a pure equilibrium by backward induction. In the situation of Figure~\ref{fig:fork}, and with fine units, one would expect $o$ to choose a stake just beyond the threshold; we have not proved this, since it would need estimates for the finite games. The equilibria of the discrete games are well defined, but they do not converge to an equilibrium of the continuous game, since there is none. For numerical work on such models this is a warning: a coarse grid can hide the problem, and refining the grid will not remove it. \citet[Example~2]{ChenHeSunXu2026} make a related point about finite approximations of nature's moves.
+
+%======================================================================
+\section{What has been verified, and how}\label{sec:formal}
+
+Theorems~\ref{thm:C07}--\ref{thm:C17}, Corollary~\ref{cor:C11} and Proposition~\ref{prop:jump} have been formalised in Lean~4 (version 4.37.0) with the library Mathlib. The formal statements are 23 theorems; Appendix~\ref{app:formal} lists them with their hypotheses. The Lean files that accompany this paper were cut out of a larger development and keep what these 23 theorems need; twelve modules were added for the theorems of Table~\ref{tab:added}. This section is about the accompanying files. We describe what the formalisation does and does not mean.
+
+\paragraph{What is covered.}
+The formal development contains the game with labels and lotteries, legal histories including heirs of probability zero, strategies that depend on the whole history, and subgame perfection in the sense of Definition~\ref{def:spe}. It proves the recursion of Lemma~\ref{lem:rec}, the existence results for all closed rules and for at most four rulers, and the failures on the maps described in Section~\ref{sec:fail}, with all estimates. The formal theorems are statements about every exponent in the stated range; no numerical computation enters into them. Eight of the 23 theorems are stated for games with one certain heir and no labels; Appendix~\ref{app:formal} names them. Further theorems, listed in Table~\ref{tab:added}, carry them over to the games of Section~\ref{sec:model}: they state Theorems~\ref{thm:C10}, \ref{thm:C09}, \ref{thm:C08} and~\ref{thm:C17} and Corollary~\ref{cor:C11} for the rules R1 to R11 with any labels that offer the attacker the same distributions of the land, and with scores that need to be defined for positive armies and stakes only.
+
+\paragraph{What is not covered.}
+The following parts of this paper are arguments by hand.
+\begin{itemize}
+\item The text of the proofs in Sections~\ref{sec:exist} and~\ref{sec:fail} and the detailed proofs in Appendices~\ref{app:model}--\ref{app:score}. The formal proofs establish the same theorems and use the same constructions, but the printed proofs are a separate piece of writing. An earlier draft was checked in a separate review by an AI system that had access to prior work. That check did not cover subsequent revisions or constitute expert review. Where the appendix proves slightly more than the formal statements, the theorems of Section~\ref{sec:results} keep to the formal scope (Appendix~\ref{app:bridge}).
+\item The leading-order formulas \eqref{eq:lossA}--\eqref{eq:jump} and \eqref{eq:jump2} and their interpretation. The constant $b$ and the threshold appear in the formal proof; the size of the jumps does not, only their sign.
+\item The equivalence between labels written before the battle and a choice after the defeat (Section~\ref{sec:model}).
+\item Remark~\ref{rem:cone}, the example of a rule that is not closed but guarantees existence (Section~\ref{sec:notnec}), and the discussion of finite grids in Section~\ref{sec:implications}.
+\item All of Section~\ref{sec:chen}, including Proposition~\ref{prop:reencode} and Remark~\ref{rem:nominal}. These two rely in addition on Theorem~1 of \citet{ChenHeSunXu2026}, whose proof we have not checked.
+\end{itemize}
+Whether the formal definitions express what the English text says is a matter of reading. For this paper the statements in the text were compared with the formal ones one by one, in particular the hypotheses, the order of quantifiers and the kind of open set. This comparison was made by the system that wrote the text.
+
+\paragraph{How it was checked.}
+Most of the formal development and most of the text of this paper were produced by artificial intelligence systems; a person chose the topic and the questions and set the limits of the work. The checks of the accompanying Lean files were run by the system that had also prepared them and that knew earlier versions of the proofs. They are neither blind nor independent. They were the following.
+\begin{itemize}
+\item All 162 modules were compiled from the source files, starting without compiled modules of the package, and no error occurred.
+\item The 23 theorems, 23 restatements that repeat them in full in one file, and the 45 theorems behind Table~\ref{tab:added} depend only on the three standard axioms of Lean: propositional extensionality, choice and the soundness of quotients. This was found by Lean's own report and by a separate search through the graph of dependencies.
+\item The declarations of the 162 modules were sent to Lean's kernel again, except 18 auxiliary functions that Lean generates for the execution of recursive definitions and that none of these theorems uses: 3,390 of 3,408 declarations. The theorems named above, with everything they use from the library, were also accepted by two other checkers, \texttt{nanoda} and \texttt{con-leche}. These do not use Lean's kernel, but they come from the same distribution as Lean, and they read a file that a Lean program writes.
+\item In 66 trials one statement or definition was altered, and every altered version was rejected. In 26 control trials nothing was altered, and in 2 only the form of a definition was changed and not its content; all of these were accepted.
+\end{itemize}
+The accompanying folder \texttt{verification} contains the records, and \texttt{reproduction} says how the checks can be repeated. The records refer to the files whose hashes are listed with them. No person has confirmed the proofs or repeated the runs so far. A formal proof does not show that the definitions describe the model well. It does not replace a review by experts in the field, and we do not claim that such a review has taken place.
+
+%======================================================================
+\section{Limits and open questions}\label{sec:limits}
+
+\paragraph{The conventions of the model.}
+All results hold under the conventions of Section~\ref{sec:model}: independent fronts, commitment of the whole army, plans that are announced in advance and end at the first lost front, transfer of lost stakes to those who beat them, and survival after a partial victory. We have not studied what happens if lost stakes are destroyed, if troops can be held in reserve, or if land can be divided. A division of the land in proportion to the stakes would remove the need for a single heir, but it would need a map that can be cut.
+
+\paragraph{Pure strategies and history.}
+The equilibria are in pure strategies and may depend on the history. For the rules in part (iii) of Theorem~\ref{thm:C09} and in part (ii) of Theorem~\ref{thm:C08} the failures extend to Markov perfect equilibria, pure and mixed. These are statements about profiles of Markov strategies, compared with the deviations described in Section~\ref{sec:timing}. For the lotteries, and for the rules in which the attacker names the heir, we have not proved a statement about mixed strategies. We also say nothing about equilibria in mixed strategies that depend on the history.
+
+\paragraph{Dependence on other work.}
+The theorems of Section~\ref{sec:results} do not depend on recent results of others. Proposition~\ref{prop:reencode} and Remark~\ref{rem:nominal} do: they use a theorem from a preprint, and they have to be read again if that theorem changes. They limit what is claimed for Theorem~\ref{thm:C11} and add nothing to it.
+
+\paragraph{Open questions.}
+\begin{enumerate}[label=\arabic*.]
+\item Does the rule ``the richest attacked ruler inherits, and the attacker decides ties'' guarantee equilibrium for five or more rulers?
+\item For five rulers and $\gamma<\frac12$, is the failure under the rules R1, R9 and R11 also open in the simplex? We find it only where two rulers have exactly equal resources.
+\item Is there a useful necessary and sufficient condition on a rule? Closed rules guarantee existence, but the example in Section~\ref{sec:notnec} shows that the class of rules with a guarantee is larger.
+\item On which maps does the guarantee hold for a given rule? Our failures use maps in which a strong ruler has at least three neighbours, one of whom connects to a further ruler.
+\item What can be said when $\gamma\ge1$ about the rules with jumps?
+\item What do equilibria of the multi-front game look like, and do the results of \citet{DGM2021} on war and peace carry over? Our results say for which rules this question is well posed on all maps. They do not answer it.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+When armies can be divided, an attacker can be beaten by several rulers at once, and his land has to go to one of them. We have asked for which rules of succession the resulting game of conquest has a subgame perfect equilibrium in pure strategies on every map and for all resources. For up to four rulers every rule will do. For five and more the answer depends on the rule in a way that is not visible at first sight: a lottery in proportion to the stakes guarantees existence and a uniform lottery does not; for the largest stake, a tie broken by the attacker preserves existence, and a tie broken by a fixed order of names or by a lottery that ignores the stakes does not. The reason is a ruler who wants to become the kind of neighbour that is attacked with a token force, because a token force is enough to make him an heir.
+
+The existence result for rules without jumps follows from general existence theory once the game is written in the right form; Section~\ref{sec:chen} gives the argument by hand. The failures, and the fact that four rulers are always safe, come from the structure of the game itself. A convention that looks like bookkeeping can decide whether the theory has anything to say.
+
+%======================================================================
+\appendix
+\section{The formal statements}\label{app:formal}
+
+The formal development that accompanies this paper is in the folder \texttt{lean}. Its main statements are the 23 theorems of Table~\ref{tab:formal}. Each of them occurs twice: once in the module in which it is proved, in the namespace \texttt{SR06}, and once in the module \texttt{SP01Statements}, namespace \texttt{SP01}, where its complete statement is repeated and proved by the source theorem alone. A reader who wants to compare the formal statements with this paper needs only the second module, the definitions in Table~\ref{tab:defs} and, for Table~\ref{tab:added}, the modules named there. The letters C07 to C17 are the identifiers used in the development; they have no other meaning. The second theorem on C07, \texttt{gameL\_exists\_spe\_iff}, \texttt{gameB\_exists\_spe\_iff}, \texttt{four\_rules}, \texttt{score\_open} and the three theorems on C08 are about games in which every attack has one certain heir and there are no labels (\texttt{Model} in Table~\ref{tab:defs}). Table~\ref{tab:added} lists the theorems that carry them over to the games of Section~\ref{sec:model}.
+
+The letters (C) and (D) in the last column are the quantifiers of Section~\ref{sec:results}. For five rulers and $\gamma<\frac12$ the theorems on R1, R9 and R11 give a failure at some vector of positive resources and no open set.
+
+{\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.255\textwidth}@{}}
+\caption{The 23 formal theorems. First column: theorem in the namespace \texttt{SR06}, its module, and the name of the restatement in \texttt{SP01Statements}.}\label{tab:formal}\\
+\toprule
+Formal theorem, module; restatement & Hypotheses & Conclusion\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:formal}, continued}}\\
+\toprule
+Formal theorem, module; restatement & Hypotheses & Conclusion\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.98\textwidth}@{}}{\emph{Theorem~\ref{thm:C07} (C07): at most four rulers}}\\*[2pt]
+\texttt{exists\_spe\_le\_four}, SR06F; \newline \texttt{C07\_lottery} & Any rule in the sense of Definition~\ref{def:rule}: probabilities on $T$ for every admissible label, and at least one admissible label for every attack. $f$ regular and poor-rewarding. Connected map. At most four active rulers, all with positive resources & An SPE in pure strategies exists\\\addlinespace[2pt]
+\texttt{exists\_spe\_le\_four'}, SR06F; \newline \texttt{C07\_deterministic} & The same for games in which every attack has one certain heir in $T$ and there are no labels & An SPE in pure strategies exists\\
+\midrule
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.98\textwidth}@{}}{\emph{Theorem~\ref{thm:C10} (C10): $0<\gamma<1$; the heir is drawn from a probability distribution $\chi(i,T,\cdot)$ on $T$}}\\*[2pt]
+\texttt{lotS\_exists\_spe\_iff}, SR06ZJ; \newline \texttt{C10\_boundary} & No further hypothesis & Equilibrium on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\\\addlinespace[2pt]
+\texttt{unif\_exists\_spe\_iff}, SR06ZJ; \newline \texttt{C10\_uniform} & Uniform draw & The same\\\addlinespace[2pt]
+\texttt{lotS\_open}, SR06ZJ; \newline \texttt{C10\_open\_half} & $\gamma\ge\frac12$ and $n\ge5$ & Failure open in the simplex, (C)\\\addlinespace[2pt]
+\texttt{lotS\_open\_all}, SR06ZK; \newline \texttt{C10\_open\_six} & $n\ge6$ & Failure open in the simplex, (C)\\
+\midrule
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.98\textwidth}@{}}{\emph{Theorem~\ref{thm:C11}, Corollary~\ref{cor:C11}, Proposition~\ref{prop:jump} (C11): any number of rulers, any map}}\\*[2pt]
+\texttt{exists\_spe}, SR06C; \newline \texttt{C11\_closed} & Closed rule (Definition~\ref{def:closed}) with probabilities on $T$ for every admissible label. $f$ regular. Active rulers have positive resources & An SPE in pure strategies exists\\\addlinespace[2pt]
+\texttt{prop\_exists}, SR06D; \newline \texttt{C11\_proportional} & R8. $f$ regular. Positive resources & An SPE in pure strategies exists\\\addlinespace[2pt]
+\texttt{max\_exists}, SR06D; \newline \texttt{C11\_largest\_named} & R7. $f$ regular. Positive resources & An SPE in pure strategies exists\\\addlinespace[2pt]
+\texttt{certain\_jumps}, SR06ZL; \newline \texttt{C11\_certain\_jumps} & Probabilities on $T$ for every admissible label. A state with positive resources, an active ruler with two different neighbours, and one fixed label that is admissible for all his attacks and under which every probability is $0$ or $1$ & The rule is not closed. Nothing is said about equilibrium\\
+\midrule
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.98\textwidth}@{}}{\emph{Theorem~\ref{thm:C09} (C09): $0<\gamma<1$; the highest score inherits}}\\*[2pt]
+\texttt{gameL\_exists\_spe\_iff}, SR06X; \newline \texttt{C09\_largest\_stake} & Largest stake, ties by the smallest name & Equilibrium on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\\\addlinespace[2pt]
+\texttt{gameB\_exists\_spe\_iff}, SR06RX; \newline \texttt{C09\_score} & $\phi$ up or down, and unit-free. Ties by the smallest name & The same\\\addlinespace[2pt]
+\texttt{four\_rules}, SR06RX; \newline \texttt{C09\_four\_rules} & R2, R3, R4, R5 & The same\\\addlinespace[2pt]
+\texttt{gameC\_exists\_spe\_iff}, SR06ZQ; \newline \texttt{C09\_draw} & $\phi$ up or down. Ties by a lottery that depends only on the loser and on the set of tied rulers & The same\\\addlinespace[2pt]
+\texttt{four\_draws}, SR06ZQ; \newline \texttt{C09\_four\_draws} & The scores of R2 to R5, a uniform draw at ties & The same\\\addlinespace[2pt]
+\texttt{gameC\_open}, SR06ZQ; \newline \texttt{C09\_draw\_open} & As for \texttt{gameC\_exists\_spe\_iff}, and $n\ge5$ & Failure open in the simplex, (C)\\\addlinespace[2pt]
+\texttt{score\_open}, SR06RX; \newline \texttt{C09\_score\_open} & $n\ge5$; $\phi$ up or down as a function on $\R^2$; a symmetric choice $\tau$. Games without labels in which every attack has one certain heir in $T$. For all states and all attacks with $T\ne\varnothing$, also those that are not feasible: the heir has the highest score, and $\tau$ names him if $|T|=2$ and the scores are equal (\texttt{Score}); he does not change when all resources and stakes are multiplied by the same positive number (\texttt{HeirSp}) & Failure open in full dimension, (D), with one map and one open set, chosen for $\gamma,n,\phi,\tau$, for all such games; there also no pure and no mixed MPE\\
+\midrule
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.98\textwidth}@{}}{\emph{Theorem~\ref{thm:C08} (C08): $0<\gamma<1$; the heir is $\chi(i,T)\in T$}}\\*[2pt]
+\texttt{gameS\_exists\_spe\_iff}, SR06YK; \newline \texttt{C08\_boundary} & No further hypothesis & Equilibrium on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\\\addlinespace[2pt]
+\texttt{gameS\_open}, SR06YK; \newline \texttt{C08\_open\_half} & $\gamma\ge\frac12$ and $n\ge5$ & Failure open in full dimension, (D); there also no pure and no mixed MPE\\\addlinespace[2pt]
+\texttt{gameS\_open\_all}, SR06YN; \newline \texttt{C08\_open\_six} & $n\ge6$ & Failure open in full dimension, (D); there also no pure and no mixed MPE\\
+\midrule
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.98\textwidth}@{}}{\emph{Theorem~\ref{thm:C17} (C17): $0<\gamma<1$; $\phi$ low, the attacker names one of the rulers with the highest score}}\\*[2pt]
+\texttt{gameA\_exists\_spe\_iff}, SR06ZS; \newline \texttt{C17\_boundary} & No further hypothesis & Equilibrium on every connected map with $n$ rulers and for all positive resources if and only if $n\le4$\\\addlinespace[2pt]
+\texttt{two\_choices}, SR06ZS; \newline \texttt{C17\_two\_rules} & The poorest attacked ruler; the smallest stake & The same\\\addlinespace[2pt]
+\texttt{gameA\_open}, SR06ZS; \newline \texttt{C17\_open} & $n\ge5$, and $\gamma\ge\frac12$ or $n\ge6$ & Failure open in the simplex, (C)\\
+\end{longtable}}
+
+\begin{center}\begin{minipage}{\textwidth}
+\centering\footnotesize
+\captionsetup{hypcap=false}\captionof{table}{Definitions and auxiliary statements in the formal development. The module is given in brackets.}\label{tab:defs}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}L{7.0cm} Y@{}}
+\toprule
+In this paper & In the formal development\\
+\midrule
+States with positive resources of all active rulers & \texttt{Config}, \texttt{Good} (SR01Defs)\\
+Neighbours; feasible attacks; probability \eqref{eq:csf} & \texttt{Nbr}, \texttt{Attack.Valid}, \texttt{win} (SR01Defs)\\
+Games with labels and lotteries; Definition~\ref{def:rule} & \texttt{LModel}, \texttt{Lott} (SR06A); \texttt{Rule} (SR06F)\\
+Games with one certain heir and no labels; standing assumptions & \texttt{Model} (SR01Defs); \texttt{Nice} (SR01Line)\\
+Regular and poor-rewarding contest functions; $x^\gamma$ & \texttt{Reg} (SR06B); \texttt{PoorRewarding} (SR01Defs); \texttt{tullock} (SR01Claims)\\
+SPE (Definition~\ref{def:spe}), with labels and without & \texttt{SR06.IsSPE} (SR06A); \texttt{SR03.IsSPE} (SR03V)\\
+Pure and mixed MPE without labels & \texttt{IsMPE} (SR01Defs); \texttt{IsMixMPE} (SR03MA)\\
+Pure and mixed MPE with labels; no gain from the exchange of one plan & \texttt{IsMPEA}, \texttt{IsMixMPEA} (SP01Markov); \texttt{NoBetterPlan} (SP01OneL)\\
+Games in which the attacker can choose from given distributions on $T$ & \texttt{Offers} (SP01Offer)\\
+Definition~\ref{def:guarantee} for all games with a rule; failures (C) and (D) & \texttt{Guarantee}; \texttt{FailsSimplex}, \texttt{FailsOpen} (SP01Paper)\\
+Closed rules (Definition~\ref{def:closed}) & \texttt{Closed} (SR06B)\\
+Scores (Definition~\ref{def:scores}): up, down, unit-free, low & \texttt{Up}, \texttt{Down}, \texttt{Unit} (SR06RX); \texttt{Low} (SR06ZS)\\
+Rules in Theorem~\ref{thm:C09}(iii): highest score with a symmetric choice at ties; no dependence on the unit & \texttt{Score} (SR06RX); \texttt{HeirSp} (SR06CH)\\
+The same for positive resources and feasible attacks; up, down, unit-free, low for positive armies and stakes & \texttt{TopScore}; \texttt{UpP}, \texttt{DownP}, \texttt{UnitP}, \texttt{LowP} (SP01Rules)\\
+Distributions $\chi(i,T,\cdot)$ on $T$; choices $\chi(i,T)\in T$ & \texttt{Dist} (SR06ZJ); \texttt{Choice} (SR06YK)\\
+The sets $E(c,P)$ and Lemma~\ref{lem:rec} & \texttt{EqS}, \texttt{EqS\_sound} (SR06A); \texttt{spe\_eqS} (SR06ZI)\\
+Propositions~\ref{prop:switch} and~\ref{prop:nobest} for rules with a certain heir & \texttt{star\_sw} (SR06YI); \texttt{jump\_none} (SR06YJ)\\
+The same for lotteries; the step to $n$ rulers & \texttt{star\_swL} (SR06ZG); \texttt{jump\_noneL} (SR06ZH); \texttt{none\_of\_fiveL} (SR06ZI)\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+
+{\footnotesize\setstretch{1.0}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.255\textwidth}@{}}
+\caption{Selected additional theorems in the namespace \texttt{SP01}. Except for \texttt{oneM\_iff}, they are about the games of Section~\ref{sec:model} with any labels. Scores are compared at positive armies and stakes. The row for \texttt{R6\_boundary} gives an extra condition on the heir even outside feasible play.}\label{tab:added}\\
+\toprule
+Formal theorem (module) & Hypotheses & Conclusion\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:added}, continued}}\\
+\toprule
+Formal theorem (module) & Hypotheses & Conclusion\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{offers\_spe} (SP01Offer); \texttt{spe\_tags}, \texttt{spe\_onT} (SP01Twin) & Two games with the same map and $f$ whose labels offer the attacker the same distributions on $T$. Included: labels without an effect; entries for rulers outside $T$ & One has an SPE if and only if the other one has\\\addlinespace[2pt]
+\texttt{spe\_sure} (SP01Sure) & The rule gives the land for certain to $h(c,i,a)\in T$ & If the game with labels has an SPE, so has the game without labels. Any $n$\\\addlinespace[2pt]
+\texttt{spe\_sure\_iff} (SP01Back); \texttt{spe\_five} (SP01Rules) & In addition, every state with fewer active rulers has an SPE. For at most five active rulers this follows under the hypotheses of Theorem~\ref{thm:C07} & The converse. Nothing is claimed without this hypothesis\\\addlinespace[2pt]
+\texttt{oneM\_iff} (SP01OneM) & Certain heir, no labels & Mixed MPE is the same notion for all feasible mixed Markov deviations and for the exchange of one plan at one pair $(c,P)$\\\addlinespace[2pt]
+\texttt{no\_equilibrium} (SP01OneL) & Certain heir $h(c,i,a)$ & If the game without labels has no SPE, no mixed and no pure MPE, neither has the game with labels, also if only the exchange of one plan is allowed\\\addlinespace[2pt]
+\texttt{score\_open\_labels} (SP01Rules); \texttt{score\_open\_offers} (SP01Paper) & Theorem~\ref{thm:C09}(iii): $n\ge5$, $\phi$ up or down; certain heir $h(c,i,a)$ with the highest score; $\tau$ at ties of two; no dependence on the unit & Failure open in full dimension, (D), uniformly over heirs in \texttt{score\_open\_labels}. The offers version fixes $h$ first; no pure and no mixed MPE\\\addlinespace[2pt]
+\texttt{R6\_boundary} (SP01Paper) & Theorem~\ref{thm:C09}(iii), any $n$. For all inputs, $T\ne\varnothing$ implies $h(c,i,a)\in T$ & Guarantee for $n$ rulers if and only if $n\le4$\\\addlinespace[2pt]
+\texttt{R2\_R6\_boundary}, \texttt{R2\_R6\_open}, \texttt{R2\_R5} (SP01Paper) & $\phi$ up or down and unit-free, ties by the smallest name & Theorem~\ref{thm:C09}(i); the failure as in (iii)\\\addlinespace[2pt]
+\texttt{R10\_boundary}, \texttt{R10\_open} (SP01Paper) & $\phi$ up or down, ties by a lottery & Theorem~\ref{thm:C09}(ii)\\\addlinespace[2pt]
+\texttt{R9\_boundary}, \texttt{R9\_open} (SP01Paper) & R9 & Theorem~\ref{thm:C10}\\\addlinespace[2pt]
+\texttt{R1\_boundary}, \texttt{R1\_open} (SP01Paper) & R1 & Theorem~\ref{thm:C08}\\\addlinespace[2pt]
+\texttt{R11\_boundary}, \texttt{R11\_open} (SP01Paper) & R11, $\phi$ low & Theorem~\ref{thm:C17}\\\addlinespace[2pt]
+\texttt{R7\_exists}, \texttt{R8\_exists} (SP01Paper) & R7, R8; $f$ regular, positive resources & An SPE in pure strategies exists, any $n$, any map\\
+\end{longtable}}
+
+
+%======================================================================
+\section{How the detailed proofs relate to the main text}\label{app:bridge}
+
+Appendices~\ref{app:model}--\ref{app:table} contain detailed proofs of the six main theorems, written by hand and starting from the definitions. They can be read on their own. Their notation differs from that of the main text in some places, their order is logical and not that of Section~\ref{sec:results}, and their statements are numbered by appendix. Table~\ref{tab:notation} translates the notation, and Table~\ref{tab:steps} says where the steps of Section~\ref{sec:fail} are proved.
+
+\ifdefined\XeTeXversion\newpage\fi ``Deterministic'' has a narrower meaning in the appendix than in the main text (last row of Table~\ref{tab:notation}). The formal theorems on R1 to R6 in Table~\ref{tab:formal} are about games without labels (\texttt{Model} in Table~\ref{tab:defs}), the one on R8 about a game with a single label. That labels without an effect make no difference for the statements of this paper is proved formally as well (Table~\ref{tab:added}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Notation in the main text and in Appendices~\ref{app:model}--\ref{app:table}.}\label{tab:notation}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}L{5.6cm} L{4.5cm} Y@{}}
+\toprule
+Main text & Appendix & Remark\\
+\midrule
+$p(x,y)$ & $w(x,y)$ & probability that $x$ beats $y$\\
+$\lot(h\mid c,i,a,t)$, label $t$ & $\vartheta(c,i,x,\tau;h)$, label $\tau$ & in the appendix $\lambda(B,a)$ is an auxiliary function that has nothing to do with lotteries, and $\pi$ is the value of a duel\\
+$\Lab(c,i,a)$, set of admissible labels & ``allowed labels'' & in the appendix $\Lambda(t,y)$ is the loss of a plan\\
+$E(c,P)$, $V_i(\ell)$, optimal vectors & $\Eq(c,P)$, $\Val$, $\Opt_i(c,P)$ & \\
+total victory & complete victory & \\
+$\refuge$, $b$ & $\Phi(\rho_0)$ with $\rho_0=1/\sqrt2$, $b_0$ & $\kappa$ and $\Phi$ are the same\\
+$\eps_k,\eps_m$; $J$; $t$ & $\eps_1,\eps_2$; $J$; $t$ & the four-ruler star\\
+$J'$, and $J^{*}$ for equal leaves & $J^{*}(\eps_1,\eps_2)$ & threshold for given leaves\\
+$\underline v$; $\bar v,\bar v'$; $\bar m,\bar m'$ & $A_-$; $A_+$; $C_0$ & in the appendix they are functions of $(\eps_1,\eps_2)$\\
+$\chi,\chi_k,\chi_m$ & $p_i,p_k,p_m$ & hypothesis \ref{app:H}\\
+$z$, $z^{*}$, $\theta^{*}$, $\theta_0$ & $x$, $x_0$, $\sigma$, $\sigma_1$ & the stake of $o$ against $u$\\
+$\underline F$, $\bar F$ & $H_-$, $H$ & \\
+$\phi$ up, down, low & $\varphi$ rising, falling, \eqref{app:low} & \\
+in Section~\ref{sec:scores}: third neighbour $k$ & $i$ & leaves $o$ and $m$ hold $Q$ and $R$\\
+\addlinespace[2pt]
+deterministic rule: the probabilities are $0$ and $1$ for every admissible label; R7 and R11 are included & deterministic rule: in addition, all labels are allowed and have no effect; R7 and R11 are ``choices of the attacker'' & the meanings agree if the attacker has no say. The conclusion drawn from Proposition~\ref{app:jumps} for deterministic rules has the appendix meaning; R7 is closed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Where the steps of Section~\ref{sec:fail} are proved.}\label{tab:steps}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}Y L{4.6cm} L{4.2cm}@{}}
+\toprule
+Step & Detailed proof & Formal counterpart\\
+\midrule
+Plans of $s$ that are not close to two halves lose more by a fixed margin & Lemma~\ref{app:classes} & in the proof of \texttt{star\_sw}, \texttt{star\_swL}\\
+The threshold: $i$ is left alone for $J\le J'$ and attacked for $J>J'$ & Lemma~\ref{app:switch} & in the proof of \texttt{star\_sw}, \texttt{star\_swL}\\
+Whoever is asked first in the star attacks at once & Lemma~\ref{app:war} & in the proof of \texttt{star\_sw}, \texttt{star\_swL}\\
+Proposition~\ref{prop:switch} & Proposition~\ref{app:jump} & \texttt{star\_sw}, \texttt{star\_swL}\\
+Proposition~\ref{prop:nobest} & Lemma~\ref{app:nobest}, Prop.~\ref{app:fivejump} & \texttt{jump\_none}, \texttt{jump\_noneL}\\
+From five rulers to $n$ (Section~\ref{sec:ngeq5}) & Proposition~\ref{app:master} & \texttt{none\_of\_fiveL} and the theorems of Table~\ref{tab:formal}\\
+Scores (Section~\ref{sec:scores}) & Lemma~\ref{app:below}, Theorem~\ref{app:C09} & Table~\ref{tab:formal}, row C09\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Differences in scope.}
+The theorems of Section~\ref{sec:results} are worded such that they stay within the formal statements. The appendix differs from them in four points.
+\begin{enumerate}[label=(\roman*)]
+\item In Theorem~\ref{app:C09} the score has to satisfy only the strict inequality in Definition~\ref{def:scores}(a), not the weak monotonicity in each variable.
+\item For rules that do not depend on the unit of measurement, the appendix also gives failures that are open in full dimension under the rules of Theorems~\ref{thm:C10} and~\ref{thm:C17} and of Theorem~\ref{thm:C09}(ii) (see Remark~\ref{rem:cone}).
+\item For five rulers and $\gamma<\frac12$ it gives, for the rules R1, R9 and R11, a set that is relatively open among the resource vectors with $r_k=r_m$. This is weaker than a failure that is open in the simplex.
+\item The statements about Markov perfect equilibria in Theorems~\ref{thm:C09} and~\ref{thm:C08} are proved in the formal development only.
+\end{enumerate}
+The additional statements in (i)--(iii) rest on the proofs by hand alone.
+
+% ---- numbering inside the detailed proofs: one counter per appendix
+\makeatletter
+\let\c@lemma\c@theorem \let\c@proposition\c@theorem \let\c@corollary\c@theorem
+\let\c@definition\c@theorem \let\c@remark\c@theorem
+\@addtoreset{theorem}{section}\@addtoreset{equation}{section}
+\makeatother
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\thelemma}{\thetheorem}\renewcommand{\theproposition}{\thetheorem}
+\renewcommand{\thecorollary}{\thetheorem}\renewcommand{\thedefinition}{\thetheorem}
+\renewcommand{\theremark}{\thetheorem}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\makeatletter
+\def\theHtheorem{app.\thetheorem}\def\theHlemma{app.\thetheorem}\def\theHproposition{app.\thetheorem}
+\def\theHcorollary{app.\thetheorem}\def\theHdefinition{app.\thetheorem}\def\theHremark{app.\thetheorem}
+\def\theHequation{app.\theequation}
+\makeatother
+\renewcommand{\lot}{\vartheta}
+\ifdefined\XeTeXversion\AddToHook{env/lemma/before}{\ifnum\value{section}=8\relax\ifnum\value{theorem}=0\relax\hypertarget{lemma.app.H.1}{}\fi\fi}\fi % Restore the destination before the list in Lemma H.1.
+\clearpage
+\setstretch{1.07}
+\input{../appendix/proofs.tex}
+
+\clearpage
+{\small\setstretch{1.05}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

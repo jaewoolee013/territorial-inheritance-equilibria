@@ -1,0 +1,747 @@
+@SR06.exists_spe_le_four : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V}
+  {c₀ : SR01.Config V},
+  SR06.Rule L →
+    SR06.Reg L.f →
+      SR01.PoorRewarding L.f → L.G.Connected → SR01.Good c₀ → c₀.active.card ≤ 4 → ∃ σ, SR06.IsSPE L (c₀, ∅) σ
+'SR06.exists_spe_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C07_lottery : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c₀ : SR01.Config V},
+  SR06.Rule L →
+    SR06.Reg L.f →
+      SR01.PoorRewarding L.f → L.G.Connected → SR01.Good c₀ → c₀.active.card ≤ 4 → ∃ σ, SR06.IsSPE L (c₀, ∅) σ
+'SP01.C07_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.exists_spe_le_four' : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {c₀ : SR01.Config V}
+  {M : SR01.Model V},
+  SR01.Nice M → ContinuousOn M.f (Set.Ici 0) → SR01.Good c₀ → c₀.active.card ≤ 4 → ∃ σ, SR03.IsSPE M (c₀, ∅) σ
+'SR06.exists_spe_le_four'' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C07_deterministic : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {M : SR01.Model V}
+  {c₀ : SR01.Config V},
+  SR01.Nice M → ContinuousOn M.f (Set.Ici 0) → SR01.Good c₀ → c₀.active.card ≤ 4 → ∃ σ, SR03.IsSPE M (c₀, ∅) σ
+'SP01.C07_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameS_exists_spe_iff : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      ∀ {χ : Fin n → Finset (Fin n) → Fin n},
+        SR06.Choice χ →
+          ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected →
+                (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+            n ≤ 4)
+'SR06.gameS_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C08_boundary : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      ∀ {χ : Fin n → Finset (Fin n) → Fin n},
+        SR06.Choice χ →
+          ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected →
+                (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+            n ≤ 4)
+'SP01.C08_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameS_open : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      1 / 2 ≤ γ →
+        5 ≤ n →
+          ∀ {χ : Fin n → Finset (Fin n) → Fin n},
+            SR06.Choice χ →
+              ∃ G,
+                G.Connected ∧
+                  ∃ O,
+                    IsOpen O ∧
+                      O.Nonempty ∧
+                        ∀ r ∈ O,
+                          (∀ (v : Fin n), 0 < r v) ∧
+                            (¬∃ σ, SR03.IsSPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ∧
+                              (¬∃ σ, SR03.Mix.IsMixMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) σ) ∧
+                                ¬∃ s, SR01.IsMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) s
+'SR06.gameS_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C08_open_half : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      1 / 2 ≤ γ →
+        5 ≤ n →
+          ∀ {χ : Fin n → Finset (Fin n) → Fin n},
+            SR06.Choice χ →
+              ∃ G,
+                G.Connected ∧
+                  ∃ O,
+                    IsOpen O ∧
+                      O.Nonempty ∧
+                        ∀ r ∈ O,
+                          (∀ (v : Fin n), 0 < r v) ∧
+                            (¬∃ σ, SR03.IsSPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ∧
+                              (¬∃ σ, SR03.Mix.IsMixMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) σ) ∧
+                                ¬∃ s, SR01.IsMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) s
+'SP01.C08_open_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameS_open_all : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      6 ≤ n →
+        ∀ {χ : Fin n → Finset (Fin n) → Fin n},
+          SR06.Choice χ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    O.Nonempty ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) ∧
+                          (¬∃ σ, SR03.IsSPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ∧
+                            (¬∃ σ, SR03.Mix.IsMixMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) σ) ∧
+                              ¬∃ s, SR01.IsMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) s
+'SR06.gameS_open_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C08_open_six : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      6 ≤ n →
+        ∀ {χ : Fin n → Finset (Fin n) → Fin n},
+          SR06.Choice χ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    O.Nonempty ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) ∧
+                          (¬∃ σ, SR03.IsSPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ∧
+                            (¬∃ σ, SR03.Mix.IsMixMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) σ) ∧
+                              ¬∃ s, SR01.IsMPE (SR06.gameS χ G (SR01.tullock γ)) (SR01.start r) s
+'SP01.C08_open_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameL_exists_spe_iff : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+          G.Connected →
+            (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameL G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+        n ≤ 4)
+'SR06.gameL_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_largest_stake : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+          G.Connected →
+            (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameL G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+        n ≤ 4)
+'SP01.C09_largest_stake' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameB_exists_spe_iff : ∀ {γ : ℝ} {φ : ℝ → ℝ → ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      SR06.Up φ ∨ SR06.Down φ →
+        SR06.Unit φ →
+          ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected →
+                (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameB φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+            n ≤ 4)
+'SR06.gameB_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_score : ∀ {γ : ℝ} {φ : ℝ → ℝ → ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      SR06.Up φ ∨ SR06.Down φ →
+        SR06.Unit φ →
+          ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected →
+                (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameB φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+            n ≤ 4)
+'SP01.C09_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.score_open : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ} {τ : Fin n → Fin n → Fin n},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        SR06.Up φ ∨ SR06.Down φ →
+          (∀ (x y : Fin n), x ≠ y → τ x y = x ∨ τ x y = y) →
+            (∀ (x y : Fin n), τ x y = τ y x) →
+              ∃ G,
+                G.Connected ∧
+                  ∃ O,
+                    IsOpen O ∧
+                      O.Nonempty ∧
+                        ∀ r ∈ O,
+                          (∀ (v : Fin n), 0 < r v) ∧
+                            ∀ (M : SR01.Model (Fin n)),
+                              SR01.Nice M →
+                                SR06.HeirSp M →
+                                  M.G = G →
+                                    M.f = SR01.tullock γ →
+                                      SR06.Score φ τ M →
+                                        (¬∃ σ, SR03.IsSPE M (SR01.start r, ∅) σ) ∧
+                                          (¬∃ σ, SR03.Mix.IsMixMPE M (SR01.start r) σ) ∧
+                                            ¬∃ s, SR01.IsMPE M (SR01.start r) s
+'SR06.score_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_score_open : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ} {τ : Fin n → Fin n → Fin n},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        SR06.Up φ ∨ SR06.Down φ →
+          (∀ (x y : Fin n), x ≠ y → τ x y = x ∨ τ x y = y) →
+            (∀ (x y : Fin n), τ x y = τ y x) →
+              ∃ G,
+                G.Connected ∧
+                  ∃ O,
+                    IsOpen O ∧
+                      O.Nonempty ∧
+                        ∀ r ∈ O,
+                          (∀ (v : Fin n), 0 < r v) ∧
+                            ∀ (M : SR01.Model (Fin n)),
+                              SR01.Nice M →
+                                SR06.HeirSp M →
+                                  M.G = G →
+                                    M.f = SR01.tullock γ →
+                                      SR06.Score φ τ M →
+                                        (¬∃ σ, SR03.IsSPE M (SR01.start r, ∅) σ) ∧
+                                          (¬∃ σ, SR03.Mix.IsMixMPE M (SR01.start r) σ) ∧
+                                            ¬∃ s, SR01.IsMPE M (SR01.start r) s
+'SP01.C09_score_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.four_rules : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => r, fun r x => -r, fun x x_1 => x_1, fun x x_1 => -x_1},
+        (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameB φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4
+'SR06.four_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_four_rules : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => r, fun r x => -r, fun x x_1 => x_1, fun x x_1 => -x_1},
+        (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (SR06.gameB φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4
+'SP01.C09_four_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameC_exists_spe_iff : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      SR06.Dist χ →
+        SR06.Up φ ∨ SR06.Down φ →
+          ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected →
+                (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.gameC φ χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+            n ≤ 4)
+'SR06.gameC_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_draw : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      SR06.Dist χ →
+        SR06.Up φ ∨ SR06.Down φ →
+          ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected →
+                (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.gameC φ χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+            n ≤ 4)
+'SP01.C09_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameC_open : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        SR06.Dist χ →
+          SR06.Up φ ∨ SR06.Down φ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) →
+                          ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.gameC φ χ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SR06.gameC_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_draw_open : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        SR06.Dist χ →
+          SR06.Up φ ∨ SR06.Down φ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) →
+                          ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.gameC φ χ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SP01.C09_draw_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.four_draws : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => r, fun r x => -r, fun x x_1 => x_1, fun x x_1 => -x_1},
+        (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) →
+                ∃ σ, SR06.IsSPE (SR06.gameC φ SR06.unif G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4
+'SR06.four_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C09_four_draws : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => r, fun r x => -r, fun x x_1 => x_1, fun x x_1 => -x_1},
+        (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) →
+                ∃ σ, SR06.IsSPE (SR06.gameC φ SR06.unif G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4
+'SP01.C09_four_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.lotS_exists_spe_iff : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      SR06.Dist χ →
+        ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.lotS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4)
+'SR06.lotS_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C10_boundary : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      SR06.Dist χ →
+        ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.lotS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4)
+'SP01.C10_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.unif_exists_spe_iff : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+          G.Connected →
+            (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.lotS SR06.unif G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+        n ≤ 4)
+'SR06.unif_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C10_uniform : ∀ {γ : ℝ} {n : ℕ},
+  0 < γ →
+    γ < 1 →
+      ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+          G.Connected →
+            (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.lotS SR06.unif G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+        n ≤ 4)
+'SP01.C10_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.lotS_open : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      1 / 2 ≤ γ →
+        5 ≤ n →
+          SR06.Dist χ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) →
+                          ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.lotS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SR06.lotS_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C10_open_half : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      1 / 2 ≤ γ →
+        5 ≤ n →
+          SR06.Dist χ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) →
+                          ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.lotS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SP01.C10_open_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.lotS_open_all : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      6 ≤ n →
+        SR06.Dist χ →
+          ∃ G,
+            G.Connected ∧
+              ∃ O,
+                IsOpen O ∧
+                  (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                    ∀ r ∈ O,
+                      (∀ (v : Fin n), 0 < r v) →
+                        ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.lotS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SR06.lotS_open_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C10_open_six : ∀ {γ : ℝ} {n : ℕ} {χ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      6 ≤ n →
+        SR06.Dist χ →
+          ∃ G,
+            G.Connected ∧
+              ∃ O,
+                IsOpen O ∧
+                  (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                    ∀ r ∈ O,
+                      (∀ (v : Fin n), 0 < r v) →
+                        ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.lotS χ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SP01.C10_open_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.exists_spe : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c₀ : SR01.Config V},
+  SR06.Lott L → SR06.Reg L.f → SR06.Closed L → SR01.Good c₀ → ∃ σ, SR06.IsSPE L (c₀, ∅) σ
+'SR06.exists_spe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C11_closed : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c₀ : SR01.Config V},
+  SR06.Lott L → SR06.Reg L.f → SR06.Closed L → SR01.Good c₀ → ∃ σ, SR06.IsSPE L (c₀, ∅) σ
+'SP01.C11_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.prop_exists : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) {f : ℝ → ℝ},
+  SR06.Reg f → ∀ {r : Fin n → ℝ}, (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.propL G f) (SR01.start r, ∅) σ
+'SR06.prop_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C11_proportional : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) {f : ℝ → ℝ},
+  SR06.Reg f → ∀ {r : Fin n → ℝ}, (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.propL G f) (SR01.start r, ∅) σ
+'SP01.C11_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.max_exists : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) {f : ℝ → ℝ},
+  SR06.Reg f → ∀ {r : Fin n → ℝ}, (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.maxL G f) (SR01.start r, ∅) σ
+'SR06.max_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C11_largest_named : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) {f : ℝ → ℝ},
+  SR06.Reg f → ∀ {r : Fin n → ℝ}, (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.maxL G f) (SR01.start r, ∅) σ
+'SP01.C11_largest_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.certain_jumps : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c : SR01.Config V}
+  {i j k t : V},
+  SR06.Lott L →
+    SR01.Good c →
+      i ∈ c.active →
+        SR01.Nbr L.G c i j →
+          SR01.Nbr L.G c i k →
+            j ≠ k →
+              (∀ (a : SR01.Attack V), SR01.Attack.Valid L.G c i a → L.tag c i a t) →
+                (∀ (a : SR01.Attack V),
+                    SR01.Attack.Valid L.G c i a → ∀ h ∈ a.targets, L.lot c i (a, t) h = 0 ∨ L.lot c i (a, t) h = 1) →
+                  ¬SR06.Closed L
+'SR06.certain_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C11_certain_jumps : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V}
+  {c : SR01.Config V} {i j k t : V},
+  SR06.Lott L →
+    SR01.Good c →
+      i ∈ c.active →
+        SR01.Nbr L.G c i j →
+          SR01.Nbr L.G c i k →
+            j ≠ k →
+              (∀ (a : SR01.Attack V), SR01.Attack.Valid L.G c i a → L.tag c i a t) →
+                (∀ (a : SR01.Attack V),
+                    SR01.Attack.Valid L.G c i a → ∀ h ∈ a.targets, L.lot c i (a, t) h = 0 ∨ L.lot c i (a, t) h = 1) →
+                  ¬SR06.Closed L
+'SP01.C11_certain_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameA_exists_spe_iff : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      SR06.Low φ →
+        ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.gameA φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4)
+'SR06.gameA_exists_spe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C17_boundary : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      SR06.Low φ →
+        ((∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.gameA φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4)
+'SP01.C17_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.gameA_open : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        1 / 2 ≤ γ ∨ 6 ≤ n →
+          SR06.Low φ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) →
+                          ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.gameA φ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SR06.gameA_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C17_open : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        1 / 2 ≤ γ ∨ 6 ≤ n →
+          SR06.Low φ →
+            ∃ G,
+              G.Connected ∧
+                ∃ O,
+                  IsOpen O ∧
+                    (∃ r ∈ O, (∀ (v : Fin n), 0 < r v) ∧ ∑ v, r v = 1) ∧
+                      ∀ r ∈ O,
+                        (∀ (v : Fin n), 0 < r v) →
+                          ∑ v, r v = 1 → ¬∃ σ, SR06.IsSPE (SR06.gameA φ G (SR01.tullock γ)) (SR01.start r, ∅) σ
+'SP01.C17_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SR06.two_choices : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => -r, fun x x_1 => -x_1},
+        (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.gameA φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4
+'SR06.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C17_two_rules : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => -r, fun x x_1 => -x_1},
+        (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+            G.Connected →
+              (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (SR06.gameA φ G (SR01.tullock γ)) (SR01.start r, ∅) σ) ↔
+          n ≤ 4
+'SP01.C17_two_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.spe_twin : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L L' : SR06.LModel V} {c : SR01.Config V}
+  {P : Finset V},
+  SP01.Into L L' →
+    SP01.Into L' L →
+      SR06.Lott L →
+        SR06.Lott L' →
+          (∀ (x : ℝ), 0 < x → 0 < L.f x) → SR01.Good c → ((∃ σ, SR06.IsSPE L (c, P) σ) ↔ ∃ σ, SR06.IsSPE L' (c, P) σ)
+'SP01.spe_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.spe_tags : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L L' : SR06.LModel V} {c : SR01.Config V}
+  {P : Finset V},
+  SP01.SameButTags L L' →
+    SR06.Lott L →
+      SR06.Lott L' →
+        (∀ (x : ℝ), 0 < x → 0 < L.f x) → SR01.Good c → ((∃ σ, SR06.IsSPE L (c, P) σ) ↔ ∃ σ, SR06.IsSPE L' (c, P) σ)
+'SP01.spe_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.spe_onT : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c : SR01.Config V}
+  {P : Finset V},
+  SP01.OnTargets L →
+    SR06.Lott L →
+      (∀ (x : ℝ), 0 < x → 0 < L.f x) →
+        SR01.Good c → ((∃ σ, SR06.IsSPE (SP01.onT L) (c, P) σ) ↔ ∃ σ, SR06.IsSPE L (c, P) σ)
+'SP01.spe_onT' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.offers_spe : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L L' : SR06.LModel V} {c : SR01.Config V}
+  {P : Finset V} {Q : SR01.Config V → V → SR01.Attack V → Set (V → ℝ)},
+  SP01.Offers Q L →
+    SP01.Offers Q L' →
+      L'.G = L.G →
+        L'.f = L.f →
+          (∀ (x : ℝ), 0 < x → 0 < L.f x) → SR01.Good c → ((∃ σ, SR06.IsSPE L (c, P) σ) ↔ ∃ σ, SR06.IsSPE L' (c, P) σ)
+'SP01.offers_spe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.spe_sure : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c : SR01.Config V} {P : Finset V},
+  SP01.Sure L M →
+    SR01.HeirOK M →
+      SR06.Lott L →
+        (∀ (x : ℝ), 0 < x → 0 < M.f x) → SR01.Good c → (∃ σ, SR06.IsSPE L (c, P) σ) → ∃ σ, SR03.IsSPE M (c, P) σ
+'SP01.spe_sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.spe_sure_iff : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c : SR01.Config V} {P : Finset V},
+  SP01.Sure L M →
+    SR01.HeirOK M →
+      SR06.Lott L →
+        (∀ (x : ℝ), 0 < x → 0 < M.f x) →
+          SR01.Good c →
+            (∀ (c' : SR01.Config V), SR01.Good c' → c'.active.card < c.active.card → (SR06.EqS L c' ∅).Nonempty) →
+              ((∃ σ, SR06.IsSPE L (c, P) σ) ↔ ∃ σ, SR03.IsSPE M (c, P) σ)
+'SP01.spe_sure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.spe_five : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c : SR01.Config V} {P : Finset V},
+  SP01.Sure L M →
+    SR06.Rule L →
+      SR01.HeirOK M →
+        SR06.Reg L.f →
+          SR01.PoorRewarding L.f →
+            L.G.Connected →
+              SR01.Good c → c.active.card ≤ 5 → ((∃ σ, SR06.IsSPE L (c, P) σ) ↔ ∃ σ, SR03.IsSPE M (c, P) σ)
+'SP01.spe_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.mix_sure : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c₀ : SR01.Config V},
+  SP01.Sure L M →
+    SR01.HeirOK M →
+      SR01.Good c₀ → ∀ {σ : SP01.MProfA V}, SP01.IsMixMPEA L c₀ σ → SR03.Mix.IsMixMPE M c₀ fun c P i => (σ c P i).down
+'SP01.mix_sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.mpe_sure : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c₀ : SR01.Config V},
+  SP01.Sure L M →
+    SR01.HeirOK M →
+      SR01.Good c₀ → ∀ {s : SP01.ProfA V}, SP01.IsMPEA L c₀ s → SR01.IsMPE M c₀ fun c P i => List.map Prod.fst (s c P i)
+'SP01.mpe_sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.oneM_iff : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {M : SR01.Model V} {c₀ : SR01.Config V},
+  SR01.HeirOK M →
+    (∀ (x : ℝ), 0 < x → 0 < M.f x) →
+      SR01.Good c₀ → ∀ {σ : SR03.Mix.MProfile V}, SR03.Mix.OneM M c₀ σ ↔ SR03.Mix.IsMixMPE M c₀ σ
+'SP01.oneM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.one_sure : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c₀ : SR01.Config V},
+  SP01.Sure L M →
+    SR01.HeirOK M →
+      SR01.Good c₀ → ∀ {σ : SP01.MProfA V}, SP01.NoBetterPlan L c₀ σ → SR03.Mix.OneM M c₀ fun c P i => (σ c P i).down
+'SP01.one_sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.one_pure : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c₀ : SR01.Config V}
+  {s : SP01.ProfA V},
+  SP01.NoBetterPlan L c₀ (SP01.pur s) ↔
+    SP01.FeasA L c₀ s ∧
+      ∀ (c : SR01.Config V),
+        SP01.ReachA L c₀ c →
+          ∀ P ⊆ c.active,
+            ∀ i ∈ c.active,
+              i ∉ P →
+                ∀ (l : List (SR06.Act V)),
+                  SR06.VP L i c l →
+                    SP01.pickA L (SP01.pur s) (fun c' => c'.res i) c P i l ≤
+                      SP01.pickA L (SP01.pur s) (fun c' => c'.res i) c P i (s c P i)
+'SP01.one_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.no_equilibrium : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {M : SR01.Model V}
+  {c₀ : SR01.Config V},
+  SP01.Sure L M →
+    SR01.HeirOK M →
+      SR06.Lott L →
+        (∀ (x : ℝ), 0 < x → 0 < M.f x) →
+          SR01.Good c₀ →
+            ((¬∃ σ, SR03.IsSPE M (c₀, ∅) σ) ∧ (¬∃ σ, SR03.Mix.IsMixMPE M c₀ σ) ∧ ¬∃ s, SR01.IsMPE M c₀ s) →
+              SP01.NoEquilibrium L c₀
+'SP01.no_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.C07_paper : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {L : SR06.LModel V} {c₀ : SR01.Config V},
+  SR06.Rule L →
+    SP01.OnTargets L →
+      SR06.Reg L.f →
+        SR01.PoorRewarding L.f →
+          L.G.Connected → SR01.Good c₀ → c₀.active.card ≤ 4 → ∃ σ, SR06.IsSPE (SP01.onT L) (c₀, ∅) σ
+'SP01.C07_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.le_four : ∀ {n : ℕ} {γ : ℝ} {L : SR06.LModel (Fin n)} {r : Fin n → ℝ},
+  0 < γ →
+    γ < 1 →
+      n ≤ 4 →
+        SR06.Rule L →
+          L.f = SR01.tullock γ → L.G.Connected → (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE L (SR01.start r, ∅) σ
+'SP01.le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R1_boundary : ∀ {n : ℕ} {γ : ℝ} {χ : Fin n → Finset (Fin n) → Fin n},
+  0 < γ → γ < 1 → SR06.Choice χ → (SP01.Guarantee n (SP01.sureQ fun x i a => χ i a.targets) (SR01.tullock γ) ↔ n ≤ 4)
+'SP01.R1_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R1_open : ∀ {n : ℕ} {γ : ℝ} {χ : Fin n → Finset (Fin n) → Fin n},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n ∧ 1 / 2 ≤ γ ∨ 6 ≤ n →
+        SR06.Choice χ → SP01.FailsOpen n (SP01.sureQ fun x i a => χ i a.targets) (SR01.tullock γ)
+'SP01.R1_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R2_R6_boundary : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      SP01.UpP φ ∨ SP01.DownP φ → SP01.UnitP φ → (SP01.Guarantee n (SP01.sureQ (SP01.topH φ)) (SR01.tullock γ) ↔ n ≤ 4)
+'SP01.R2_R6_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R2_R6_open : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n → SP01.UpP φ ∨ SP01.DownP φ → SP01.UnitP φ → SP01.FailsOpen n (SP01.sureQ (SP01.topH φ)) (SR01.tullock γ)
+'SP01.R2_R6_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R2_R5 : ∀ {γ : ℝ} (n : ℕ),
+  0 < γ →
+    γ < 1 →
+      ∀ φ ∈ {fun r x => r, fun r x => -r, fun x x_1 => x_1, fun x x_1 => -x_1},
+        (SP01.Guarantee n (SP01.sureQ (SP01.topH φ)) (SR01.tullock γ) ↔ n ≤ 4) ∧
+          (5 ≤ n → SP01.FailsOpen n (SP01.sureQ (SP01.topH φ)) (SR01.tullock γ))
+'SP01.R2_R5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R6_boundary : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      SP01.UpP φ ∨ SP01.DownP φ →
+        ∀ {τ : Fin n → Fin n → Fin n},
+          (∀ (x y : Fin n), x ≠ y → τ x y = x ∨ τ x y = y) →
+            (∀ (x y : Fin n), τ x y = τ y x) →
+              ∀ {h : SR01.Config (Fin n) → Fin n → SR01.Attack (Fin n) → Fin n},
+                (∀ (G : SimpleGraph (Fin n)), G.Connected → SP01.TopScore φ τ G h) →
+                  (∀ (c : SR01.Config (Fin n)) (i : Fin n) (a : SR01.Attack (Fin n)),
+                      a.targets.Nonempty → h c i a ∈ a.targets) →
+                    (∀ (G : SimpleGraph (Fin n)) (c : SR01.Config (Fin n)) (i : Fin n) (a a' : SR01.Attack (Fin n)),
+                        SR01.Good c → SR01.Attack.Valid G c i a → SP01.Same a a' → h c i a' = h c i a) →
+                      (SP01.Guarantee n (SP01.sureQ h) (SR01.tullock γ) ↔ n ≤ 4)
+'SP01.R6_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.score_open_labels : ∀ {γ : ℝ} {n : ℕ} {φ : ℝ → ℝ → ℝ} {τ : Fin n → Fin n → Fin n},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        SP01.UpP φ ∨ SP01.DownP φ →
+          (∀ (x y : Fin n), x ≠ y → τ x y = x ∨ τ x y = y) →
+            (∀ (x y : Fin n), τ x y = τ y x) →
+              ∃ G,
+                G.Connected ∧
+                  ∃ O,
+                    IsOpen O ∧
+                      O.Nonempty ∧
+                        ∀ r ∈ O,
+                          (∀ (v : Fin n), 0 < r v) ∧
+                            ∀ (L : SR06.LModel (Fin n)) (h : SR01.Config (Fin n) → Fin n → SR01.Attack (Fin n) → Fin n),
+                              L.G = G →
+                                L.f = SR01.tullock γ →
+                                  SP01.Names h L → SP01.TopScore φ τ G h → SP01.NoEquilibrium L (SR01.start r)
+'SP01.score_open_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.score_open_offers : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ →
+    γ < 1 →
+      5 ≤ n →
+        SP01.UpP φ ∨ SP01.DownP φ →
+          ∀ {τ : Fin n → Fin n → Fin n},
+            (∀ (x y : Fin n), x ≠ y → τ x y = x ∨ τ x y = y) →
+              (∀ (x y : Fin n), τ x y = τ y x) →
+                ∀ {h : SR01.Config (Fin n) → Fin n → SR01.Attack (Fin n) → Fin n},
+                  (∀ (G : SimpleGraph (Fin n)), G.Connected → SP01.TopScore φ τ G h) →
+                    (∀ (G : SimpleGraph (Fin n)) (c : SR01.Config (Fin n)) (i : Fin n) (a : SR01.Attack (Fin n)),
+                        SR01.Good c → SR01.Attack.Valid G c i a → h c i a ∈ a.targets) →
+                      (∀ (G : SimpleGraph (Fin n)) (c : SR01.Config (Fin n)) (i : Fin n) (a a' : SR01.Attack (Fin n)),
+                          SR01.Good c → SR01.Attack.Valid G c i a → SP01.Same a a' → h c i a' = h c i a) →
+                        SP01.FailsOpen n (SP01.sureQ h) (SR01.tullock γ)
+'SP01.score_open_offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R10_boundary : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ} {ξ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ → γ < 1 → SR06.Dist ξ → SP01.UpP φ ∨ SP01.DownP φ → (SP01.Guarantee n (SP01.tieQ φ ξ) (SR01.tullock γ) ↔ n ≤ 4)
+'SP01.R10_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R10_open : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ} {ξ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ → γ < 1 → 5 ≤ n → SR06.Dist ξ → SP01.UpP φ ∨ SP01.DownP φ → SP01.FailsSimplex n (SP01.tieQ φ ξ) (SR01.tullock γ)
+'SP01.R10_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R9_boundary : ∀ {n : ℕ} {γ : ℝ} {ξ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ → γ < 1 → SR06.Dist ξ → (SP01.Guarantee n (SP01.lotQ ξ) (SR01.tullock γ) ↔ n ≤ 4)
+'SP01.R9_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R9_open : ∀ {n : ℕ} {γ : ℝ} {ξ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  0 < γ → γ < 1 → 5 ≤ n ∧ 1 / 2 ≤ γ ∨ 6 ≤ n → SR06.Dist ξ → SP01.FailsSimplex n (SP01.lotQ ξ) (SR01.tullock γ)
+'SP01.R9_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R7_exists : ∀ {n : ℕ} {L : SR06.LModel (Fin n)} {r : Fin n → ℝ},
+  SP01.Offers (SP01.pickQ fun x x_1 => x_1) L →
+    SR06.Reg L.f → (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE L (SR01.start r, ∅) σ
+'SP01.R7_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R8_exists : ∀ {n : ℕ} {L : SR06.LModel (Fin n)} {r : Fin n → ℝ},
+  SP01.Offers SP01.propQ L → SR06.Reg L.f → (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE L (SR01.start r, ∅) σ
+'SP01.R8_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R11_boundary : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ → γ < 1 → SP01.LowP φ → (SP01.Guarantee n (SP01.pickQ φ) (SR01.tullock γ) ↔ n ≤ 4)
+'SP01.R11_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.R11_open : ∀ {n : ℕ} {γ : ℝ} {φ : ℝ → ℝ → ℝ},
+  0 < γ → γ < 1 → 5 ≤ n → 1 / 2 ≤ γ ∨ 6 ≤ n → SP01.LowP φ → SP01.FailsSimplex n (SP01.pickQ φ) (SR01.tullock γ)
+'SP01.R11_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.guarantee_iff : ∀ {n : ℕ} {f : ℝ → ℝ} {Q : SR01.Config (Fin n) → Fin n → SR01.Attack (Fin n) → Set (Fin n → ℝ)}
+  (K : SimpleGraph (Fin n) → SR06.LModel (Fin n)),
+  (∀ (G : SimpleGraph (Fin n)), SP01.Offers Q (K G)) →
+    (∀ (G : SimpleGraph (Fin n)), (K G).G = G) →
+      (∀ (G : SimpleGraph (Fin n)), (K G).f = f) →
+        (∀ (x : ℝ), 0 < x → 0 < f x) →
+          (SP01.Guarantee n Q f ↔
+            ∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ),
+              G.Connected → (∀ (v : Fin n), 0 < r v) → ∃ σ, SR06.IsSPE (K G) (SR01.start r, ∅) σ)
+'SP01.guarantee_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.topH_score : ∀ {n : ℕ} {φ : ℝ → ℝ → ℝ} {G : SimpleGraph (Fin n)},
+  SP01.UnitP φ → SP01.TopScore φ min G (SP01.topH φ)
+'SP01.topH_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.extend_up : ∀ {φ : ℝ → ℝ → ℝ}, SP01.UpP φ → ∃ φ', SR06.Up φ' ∧ SP01.Alike φ φ'
+'SP01.extend_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.extend_down : ∀ {φ : ℝ → ℝ → ℝ}, SP01.DownP φ → ∃ φ', SR06.Down φ' ∧ SP01.Alike φ φ'
+'SP01.extend_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.extend_low : ∀ {φ : ℝ → ℝ → ℝ}, SP01.LowP φ → ∃ φ', SR06.Low φ' ∧ SP01.Alike φ φ'
+'SP01.extend_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R1 : ∀ {n : ℕ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ} {χ : Fin n → Finset (Fin n) → Fin n},
+  SR06.Choice χ →
+    SP01.Offers (SP01.sureQ fun x i a => χ i a.targets) (SP01.onT (SP01.certL (fun x i a => χ i a.targets) G f))
+'SP01.paper_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R2_R6 : ∀ {n : ℕ} {φ : ℝ → ℝ → ℝ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ},
+  SP01.Offers (SP01.sureQ (SP01.topH φ)) (SP01.onT (SP01.certL (SP01.topH φ) G f))
+'SP01.paper_R2_R6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R7 : ∀ {n : ℕ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ},
+  SP01.Offers (SP01.pickQ fun x x_1 => x_1) (SP01.onT (SR06.maxL G f))
+'SP01.paper_R7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R8 : ∀ {n : ℕ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ}, SP01.Offers SP01.propQ (SP01.onT (SR06.propL G f))
+'SP01.paper_R8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R9 : ∀ {n : ℕ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ} {ξ : Fin n → Finset (Fin n) → Fin n → ℝ},
+  SR06.Dist ξ → SP01.Offers (SP01.lotQ ξ) (SP01.onT (SR06.lotS ξ G f))
+'SP01.paper_R9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R10 : ∀ {n : ℕ} {φ : ℝ → ℝ → ℝ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ}
+  {ξ : Fin n → Finset (Fin n) → Fin n → ℝ}, SR06.Dist ξ → SP01.Offers (SP01.tieQ φ ξ) (SP01.onT (SR06.gameC φ ξ G f))
+'SP01.paper_R10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SP01.paper_R11 : ∀ {n : ℕ} {φ : ℝ → ℝ → ℝ} {G : SimpleGraph (Fin n)} {f : ℝ → ℝ},
+  SP01.Offers (SP01.pickQ φ) (SP01.onT (SR06.gameA φ G f))
+'SP01.paper_R11' depends on axioms: [propext, Classical.choice, Quot.sound]
+SP01.partial_score : ∃ φ, SR06.Up φ ∧ SP01.UpP φ ∧ SP01.UnitP φ ∧ ¬SR06.Unit φ
+'SP01.partial_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+SP01.markov_ok : ∀ (L : SR06.LModel (Fin 1)) (r : Fin 1 → ℝ),
+  ∃ s, SP01.IsMPEA L (SR01.start r) s ∧ SP01.NoBetterPlan L (SR01.start r) (SP01.pur s)
+'SP01.markov_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

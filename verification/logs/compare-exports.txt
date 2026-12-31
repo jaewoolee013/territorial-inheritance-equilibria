@@ -1,0 +1,3 @@
+lines 8783160 differing 1424 {'name record, text part': 2, 'name record, number part': 1422}
+(b'{"in":105819,"str":{"pre":105405,"str":"_simp_1_5"}}\n', b'{"in":105819,"str":{"pre":105405,"str":"_simp_1_4"}}\n')
+(b'{"in":106129,"str":{"pre":106128,"str":"_simp_1_2"}}\n', b'{"in":106129,"str":{"pre":106128,"str":"_simp_1_1"}}\n')

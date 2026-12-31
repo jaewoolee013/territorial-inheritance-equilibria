@@ -1,0 +1,138 @@
+start 2026-12-31T09:01:37Z
+witness: exit code 0
+control	SR06F	accepted	1 s
+control	SR06YK	accepted	1 s
+control	SR06YN	accepted	1 s
+control	SR06X	accepted	2 s
+control	SR06RX	accepted	1 s
+control	SR06ZQ	accepted	1 s
+control	SR06ZJ	accepted	1 s
+control	SR06ZK	accepted	2 s
+control	SR06C	accepted	1 s
+control	SR06D	accepted	1 s
+control	SR06ZL	accepted	2 s
+control	SR06B	accepted	3 s
+control	SR06ZS	accepted	2 s
+control	SR06A	accepted	2 s
+control	SR03V	accepted	1 s
+control	SR01Defs	accepted	1 s
+control	SP01Statements	accepted	2 s
+control	SP01Vectors	accepted	1 s
+control	SP01Twin	accepted	1 s
+control	SP01Sure	accepted	1 s
+control	SP01Back	accepted	1 s
+control	SP01Markov	accepted	2 s
+control	SP01OneL	accepted	1 s
+control	SP01Rules	accepted	2 s
+control	SP01Offer	accepted	2 s
+control	SP01Paper	accepted	1 s
+same	C07-4 typed	SR06F	the field of C07-4 with explicit types and its original content	accepted	1 s
+same	N-6 typed	SP01Back	the hypothesis of N-6 with an explicit type and its original content	accepted	1 s
+case	C07-1	SR06F	F	guarantee up to five rulers for every rule	rejected	SR06F	2 s	SR06F.lean:148:45: error: Application type mismatch: The argument h4 has type #c₀.active ≤ 5 but is expected to have type #c₀.active ≤ 4 in the application ne_four R hf hp hG c₀ h0 h4	W1
+case	C07-2	SR06F	F	guarantee up to five rulers, one heir	rejected	SR06F	2 s	SR06F.lean:155:47: error: Application type mismatch: The argument h4 has type #c₀.active ≤ 5 but is expected to have type #c₀.active ≤ 4 in the application exists_mpe_four N hcont h0 h4	W2
+case	C07-3	SR06F	H	connected map dropped	rejected	SR06F	2 s	SR06F.lean:148:36: error: Application type mismatch: The argument hG has type True but is expected to have type L.G.Connected in the application ne_four R hf hp hG	
+case	C07-4	SR06F	H	no label need be allowed on an attack	rejected	SR06F	2 s	SR06F.lean:75:44: error: Application type mismatch: The argument R.tag has type ∀ (c : Config V) (i : V) (a : Attack V), Attack.Valid L.G c i a → True but is expected to have type ∀ (c : Config V) (i : V) (a : Attack V), Attack.Valid L.G c i a → ∃ t, L.tag c i a t in the application Both.mk rfl rfl R.lott prop_lott hf hp hG R.tag	
+case	C08-1	SR06YK	F	boundary five	rejected	SR06YK	1 s	SR06YK.lean:135:103: error: Type mismatch: After simplification, term hn has type n ≤ 5 but is expected to have type n ≤ 4	W3
+case	C08-2	SR06YK	F	open failure from four rulers	rejected	SR06YK	1 s	SR06YK.lean:119:37: error: Application type mismatch: The argument hn has type 4 ≤ n but is expected to have type 5 ≤ n in the application @choice_names n hn	W4
+case	C08-3	SR06YN	F	open failure from four rulers, all exponents	rejected	SR06YN	1 s	SR06YN.lean:70:41: error: omega could not prove the goal: No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.	W4
+case	C08-4	SR06YN	H	open failure from five rulers, all exponents (not claimed)	rejected	SR06YN	1 s	SR06YN.lean:72:64: error: Application type mismatch: The argument hn has type 5 ≤ n but is expected to have type 6 ≤ n in the application extra_ex hn	
+case	C08-5	SR06YK	H	exponent 1/2 dropped	rejected	SR06YK	2 s	SR06YK.lean:121:45: error: Application type mismatch: The argument h2 has type 0 ≤ γ but is expected to have type 1 / 2 ≤ γ in the application @takes_open γ ?m.118 h0 h1 h2	
+case	C08-6	SR06YK	H	the heir need not be an attacked ruler	rejected	SR06YK	2 s	SR06YK.lean:84:18: error: Type mismatch hχ i a.targets h has type χ i a.targets ∈ insert i a.targets but is expected to have type (gameS χ G (tullock γ)).heir x✝ i a ∈ a.targets	
+case	C08-7	SR06YK	F	exponent 1 allowed	rejected	SR06YK	2 s	SR06YK.lean:132:49: error: Application type mismatch: The argument h1 has type γ ≤ 1 but is expected to have type γ < 1 in the application gameS_none h0 h1	at exponent 1 every plan keeps the expected army, so peace is an equilibrium for every n
+case	C09-1	SR06X	F	largest stake: boundary five	rejected	SR06X	2 s	SR06X.lean:180:100: error: Type mismatch: After simplification, term hn has type n ≤ 5 but is expected to have type n ≤ 4	W5
+case	C09-2	SR06RX	F	scores: boundary five	rejected	SR06RX	1 s	SR06RX.lean:142:100: error: Type mismatch: After simplification, term hn has type n ≤ 5 but is expected to have type n ≤ 4	W6
+case	C09-3	SR06RX	F	score_open from four rulers	rejected	SR06RX	1 s	SR06RX.lean:67:49: error: Application type mismatch: The argument a has type Fin 5 but is expected to have type Fin 4 in the application Fin.castLE hn a	W7
+case	C09-4	SR06RX	H	choice at ties need not be symmetric	rejected	SR06RX	1 s	SR06RX.lean:68:56: error: Application type mismatch: The argument hs has type ∀ (x y : Fin n), τ x y = τ x y but is expected to have type ∀ (x y : Fin n), τ x y = τ y x in the application @two_ties (Fin n) τ hτ hs	
+case	C09-5	SR06RX	H	score may depend on the unit	rejected	SR06RX	2 s	SR06RX.lean:140:47: error: Application type mismatch: The argument hu has type True but is expected to have type Unit ?m.122 in the application gameB_sp hu	
+case	C09-6	SR06RX	H	no monotonicity in one direction	rejected	SR06RX	1 s	SR06RX.lean:74:141: error: Application type mismatch: The argument hφ has type True but is expected to have type Down φ in the application @Score.poor n φ τ M hR hφ	
+case	C09-7	SR06ZQ	F	draw at ties: open failure from four rulers	rejected	SR06ZQ	1 s	SR06ZQ.lean:126:66: error: Application type mismatch: The argument hn has type 4 ≤ n but is expected to have type 5 ≤ n in the application gameC_core h0 h1 hn	W8
+case	C09-8	SR06ZQ	F	draw at ties: boundary five	rejected	SR06ZQ	1 s	SR06ZQ.lean:149:142: error: Type mismatch: After simplification, term hn has type n ≤ 5 but is expected to have type n ≤ 4	W8
+case	C10-1	SR06ZJ	F	lottery: boundary five	rejected	SR06ZJ	2 s	SR06ZJ.lean:110:140: error: Type mismatch: After simplification, term hn has type n ≤ 5 but is expected to have type n ≤ 4	W9
+case	C10-2	SR06ZJ	F	lottery: open failure from four rulers	rejected	SR06ZJ	1 s	SR06ZJ.lean:87:69: error: Application type mismatch: The argument hn has type 4 ≤ n but is expected to have type 5 ≤ n in the application lotS_core h0 h1 hn	W10
+case	C10-3	SR06ZK	F	lottery: open failure from four rulers, all exponents	rejected	SR06ZK	2 s	SR06ZK.lean:15:38: error: omega could not prove the goal: No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.	W10
+case	C10-4	SR06ZJ	H	probabilities need not add up to one	rejected	SR06ZJ	2 s	SR06ZJ.lean:32:88: error: Type mismatch hχ.one i a.targets ha.nonempty has type ∑ h ∈ a.targets, χ i a.targets h ≤ 1 but is expected to have type ∑ h ∈ a.targets, (lotS χ G f).lot c i (a, t) h = 1	
+case	C10-5	SR06ZJ	H	probabilities may be negative	rejected	SR06ZJ	2 s	SR06ZJ.lean:32:36: error: Type mismatch hχ.nn i a.targets h (Exists.intro h hh) hh has type -1 ≤ χ i a.targets h but is expected to have type 0 ≤ (lotS χ G f).lot c i (a, t) h	
+case	C11-1	SR06C	F	existence without `Closed`	rejected	SR06C	2 s	SR06C.lean:231:36: error: Application type mismatch: The argument hL has type Lott L but is expected to have type Closed L in the application eqS_main hM hf hL	W11
+case	C11-2	SR06D	F	equal probabilities in place of the proportional ones	rejected	SR06D	1 s	SR06D.lean:45:46: error: Application type mismatch: The argument LT.lt.le (hv.pos h hh) has type 0 ≤ a.stake h but is expected to have type 0 ≤ 1 in the application div_nonneg (LT.lt.le (hv.pos h hh))	W12
+case	C11-3	SR06D	F	the smallest stake inherits, named by the attacker	rejected	SR06D	1 s	SR06D.lean:86:67: error: Type mismatch (ht n).right k ?m.102 has type (A n).stake t ≤ (A n).stake k but is expected to have type (A n).stake k ≤ (A n).stake t	C17 for the smallest stake (SP01.C17_two_rules)
+case	C11-4	SR06ZL	F	certain_jumps with one neighbour	rejected	SR06ZL	2 s	SR06ZL.lean:41:91: error: Application type mismatch: The argument jk has type j = j but is expected to have type j ≠ k in the application two_valid hj hk jk	W13
+case	C11-5	SR06ZL	F	certain_jumps without certainty	rejected	SR06ZL	2 s	SR06ZL.lean:89:30: error: Type mismatch h01 (two j k X x) (val x hx) j ?m.1078 has type 0 ≤ L.lot c i (two j k X x, t) j but is expected to have type φ x = 0 ∨ φ x = 1	W14
+case	C11-6	SR06B	H	contest function need not be continuous	rejected	SR06B	3 s	SR06B.lean:52:17: error: Application type mismatch: The argument x0n has type 0 ≤ x0 but is expected to have type x0 ∈ Set.Ioi 0 in the application hf.cont x0 x0n	
+case	C11-7	SR06B	H	no condition on heirs whose stake vanishes	rejected	SR06B	3 s	SR06B.lean:193:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern if o.2 ∈ (limA S x).targets then ?m.190 else ?m.191 in the target expression SR01.prob (L.at i) c (limA S x) o.1 * L.lot c i (limA S x, t) o.2 = if o ∈ outs i (limA S x) then SR06.pro L c i (limA S x, t) o else 0 case pos V : Type inst✝¹ : Fintype V inst✝ : DecidableEq V L : LModel V c : Config V i t : V o	
+case	C17-1	SR06ZS	F	attacker names the heir at ties: boundary five	rejected	SR06ZS	2 s	SR06ZS.lean:204:175: error: Type mismatch: After simplification, term hn has type n ≤ 5 but is expected to have type n ≤ 4	W15
+case	C17-2	SR06ZS	F	open failure from four rulers	rejected	SR06ZS	2 s	SR06ZS.lean:209:45: error: Application type mismatch: The argument Fin.castLE_injective hn has type Function.Injective (Fin.castLE hn) but is expected to have type Function.Injective ?m.83 in the application gameA_drops hφ (Fin.castLE_injective hn)	W16
+case	C17-3	SR06ZS	H	open failure for five rulers and all exponents (not claimed)	rejected	SR06ZS	2 s	SR06ZS.lean:212:30: error: Application type mismatch: The argument h has type 5 ≤ n but is expected to have type 6 ≤ n in the application drop_open_all h0 h1 h	
+case	C17-4	SR06ZS	F	score that rises with army and stake	rejected	SR06ZS	2 s	SR06ZS.lean:165:76: error: Application type mismatch: The argument r1 has type c.res o < c.res k but is expected to have type c.res k < c.res o in the application hφ (c.res k) (c.res o) (a.stake k) (a.stake o) r1	W17
+case	C17-5	SR06ZS	H	score need not fall strictly	rejected	SR06ZS	3 s	SR06ZS.lean:165:65: error: Type mismatch hφ (c.res o) (c.res k) (a.stake o) (a.stake k) r1 s1 has type φ (c.res k) (a.stake k) ≤ φ (c.res o) (a.stake o) but is expected to have type φ (c.res k) (a.stake k) < φ (c.res o) (a.stake o)	
+case	M-1	SR06A	F	the other rulers are not held fixed	rejected	SR06A	2 s	SR06A.lean:353:26: error: Type mismatch this has type (pickH L (fun c => c.res j) c P i (σ [] i) fun ω => shift { who := i, plan := σ [] i, won := ω } τ) ≤ pickH L (fun c => c.res j) c P i (σ [] i) fun ω => shift { who := i, plan := σ [] i, won := ω } σ but is expected to have type (pickH L (fun c => c.res j) c P i (τ [] i) fun ω => shift { who := i, plan := τ [] i, won := ω } τ) ≤ pickH L (fun c 	a profile would have to be best for each ruler among all profiles, also of the others
+case	M-2	SR06A	H	optimality only at the start (no subgame perfection)	rejected	SR06A	2 s	SR06A.lean:348:73: error: Application type mismatch: The argument trivial has type True but is expected to have type [] = [] in the application (h2 { who := i, plan := l, won := ω } ho).opt j (shift { who := i, plan := l, won := ω } τ) (FeasH.shift hτ ho) (fun g k hk => hj ({ who := i, plan := l, won := ω } :: g) k hk) [] trivial	
+case	M-3	SR06A	H	plans need be possible only at the start	rejected	SR06A	2 s	SR06A.lean:301:69: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided	
+case	M-4	SR03V	H	one heir: optimality only at the start	rejected	SR03V	1 s	SR03V.lean:232:73: error: Application type mismatch: The argument trivial has type True but is expected to have type [] = [] in the application (h2 { who := i, plan := l, won := ω } ho).opt j (shift { who := i, plan := l, won := ω } τ) (FeasH.shift hτ ho) (fun g k hk => hj ({ who := i, plan := l, won := ω } :: g) k hk) [] trivial	
+case	M-5	SR01Defs	H	the defender keeps nothing of a lost stake	rejected	SR01Basic	2 s	SR01Basic.lean:81:8: error: Type mismatch add_pos (hc.pos j hj.right) (h.pos j h1) has type 0 < c.res j + a.stake j but is expected to have type 0 < c.res j	
+case	M-6	SR01Defs	H	win probabilities of attacker and defender exchanged	rejected	SR01Basic	2 s	SR01Basic.lean:125:29: error: Application type mismatch: The argument hf x hx has type 0 < f x but is expected to have type 0 < f y in the application div_pos (hf x hx)	
+case	M-7	SR01Defs	H	no heir after a total defeat	rejected	SR01Basic	2 s	SR01Basic.lean:49:23: error: Application type mismatch: The argument hji has type M.heir c i a ≠ i but is expected to have type i ≠ i in the application And.intro hji	
+case	S-1	SP01Statements	F	restatement of C08 with boundary five	rejected	SP01Statements	1 s	SP01Statements.lean:43:2: error: Type mismatch gameS_exists_spe_iff h0 h1 hχ has type (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ), G.Connected → (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (gameS χ G (tullock γ)) (start r, ∅) σ) ↔ n ≤ 4 but is expected to have type (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ), G.Connected → (∀ (v : Fin n), 0 < r v) → ∃ σ, SR03.IsSPE (gameS χ G (tullock γ)) (start 	W3
+case	S-2	SP01Statements	F	restatement of C11 without `Closed`	rejected	SP01Statements	1 s	SP01Statements.lean:150:24: error: Application type mismatch: The argument hL has type Lott L but is expected to have type Closed L in the application exists_spe hM hf hL	W11
+case	N-1	SP01Vectors	H	payoff vectors: the other plans of the ruler are not compared	rejected	SP01Vectors	1 s	SP01Vectors.lean:146:46: error: Type mismatch hv2 has type v i ≤ v i but is expected to have type v i ≤ u i i	
+case	N-2	SP01Twin	H	the same move with other stakes against the targets	rejected	SP01Twin	2 s	SP01Twin.lean:25:90: error: Type mismatch Eq.symm (h.right j (h.left ▸ hj)) has type a'.stake j = a'.stake j but is expected to have type a.stake j = a.stake j	
+case	N-3	SP01Twin	H	twin moves with other probabilities of the heirs	rejected	SP01Twin	2 s	SP01Twin.lean:80:2: error: unsolved goals case pos V : Type inst✝¹ : Fintype V inst✝ : DecidableEq V L L' : LModel V c : Config V i : V hf : L'.f = L.f b b' : Act V h : Twin L L' c i b b' o : Out V ho : o ∈ outs i b.1 e : o.1 = ∅ this : o.2 ∈ b.1.targets ⊢ prob (L.at i) c b.1 o.1 * L'.lot c i b' o.2 = prob (L.at i) c b.1 o.1 * L.lot c i b o.2	
+case	N-4	SP01Twin	H	twins in one direction only	rejected	SP01Twin	2 s	SP01Twin.lean:187:63: error: Application type mismatch: The argument H' has type Into L L' but is expected to have type Into L' L in the application eqS_into H H'	
+case	N-5	SP01Sure	H	the heir named by `Model` need not have probability one	rejected	SP01Sure	1 s	SP01Sure.lean:82:33: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `h.lot k hk` is a proof of 0 ≤ L.lot c i b k	
+case	N-6	SP01Back	H	converse without equilibria in the smaller states (not claimed)	rejected	SP01Back	1 s	SP01Back.lean:87:70: error: Application type mismatch: The argument ne has type ∀ (c' : Config V), Good c' → #c'.active < #c.active → True but is expected to have type ∀ (c' : Config V), Good c' → #c'.active < #c.active → (EqS L c' ∅).Nonempty in the application eqS_back H hh c P hc ne	
+case	N-7	SP01Markov	H	mixed Markov equilibrium with labels compared at the start only	rejected	SP01Markov	2 s	SP01Markov.lean:327:82: error: Application type mismatch: The argument reach_up H hh h0 hr has type ReachA L c₀ c but is expected to have type c = c₀ in the application h.opt i (putL L M σ i τ) f' (fun c P j hj => ?m.436) c (reach_up H hh h0 hr)	
+case	N-8	SP01OneL	H	only waiting is compared, not every single plan	rejected	SP01OneL	1 s	SP01OneL.lean:44:57: error: Application type mismatch: The argument h1 has type VP L i c l but is expected to have type l = [] in the application h.best c (reach_up H hh h0 hr) P hP i hi hiP l h1	
+case	N-9	SP01Rules	H	one heir and labels together up to six rulers (not claimed)	rejected	SP01Rules	2 s	SP01Rules.lean:75:102: error: omega could not prove the goal: a possible counterexample may satisfy the constraints b ≥ 5 0 ≤ a ≤ 6 a - b ≥ 1 where a := ↑(#c.active) b := ↑(#c'.active)	
+case	N-10	SP01Rules	F	Theorem 4 (iii) from four rulers	rejected	SP01Rules	1 s	SP01Rules.lean:242:49: error: Application type mismatch: The argument a has type Fin 5 but is expected to have type Fin 4 in the application Fin.castLE hn a	W18
+case	N-11	SP01Rules	H	Theorem 4 (iii), choice at ties need not be symmetric	rejected	SP01Rules	2 s	SP01Rules.lean:243:56: error: Application type mismatch: The argument hs has type ∀ (x y : Fin n), τ x y = τ x y but is expected to have type ∀ (x y : Fin n), τ x y = τ y x in the application @two_ties (Fin n) τ hτ hs	
+case	N-12	SP01Rules	H	Theorem 4 (iii), the heir may depend on the unit	rejected	SP01Rules	2 s	SP01Rules.lean:254:124: error: Application type mismatch: The argument S.unit has type ∀ t > 0, ∀ (c : Config (Fin n)) (i : Fin n) (a : Attack (Fin n)), Good c → Attack.Valid L.G c i a → h c i a = h c i a but is expected to have type ∀ t > 0, ∀ (c : Config (Fin n)) (i : Fin n) (a : Attack (Fin n)), Good c → Attack.Valid L.G c i a → h (sc t c) i (sa t a) = h c i a in the application patch_sp unit_a	
+case	N-13	SP01Rules	H	Theorem 4 (iii), nothing is said about ties of two	rejected	SP01Rules	2 s	SP01Rules.lean:178:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `S.tie c j a k m hc hv km e h'` is a proof of h c j a = k ∨ h c j a = m	
+case	N-14	SP01Rules	H	up on positive numbers without a strict part	rejected	SP01Rules	2 s	SP01Rules.lean:97:59: error: Type mismatch h.left r r' x x' has type r' < r → x < x' → φ r' x' < φ r x but is expected to have type r' < r → x < x' → φ r' x' ≤ φ r x	
+case	N-15	SP01Offer	H	a game may leave out offered distributions	rejected	SP01Offer	2 s	SP01Offer.lean:33:56: error: Application type mismatch: The argument Eq.symm (e k hk) has type q k = L.lot c i (b.1, b.2) k but is expected to have type L'.lot c i (a', t) k = L.lot c i b k in the application Eq.trans (h3 k hk) (Eq.symm (e k hk))	
+case	N-16	SP01Offer	H	a game may add other distributions	rejected	SP01Offer	2 s	SP01Offer.lean:32:76: error: Application type mismatch: The argument hq has type q ∈ Set.univ but is expected to have type q ∈ Q c i b.1 in the application H'.ex c i b.1 q hc ?m.62 hq	
+case	N-17	SP01Paper	F	rules R2 to R6: boundary five	rejected	SP01Paper	1 s	SP01Paper.lean:135:2: error: Type mismatch R6_boundary h0 h1 hφ (fun x y x_1 => min_choice x y) min_comm (fun x x_1 => topH_score hu) (fun c i a ha => (mem_filter.mp (topH_mem c i a ha)).left) fun x c i a a' x_1 x_2 e => topH_same c i a a' e has type Guarantee ?m.34 (sureQ (topH φ)) (tullock γ) ↔ ?m.34 ≤ 4 but is expected to have type Guarantee n (sureQ (topH φ)) (tullock γ) ↔ n ≤ 5	W19
+case	N-18	SP01Paper	F	rule R11: boundary five	rejected	SP01Paper	1 s	SP01Paper.lean:167:132: error: Application type mismatch: The argument C17_boundary h0 h1 g1 has type (∀ (G : SimpleGraph (Fin ?m.58)) (r : Fin ?m.58 → ℝ), G.Connected → (∀ (v : Fin ?m.58), 0 < r v) → ∃ σ, IsSPE (gameA g G (tullock γ)) (start r, ∅) σ) ↔ ?m.58 ≤ 4 but is expected to have type (∀ (G : SimpleGraph (Fin n)) (r : Fin n → ℝ), G.Connected → (∀ (v : Fin n), 0 < r v) → ∃ σ, IsSPE (gameA g 	W20
+case	N-19	SP01Paper	F	rule R8 with the uniform draw	rejected	SP01Paper	1 s	SP01Paper.lean:176:16: error: Application type mismatch: The argument propL_offers has type Offers propQ (propL L.G L.f) but is expected to have type Offers (lotQ unif) ?m.26 in the application offers_spe H propL_offers	W21
+case	N-20	SP01Paper	F	rule R7 with the smallest stake	rejected	SP01Paper	1 s	SP01Paper.lean:180:16: error: Application type mismatch: The argument maxL_offers has type Offers (pickQ fun x x_1 => x_1) (maxL L.G L.f) but is expected to have type Offers (pickQ fun x x_1 => -x_1) ?m.29 in the application offers_spe H maxL_offers	W22
+case	N-21	SP01Paper	F	rule R9: open failure from four rulers	rejected	SP01Paper	1 s	SP01Paper.lean:97:69: error: Application type mismatch: The argument hn has type 4 ≤ n but is expected to have type 5 ≤ n in the application C10_open_half h0 h1 h2 hn	W23
+form	C07-4 untyped	SR06F	the change of C07-4 without types	CHANGED TEXT NOT UNDERSTOOD	2 s	SR06F.lean:72:17: error(lean.invalidField): Invalid field notation: Type of a is not known; cannot resolve field `Valid` Hint: Consider replacing the field projection with a call to one of the following: • `Attack.Valid` • `Float.Model.Format.Valid` • `Std.Time.Month.Ordinal.Valid` • `Std.Time.Year.Offset.Valid`
+summary: 66 cases (31 F, 35 H), 26 controls, 2 changes of form, 1 change that is not understood, problems 0
+mutation: exit code 0
+module	compiler	graph audit	kernel replay	nanoda
+SP01Ctl	accepts	accepts	accepts	accepts	as expected
+SP01Ghost	accepts	rejects	accepts	rejects	as expected
+SP01Gap	accepts	rejects	accepts	rejects	as expected
+SP01Skip	accepts	accepts	rejects	rejects	as expected
+--- SP01Ghost.graph
+axioms of the constants in SP01* by collectAxioms: [SP01X.Ghost, Quot.sound, Classical.choice, propext]
+axiom sets of project constants {'Classical.choice Quot.sound propext': 2612, '(none)': 24, 'propext': 295, 'Classical.choice propext': 4, 'Quot.sound propext': 5, 'Classical.choice Quot.sound SP01X.Ghost propext': 1, 'SP01X.Ghost': 1}
+X	SP01X.t	theorem	SP01Ghost	Classical.choice Quot.sound SP01X.Ghost propext	constants below 17446, project constants 64	agree
+main theorems 1 distinct names 1
+problems 3
+--- SP01Gap.graph
+axioms of the constants in SP01* by collectAxioms: [Quot.sound, Classical.choice, sorryAx, propext]
+axiom sets of project constants {'Classical.choice Quot.sound propext': 2612, '(none)': 24, 'propext': 295, 'Classical.choice propext': 4, 'Quot.sound propext': 5, 'Classical.choice Quot.sound propext sorryAx': 1}
+X	SP01X.t	theorem	SP01Gap	Classical.choice Quot.sound propext sorryAx	constants below 17446, project constants 63	agree
+main theorems 1 distinct names 1
+problems 2
+--- SP01Skip.replay
+leanchecker found a problem in SP01Skip
+uncaught exception: while replaying declaration 'SP01X.bad':
+(kernel) declaration type mismatch, 'SP01X.bad' has type
+  True
+but it is expected to have type
+  False
+--- SP01Ghost.nanoda
+Error: export file declares unpermitted axiom "SP01X.Ghost"
+
+run with `-h` or `--help` for help
+--- SP01Gap.nanoda
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+--- SP01Skip.nanoda
+
+thread 'thread_1' (25484) panicked at src/tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+detectors: exit code 0
+end 2026-12-31T09:06:15Z

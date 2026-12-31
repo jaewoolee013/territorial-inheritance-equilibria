@@ -1,0 +1,16 @@
+start 2026-12-31T08:53:56Z
+export: exit code 0, 468385140 bytes, sha256 e94d3883c0eb7654390a5f1f75e9a4a6b2c5e1bc6e407e24948074ca269d76b0
+declared {'inductive': 878, 'quot': 4, 'def': 8304, 'thm': 29807, 'axiom': 3, 'opaque': 2} axioms ['Classical.choice', 'Quot.sound', 'propext']
+names asked for 91 declared as theorems 91 missing []
+names in the export: exit code 0
+Checked 40844 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+nanoda: exit code 0
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 1.8s (index 0.0s), check 11.5s
+con-leche: stats: check pool: 11.547s wall, 4 workers, 38998 records, busy 46.074s (99.7%); tail 0.023s after the last start, 4 busy then, 0.020s worker-time in it (22.1%)
+con-leche: stats: peak RSS 0.58 GiB
+con-leche: accepted 38998 declarations (--verified)
+con-leche: exit code 0
+end 2026-12-31T08:55:03Z

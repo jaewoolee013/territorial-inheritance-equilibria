@@ -1,0 +1,111 @@
+start 2026-12-31T08:48:07Z
+files 162 lines 29518 bypass words 0
+set_option {'linter.unusedVariables false': 22, 'maxHeartbeats 1000000': 36, 'linter.unusedSectionVars false': 69, 'maxHeartbeats 2000000': 15, 'maxHeartbeats 3000000': 3, 'maxHeartbeats 4000000': 3}
+decide +kernel 0
+source scan: exit code 0
+statements: exit code 0
+lines with a metavariable in the printed statements: 0
+axiom lines: 91; distinct:      91 depends on axioms: [propext, Classical.choice, Quot.sound]
+modules 4759, project modules 162
+project constants 3412 (found in the environment 3408), constants reached 40944, not found 0
+axioms of the constants in SP01* by collectAxioms: [Quot.sound, Classical.choice, propext]
+graph: exit code 0
+constants 40944 edges 1394286 not found 0 axioms in the graph ['Classical.choice', 'Quot.sound', 'propext']
+project constants 3408 theorems 2352 project axioms 0 opaque 0 flagged Counter({'partial': 18})
+axiom sets of project constants {'Classical.choice Quot.sound propext': 3074, '(none)': 26, 'propext': 295, 'Classical.choice propext': 8, 'Quot.sound propext': 5}
+C07	SR06.exists_spe_le_four	theorem	SR06F	Classical.choice Quot.sound propext	constants below 17612, project constants 355	agree
+C07	SP01.C07_lottery	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 17613, project constants 356	agree
+C07	SR06.exists_spe_le_four'	theorem	SR06F	Classical.choice Quot.sound propext	constants below 15936, project constants 434	agree
+C07	SP01.C07_deterministic	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 15937, project constants 435	agree
+C08	SR06.gameS_exists_spe_iff	theorem	SR06YK	Classical.choice Quot.sound propext	constants below 38812, project constants 1611	agree
+C08	SP01.C08_boundary	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38813, project constants 1612	agree
+C08	SR06.gameS_open	theorem	SR06YK	Classical.choice Quot.sound propext	constants below 38492, project constants 1384	agree
+C08	SP01.C08_open_half	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38493, project constants 1385	agree
+C08	SR06.gameS_open_all	theorem	SR06YN	Classical.choice Quot.sound propext	constants below 38503, project constants 1389	agree
+C08	SP01.C08_open_six	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38504, project constants 1390	agree
+C09	SR06.gameL_exists_spe_iff	theorem	SR06X	Classical.choice Quot.sound propext	constants below 38607, project constants 1485	agree
+C09	SP01.C09_largest_stake	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38608, project constants 1486	agree
+C09	SR06.gameB_exists_spe_iff	theorem	SR06RX	Classical.choice Quot.sound propext	constants below 38623, project constants 1501	agree
+C09	SP01.C09_score	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38624, project constants 1502	agree
+C09	SR06.score_open	theorem	SR06RX	Classical.choice Quot.sound propext	constants below 38272, project constants 1256	agree
+C09	SP01.C09_score_open	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38273, project constants 1257	agree
+C09	SR06.four_rules	theorem	SR06RX	Classical.choice Quot.sound propext	constants below 38635, project constants 1512	agree
+C09	SP01.C09_four_rules	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 38636, project constants 1513	agree
+C09	SR06.gameC_exists_spe_iff	theorem	SR06ZQ	Classical.choice Quot.sound propext	constants below 33576, project constants 1404	agree
+C09	SP01.C09_draw	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33577, project constants 1405	agree
+C09	SR06.gameC_open	theorem	SR06ZQ	Classical.choice Quot.sound propext	constants below 33381, project constants 1266	agree
+C09	SP01.C09_draw_open	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33382, project constants 1267	agree
+C09	SR06.four_draws	theorem	SR06ZQ	Classical.choice Quot.sound propext	constants below 33585, project constants 1411	agree
+C09	SP01.C09_four_draws	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33586, project constants 1412	agree
+C10	SR06.lotS_exists_spe_iff	theorem	SR06ZJ	Classical.choice Quot.sound propext	constants below 33769, project constants 1529	agree
+C10	SP01.C10_boundary	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33770, project constants 1530	agree
+C10	SR06.unif_exists_spe_iff	theorem	SR06ZJ	Classical.choice Quot.sound propext	constants below 33773, project constants 1532	agree
+C10	SP01.C10_uniform	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33774, project constants 1533	agree
+C10	SR06.lotS_open	theorem	SR06ZJ	Classical.choice Quot.sound propext	constants below 33592, project constants 1391	agree
+C10	SP01.C10_open_half	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33593, project constants 1392	agree
+C10	SR06.lotS_open_all	theorem	SR06ZK	Classical.choice Quot.sound propext	constants below 33611, project constants 1398	agree
+C10	SP01.C10_open_six	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33612, project constants 1399	agree
+C11	SR06.exists_spe	theorem	SR06C	Classical.choice Quot.sound propext	constants below 17165, project constants 280	agree
+C11	SP01.C11_closed	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 17166, project constants 281	agree
+C11	SR06.prop_exists	theorem	SR06D	Classical.choice Quot.sound propext	constants below 17180, project constants 291	agree
+C11	SP01.C11_proportional	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 17181, project constants 292	agree
+C11	SR06.max_exists	theorem	SR06D	Classical.choice Quot.sound propext	constants below 17188, project constants 291	agree
+C11	SP01.C11_largest_named	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 17189, project constants 292	agree
+C11	SR06.certain_jumps	theorem	SR06ZL	Classical.choice Quot.sound propext	constants below 14734, project constants 38	agree
+C11	SP01.C11_certain_jumps	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 14735, project constants 39	agree
+C17	SR06.gameA_exists_spe_iff	theorem	SR06ZS	Classical.choice Quot.sound propext	constants below 33787, project constants 1535	agree
+C17	SP01.C17_boundary	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33788, project constants 1536	agree
+C17	SR06.gameA_open	theorem	SR06ZS	Classical.choice Quot.sound propext	constants below 33644, project constants 1415	agree
+C17	SP01.C17_open	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33645, project constants 1416	agree
+C17	SR06.two_choices	theorem	SR06ZS	Classical.choice Quot.sound propext	constants below 33789, project constants 1536	agree
+C17	SP01.C17_two_rules	theorem	SP01Statements	Classical.choice Quot.sound propext	constants below 33790, project constants 1537	agree
+link	SP01.spe_twin	theorem	SP01Twin	Classical.choice Quot.sound propext	constants below 9722, project constants 208	agree
+link	SP01.spe_tags	theorem	SP01Twin	Classical.choice Quot.sound propext	constants below 9732, project constants 218	agree
+link	SP01.spe_onT	theorem	SP01Twin	Classical.choice Quot.sound propext	constants below 9734, project constants 220	agree
+link	SP01.offers_spe	theorem	SP01Offer	Classical.choice Quot.sound propext	constants below 9729, project constants 215	agree
+link	SP01.spe_sure	theorem	SP01Sure	Classical.choice Quot.sound propext	constants below 10065, project constants 307	agree
+link	SP01.spe_sure_iff	theorem	SP01Back	Classical.choice Quot.sound propext	constants below 10086, project constants 325	agree
+link	SP01.spe_five	theorem	SP01Rules	Classical.choice Quot.sound propext	constants below 17774, project constants 510	agree
+MPE	SP01.mix_sure	theorem	SP01Markov	Classical.choice Quot.sound propext	constants below 27072, project constants 261	agree
+MPE	SP01.mpe_sure	theorem	SP01Markov	Classical.choice Quot.sound propext	constants below 27125, project constants 263	agree
+MPE	SP01.oneM_iff	theorem	SP01OneM	Classical.choice Quot.sound propext	constants below 27062, project constants 141	agree
+MPE	SP01.one_sure	theorem	SP01OneL	Classical.choice Quot.sound propext	constants below 26964, project constants 251	agree
+MPE	SP01.one_pure	theorem	SP01OneL	Classical.choice Quot.sound propext	constants below 26904, project constants 68	agree
+MPE	SP01.no_equilibrium	theorem	SP01OneL	Classical.choice Quot.sound propext	constants below 27633, project constants 490	agree
+C07	SP01.C07_paper	theorem	SP01Rules	Classical.choice Quot.sound propext	constants below 17672, project constants 411	agree
+C07	SP01.le_four	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 20384, project constants 378	agree
+C08	SP01.R1_boundary	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33832, project constants 1586	agree
+C08	SP01.R1_open	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 39001, project constants 1714	agree
+C09	SP01.R2_R6_boundary	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 39105, project constants 1851	agree
+C09	SP01.R2_R6_open	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 38797, project constants 1610	agree
+C09	SP01.R2_R5	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 39121, project constants 1866	agree
+C09	SP01.R6_boundary	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 39086, project constants 1834	agree
+C09	SP01.score_open_labels	theorem	SP01Rules	Classical.choice Quot.sound propext	constants below 38769, project constants 1584	agree
+C09	SP01.score_open_offers	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 38778, project constants 1593	agree
+C09	SP01.R10_boundary	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33654, project constants 1471	agree
+C09	SP01.R10_open	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33466, project constants 1340	agree
+C10	SP01.R9_boundary	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33827, project constants 1584	agree
+C10	SP01.R9_open	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33695, project constants 1472	agree
+C11	SP01.R7_exists	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 17262, project constants 347	agree
+C11	SP01.R8_exists	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 17239, project constants 346	agree
+C17	SP01.R11_boundary	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33862, project constants 1599	agree
+C17	SP01.R11_open	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 33726, project constants 1486	agree
+check	SP01.guarantee_iff	theorem	SP01Paper	Classical.choice Quot.sound propext	constants below 9757, project constants 221	agree
+check	SP01.topH_score	theorem	SP01Offer	Classical.choice Quot.sound propext	constants below 8431, project constants 42	agree
+check	SP01.extend_up	theorem	SP01Offer	Classical.choice Quot.sound propext	constants below 7787, project constants 8	agree
+check	SP01.extend_down	theorem	SP01Offer	Classical.choice Quot.sound propext	constants below 7792, project constants 11	agree
+check	SP01.extend_low	theorem	SP01Offer	Classical.choice Quot.sound propext	constants below 7780, project constants 8	agree
+check	SP01.paper_R1	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 8221, project constants 58	agree
+check	SP01.paper_R2_R6	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 9118, project constants 62	agree
+check	SP01.paper_R7	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 8619, project constants 53	agree
+check	SP01.paper_R8	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 7992, project constants 52	agree
+check	SP01.paper_R9	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 7315, project constants 59	agree
+check	SP01.paper_R10	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 8805, project constants 68	agree
+check	SP01.paper_R11	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 8908, project constants 64	agree
+check	SP01.partial_score	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 7892, project constants 6	agree
+check	SP01.markov_ok	theorem	SP01Checks	Classical.choice Quot.sound propext	constants below 26953, project constants 111	agree
+main theorems 91 distinct names 91
+project modules with constants 161 used by the main theorems 160
+problems 0
+graph search: exit code 0
+end 2026-12-31T08:52:29Z

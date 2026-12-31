@@ -1,0 +1,522 @@
+start 2026-12-31T08:19:06Z
+source hashes: exit code 0
+compiled package modules before the build: 0
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+⚠ [5699/6029] Built SR01Defs (1.2s)
+warning: SR01Defs.lean:114:32: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5701/6029] Built SR01Basic (1.1s)
+✔ [5703/6029] Built SP01Push (1.4s)
+✔ [5705/6029] Built SR01Equil (1.4s)
+✔ [5707/6029] Built SR01Few (1.3s)
+⚠ [5709/6029] Built SR03MA (1.0s)
+warning: SR03MA.lean:119:32: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5711/6029] Built SR01Three (1.1s)
+✔ [5713/6029] Built SR01Exist (1.0s)
+✔ [5715/6029] Built SR01Rich (890ms)
+✔ [5717/6029] Built SR02Sel (1.1s)
+⚠ [5719/6029] Built SR03V (1.5s)
+warning: SR03V.lean:72:49: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5721/6029] Built SR01Tullock (1.6s)
+✔ [5723/6029] Built SR01Cont (2.0s)
+✔ [5725/6029] Built SR03W (867ms)
+✔ [5727/6029] Built SR01Ties (1.2s)
+✔ [5729/6029] Built SP01Vectors (1.5s)
+✔ [5731/6029] Built SP01OneM (1.6s)
+✔ [5733/6029] Built SR03X (1.1s)
+✔ [5735/6029] Built SR06A (2.3s)
+✔ [5737/6029] Built SR01Asym (1.1s)
+✔ [5739/6029] Built SR01Line (1.1s)
+✔ [5741/6029] Built SR01Claims (970ms)
+✔ [5744/6029] Built SR03Y (1.0s)
+✔ [5746/6029] Built SR02Lift (965ms)
+✔ [5748/6029] Built SR02Round (2.3s)
+✔ [5750/6029] Built SR03Z (1.3s)
+✔ [5752/6029] Built SR02Rel (1.5s)
+✔ [5754/6029] Built SR06B (2.4s)
+✔ [5756/6029] Built SR02Fav (1.6s)
+✔ [5758/6029] Built SR06C (1.6s)
+✔ [5760/6029] Built SR02Conf (1.4s)
+✔ [5762/6029] Built SR02Four (1.5s)
+✔ [5764/6029] Built SR02Exist4 (2.1s)
+✔ [5767/6029] Built SR03T (1.4s)
+✔ [5770/6029] Built SR04V (1.5s)
+✔ [5772/6029] Built SR06D (1.8s)
+✔ [5774/6029] Built SR04W (3.0s)
+✔ [5776/6029] Built SR06ZL (2.0s)
+✔ [5778/6029] Built SR04X (2.5s)
+✔ [5780/6029] Built SR06E (3.6s)
+✔ [5782/6029] Built SR04Y (1.4s)
+✔ [5784/6029] Built SR06F (1.8s)
+✔ [5786/6029] Built SR04AE (1.9s)
+✔ [5788/6029] Built SR04AF (1.2s)
+✔ [5790/6029] Built SR04A (10s)
+✔ [5792/6029] Built SR04AI (1.5s)
+✔ [5794/6029] Built SR04AJ (1.3s)
+✔ [5796/6029] Built SR04BA (2.5s)
+⚠ [5798/6029] Built SR04AL (1.5s)
+warning: SR04AL.lean:17:10: `Finset.insert_ne_empty` has been deprecated: Use `Finset.insert_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), (insert a s).Nonempty
+instead of
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), insert a s ≠ ∅
+warning: SR04AL.lean:32:10: `Finset.insert_ne_empty` has been deprecated: Use `Finset.insert_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), (insert a s).Nonempty
+instead of
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), insert a s ≠ ∅
+✔ [5800/6029] Built SR04BB (1.4s)
+✔ [5802/6029] Built SR04AN (1.7s)
+✔ [5804/6029] Built SR04BC (1.5s)
+✔ [5806/6029] Built SR04AP (1.4s)
+✔ [5808/6029] Built SR04BD (1.1s)
+✔ [5810/6029] Built SR04BE (1.1s)
+✔ [5812/6029] Built SR04BF (1.1s)
+✔ [5814/6029] Built SR04BP (1.9s)
+✔ [5816/6029] Built SR04B (17s)
+✔ [5818/6029] Built SR04C (2.1s)
+✔ [5820/6029] Built SR04D (11s)
+✔ [5822/6029] Built SR04E (5.3s)
+✔ [5824/6029] Built SR04F (2.0s)
+✔ [5826/6029] Built SR04BQ (3.6s)
+✔ [5828/6029] Built SR04BR (1.7s)
+✔ [5830/6029] Built SR04CH (1.2s)
+✔ [5833/6029] Built SR06CH (1.6s)
+⚠ [5835/6029] Built SR05A (11s)
+warning: SR05A.lean:186:55: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5837/6029] Built SR05B (3.5s)
+warning: SR05B.lean:20:18: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR05B.lean:29:17: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR05B.lean:36:16: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR05B.lean:78:15: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR05B.lean:83:28: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5839/6029] Built SR05C (2.5s)
+warning: SR05C.lean:98:17: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5841/6029] Built SR05G (6.2s)
+✔ [5843/6029] Built SR06ZA (2.0s)
+✔ [5845/6029] Built SR05D (16s)
+✔ [5847/6029] Built SR05X (7.1s)
+⚠ [5849/6029] Built SR05E (9.4s)
+warning: SR05E.lean:181:19: This simp argument is unused:
+  po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pz, Pz, Po, z] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05E.lean:181:27: This simp argument is unused:
+  Po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pz, po, Pz, z] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05E.lean:199:19: This simp argument is unused:
+  po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pz, Pz, Po, z] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05E.lean:199:27: This simp argument is unused:
+  Po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pz, po, Pz, z] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05E.lean:207:19: This simp argument is unused:
+  po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pz, Pz, Po, z] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05E.lean:207:27: This simp argument is unused:
+  Po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pz, po, Pz, z] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5851/6029] Built SR05F (6.8s)
+warning: SR05F.lean:26:15: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR05F.lean:72:17: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_zero, Prod.snd_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5853/6029] Built SR05H (19s)
+✔ [5855/6029] Built SR05J (7.6s)
+⚠ [5857/6029] Built SR05Y (28s)
+warning: SR05Y.lean:21:157: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5859/6029] Built SR05I (16s)
+warning: SR05I.lean:100:55: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, zero_add, zero_div, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05I.lean:102:24: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5861/6029] Built SR05K (14s)
+warning: SR05K.lean:82:58: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: SR05K.lean:200:32: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:200:46: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:202:46: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:204:46: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:206:18: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.mul_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:206:46: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:208:18: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.mul_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:210:18: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.mul_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:210:32: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:210:46: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:212:18: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.mul_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:212:32: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR05K.lean:212:46: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, Pi.sub_apply, Pi.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5863/6029] Built SR06R (6.6s)
+✔ [5865/6029] Built SR05L (21s)
+✔ [5867/6029] Built SR05O (34s)
+✔ [5869/6029] Built SR05M (40s)
+⚠ [5871/6029] Built SR06RA (62s)
+warning: SR06RA.lean:172:41: `cond_true` has been deprecated: Use `Bool.cond_true` instead
+
+Hint: Replace the deprecated name:
+  B̲o̲o̲l̲.̲cond_true
+warning: SR06RA.lean:172:52: `cond_false` has been deprecated: Use `Bool.cond_false` instead
+
+Hint: Replace the deprecated name:
+  B̲o̲o̲l̲.̲cond_false
+warning: SR06RA.lean:172:41: `cond_true` has been deprecated: Use `Bool.cond_true` instead
+
+Hint: Replace the deprecated name:
+  B̲o̲o̲l̲.̲cond_true
+warning: SR06RA.lean:172:52: `cond_false` has been deprecated: Use `Bool.cond_false` instead
+
+Hint: Replace the deprecated name:
+  B̲o̲o̲l̲.̲cond_false
+warning: SR06RA.lean:87:142: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06RA.lean:87:155: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5873/6029] Built SR05N (1.6s)
+✔ [5875/6029] Built SR05P (7.7s)
+✔ [5877/6029] Built SR05Q (25s)
+✔ [5879/6029] Built SR05S (1.6s)
+⚠ [5881/6029] Built SR05T (3.8s)
+warning: SR05T.lean:138:39: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5883/6029] Built SR05U (9.4s)
+warning: SR05U.lean:30:55: Variable name `y1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR05U.lean:30:94: Variable name `k2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5885/6029] Built SR05V (1.2s)
+warning: SR05V.lean:25:10: `Finset.insert_ne_empty` has been deprecated: Use `Finset.insert_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), (insert a s).Nonempty
+instead of
+  ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), insert a s ≠ ∅
+✔ [5887/6029] Built SR06G (14s)
+✔ [5889/6029] Built SR05W (6.5s)
+⚠ [5891/6029] Built SR06T (4.6s)
+warning: SR06T.lean:23:47: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06T.lean:42:56: Variable name `F` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _F
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06T.lean:43:91: Variable name `V0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _V0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5893/6029] Built SR06H (13s)
+✔ [5895/6029] Built SR06YC (10s)
+✔ [5897/6029] Built SR05ZA (10s)
+✔ [5900/6029] Built SR06M (31s)
+✔ [5902/6029] Built SR06ZB (1.4s)
+✔ [5904/6029] Built SR06ZF (3.6s)
+✔ [5906/6029] Built SR06HA (36s)
+✔ [5908/6029] Built SR06I (5.0s)
+✔ [5910/6029] Built SR06ZC (30s)
+⚠ [5912/6029] Built SR06JA (4.8s)
+warning: SR06JA.lean:16:101: Variable name `k0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06JA.lean:17:51: Variable name `p1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06JA.lean:30:28: Variable name `p1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06JA.lean:58:41: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+✔ [5914/6029] Built SR06K (9.7s)
+✔ [5916/6029] Built SR06N (14s)
+✔ [5918/6029] Built SR06O (11s)
+✔ [5920/6029] Built SR06P (6.8s)
+✔ [5922/6029] Built SR06YA (41s)
+✔ [5924/6029] Built SR06J (110s)
+✔ [5926/6029] Built SR06L (64s)
+✔ [5928/6029] Built SR06Q (152s)
+✔ [5930/6029] Built SR06S (17s)
+✔ [5932/6029] Built SR06U (9.7s)
+✔ [5934/6029] Built SR06V (6.4s)
+⚠ [5935/6029] Built SR06YB (4.2s)
+warning: SR06YB.lean:141:24: Variable name `pB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SR06YB.lean:218:15: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self, abs_zero, max_eq_left a, max_eq_right a] at k1 k2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SR06YB.lean:223:25: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [5936/6029] Built SR06RU (8.1s)
+✔ [5940/6029] Built SR06W (1.0s)
+✔ [5941/6029] Built SR06ZM (60s)
+✔ [5942/6029] Built SR06YE (15s)
+✔ [5945/6029] Built SR06YF (60s)
+✔ [5948/6029] Built SR06WB (1.3s)
+✔ [5949/6029] Built SR06X (1.0s)
+✔ [5952/6029] Built SR06YD (58s)
+✔ [5954/6029] Built SR06YG (6.0s)
+✔ [5956/6029] Built SR06RQ (161s)
+✔ [5957/6029] Built SR06RP (165s)
+✔ [5960/6029] Built SR06RV (10s)
+✔ [5962/6029] Built SR06RW (8.9s)
+✔ [5964/6029] Built SR06RX (1.0s)
+✔ [5966/6029] Built SR06ZN (121s)
+✔ [5968/6029] Built SR06ZD (72s)
+⚠ [5970/6029] Built SR06ZO (6.8s)
+warning: SR06ZO.lean:180:94: `cond_false` has been deprecated: Use `Bool.cond_false` instead
+
+Hint: Replace the deprecated name:
+  B̲o̲o̲l̲.̲cond_false
+✔ [5972/6029] Built SR06YH (412s)
+✔ [5974/6029] Built SR06YI (26s)
+✔ [5976/6029] Built SR06YJ (18s)
+✔ [5978/6029] Built SR06YK (1.6s)
+✔ [5980/6029] Built SR06YL (1.0s)
+✔ [5982/6029] Built SR06YM (2.4s)
+✔ [5984/6029] Built SR06YN (1.3s)
+✔ [5986/6029] Built SR06ZE (471s)
+✔ [5988/6029] Built SR06ZP (6.1s)
+✔ [5990/6029] Built SR06ZG (26s)
+✔ [5992/6029] Built SR06ZH (20s)
+✔ [5994/6029] Built SR06ZI (1.6s)
+✔ [5996/6029] Built SR06ZJ (1.7s)
+✔ [5998/6029] Built SP01Twin (1.9s)
+✔ [6000/6029] Built SR06ZQ (1.7s)
+✔ [6002/6029] Built SP01Sure (1.7s)
+✔ [6004/6029] Built SR06ZK (2.4s)
+✔ [6006/6029] Built SP01Back (1.2s)
+✔ [6008/6029] Built SP01Markov (1.7s)
+✔ [6010/6029] Built SR06ZS (2.3s)
+✔ [6013/6029] Built SP01OneL (1.4s)
+✔ [6015/6029] Built SP01Statements (1.3s)
+✔ [6017/6029] Built SP01Sanity (1.3s)
+✔ [6019/6029] Built SP01Rules (1.6s)
+✔ [6021/6029] Built SP01Offer (1.6s)
+✔ [6023/6029] Built SP01Paper (1.3s)
+✔ [6025/6029] Built SP01Checks (1.0s)
+✔ [6027/6029] Built SP01 (1.0s)
+Build completed successfully (6029 jobs).
+lake build: exit code 0
+compiled package modules after the build: 162 of 162
+end 2026-12-31T08:48:07Z

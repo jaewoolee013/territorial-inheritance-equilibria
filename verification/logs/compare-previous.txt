@@ -1,0 +1,6 @@
+# A = this package, B = the package before the addition: every constant of the modules SR0* of B in A
+constants of B compared 2064: identical in A 2064 (theorems 1427), not identical 0; in another module 0; made-up names compared by content 853
+exit code 0
+# A and B exchanged
+constants of B compared 2064: identical in A 2064 (theorems 1427), not identical 0; in another module 0; made-up names compared by content 853
+exit code 0

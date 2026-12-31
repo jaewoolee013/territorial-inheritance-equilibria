@@ -1,0 +1,10 @@
+identical, but in A in the module SR03Z: SR06B SR03.limA.eq_1
+identical, but in A in the module SR01Ties: SR02Fav SR01.pick.congr_simp
+identical, but in A in the module SR03MB: SR04V SR03.Mix.mpay.eq_1
+identical, but in A in the module SR03W: SR04V SR03.pickH.congr_simp
+identical, but in A in the module SR03W: SR04V SR03.pickH.eq_1
+identical, but in A in the module SR03W: SR04V SR03.shifts.eq_1
+identical, but in A in the module SR03MB: SR04V SR03.Mix.pickm.eq_1
+identical, but in A in the module SR03TG: SR04CH SR01.tullock.eq_1
+constants of B compared 2064: identical in A 2064 (theorems 1427), not identical 0; in another module 8; made-up names compared by content 853
+exit code 0

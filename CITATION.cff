@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Please cite the working paper and identify the version of the Lean formalization used."
+type: software
+version: "1.0.0"
+date-released: "2027-01-01"
+repository-code: "https://github.com/jaewoolee013/territorial-inheritance-equilibria"
+url: "https://github.com/jaewoolee013/territorial-inheritance-equilibria/releases/tag/v1.0.0"
+title: "Territorial Inheritance and Equilibrium Existence in Multi-Front Wars"
+abstract: >-
+  Paper, detailed proofs, figures and Lean 4 formalization on the existence of
+  pure subgame perfect equilibria when rulers attack several neighbours at once
+  and one attacked ruler inherits the land after a total defeat.
+authors:
+  - family-names: "Lee"
+    given-names: "Jaewoo"
+keywords:
+  - conflict on networks
+  - subgame perfect equilibrium
+  - equilibrium existence
+  - contests
+  - Lean 4
+references:
+  - type: article
+    title: "The strategy of conquest"
+    authors:
+      - family-names: "Dziubiński"
+        given-names: "Marcin"
+      - family-names: "Goyal"
+        given-names: "Sanjeev"
+      - family-names: "Minarsch"
+        given-names: "David E. N."
+    journal: "Journal of Economic Theory"
+    volume: 191
+    year: 2021
+    notes: "Article 105161."
+    doi: "10.1016/j.jet.2020.105161"
+
+preferred-citation:
+  type: unpublished
+  title: "Territorial Inheritance and Equilibrium Existence in Multi-Front Wars"
+  authors:
+    - family-names: "Lee"
+      given-names: "Jaewoo"
+  year: 2026
+  version: "1.0.0"
+  notes: "AI-assisted working paper with a Lean 4 formalization and separate informal proofs."

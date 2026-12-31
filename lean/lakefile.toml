@@ -1,0 +1,52 @@
+name = "SP01"
+version = "1.0.0"
+defaultTargets = ["SR01", "SR02", "SR03", "SR04", "SR05", "SR06", "SP01"]
+# Without this Lake repeats an import warning in the log of every later module; the logs then double at
+# each level of the import graph and use up the memory.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxHeartbeats = 400000
+linter.unusedSectionVars = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "SR01"
+roots = []
+globs = ["SR01Asym", "SR01Basic", "SR01Claims", "SR01Cont", "SR01Defs", "SR01Equil", "SR01Exist", "SR01Few", "SR01Line", "SR01Rich", "SR01Three", "SR01Ties", "SR01Tullock"]
+
+[[lean_lib]]
+name = "SR02"
+roots = []
+globs = ["SR02Conf", "SR02Exist4", "SR02Fav", "SR02Four", "SR02Lift", "SR02Rel", "SR02Round", "SR02Sel"]
+
+[[lean_lib]]
+name = "SR03"
+roots = []
+globs = ["SR03MA", "SR03T", "SR03V", "SR03W", "SR03X", "SR03Y", "SR03Z"]
+
+[[lean_lib]]
+name = "SR04"
+roots = []
+globs = ["SR04A", "SR04AE", "SR04AF", "SR04AI", "SR04AJ", "SR04AL", "SR04AN", "SR04AP", "SR04B", "SR04BA", "SR04BB", "SR04BC", "SR04BD", "SR04BE", "SR04BF", "SR04BP", "SR04BQ", "SR04BR", "SR04C", "SR04CH", "SR04D", "SR04E", "SR04F", "SR04V", "SR04W", "SR04X", "SR04Y"]
+
+[[lean_lib]]
+name = "SR05"
+roots = []
+globs = ["SR05A", "SR05B", "SR05C", "SR05D", "SR05E", "SR05F", "SR05G", "SR05H", "SR05I", "SR05J", "SR05K", "SR05L", "SR05M", "SR05N", "SR05O", "SR05P", "SR05Q", "SR05S", "SR05T", "SR05U", "SR05V", "SR05W", "SR05X", "SR05Y", "SR05ZA"]
+
+[[lean_lib]]
+name = "SR06"
+roots = []
+globs = ["SR06A", "SR06B", "SR06C", "SR06CH", "SR06D", "SR06E", "SR06F", "SR06G", "SR06H", "SR06HA", "SR06I", "SR06J", "SR06JA", "SR06K", "SR06L", "SR06M", "SR06N", "SR06O", "SR06P", "SR06Q", "SR06R", "SR06RA", "SR06RP", "SR06RQ", "SR06RU", "SR06RV", "SR06RW", "SR06RX", "SR06S", "SR06T", "SR06U", "SR06V", "SR06W", "SR06WB", "SR06X", "SR06YA", "SR06YB", "SR06YC", "SR06YD", "SR06YE", "SR06YF", "SR06YG", "SR06YH", "SR06YI", "SR06YJ", "SR06YK", "SR06YL", "SR06YM", "SR06YN", "SR06ZA", "SR06ZB", "SR06ZC", "SR06ZD", "SR06ZE", "SR06ZF", "SR06ZG", "SR06ZH", "SR06ZI", "SR06ZJ", "SR06ZK", "SR06ZL", "SR06ZM", "SR06ZN", "SR06ZO", "SR06ZP", "SR06ZQ", "SR06ZS"]
+
+[[lean_lib]]
+name = "SP01"
+roots = ["SP01"]
+globs = ["SP01", "SP01Back", "SP01Checks", "SP01Markov", "SP01Offer", "SP01OneL", "SP01OneM", "SP01Paper", "SP01Push", "SP01Rules", "SP01Sanity", "SP01Statements", "SP01Sure", "SP01Twin", "SP01Vectors"]
